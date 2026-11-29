@@ -705,7 +705,7 @@ Below are the types of execution parameters:
     |date     |2022-07-19|
     ~~~
 
-  * **CURSOR** — the output of the first flow is transformed into a table; all other outputs are disregarded.
+  * **CURSOR** — the first output of the flow is transformed into a table; all other outputs are disregarded.
 
     Case 1: The following output:
 
