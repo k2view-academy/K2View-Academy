@@ -1,8 +1,8 @@
-# Dataplease Process
+# How Dataplease Generates Test Data
 
 ### Overview
 
-This article describes the end-to-end Dataplease flow and the K2view components that support it. For the purpose of Dataplease and the data that it sends to the LLM, refer to [Dataplease Overview](01_dataplease_overview.md).
+This article describes the end-to-end Dataplease flow and the K2view components that support it. For the purpose of Dataplease and the data that it sends to the LLM, refer to [Dataplease: Synthetic Test Data on Demand](01_dataplease_overview.md).
 
 ### End-to-End Flow
 

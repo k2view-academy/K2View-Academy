@@ -1,4 +1,4 @@
-# Interface and Schema Selection
+# Choosing Where to Generate Data
 
 ### Overview
 
@@ -41,4 +41,4 @@ Then the Assistant asks how to continue:
 
 When the user selects a schema that has no Catalog version, the user clicks **Scan interface schema** to start the Discovery process.
 
-The selected option sets the next step of the flow. Refer to [Scanning](03_scanning.md).
+The selected option sets the next step of the flow. Refer to [Scanning the Schema Metadata](03_scanning.md).

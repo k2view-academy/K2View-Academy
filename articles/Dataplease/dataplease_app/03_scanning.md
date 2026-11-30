@@ -1,4 +1,4 @@
-# Scanning
+# Scanning the Schema Metadata
 
 ### Overview
 
@@ -42,4 +42,4 @@ The full Discovery job can also fail, for example when Fabric cannot connect to 
 
 If an earlier Catalog version exists, click **Use existing** to continue with it, otherwise click **Re-scan**. 
 
-When a Catalog version is available, the flow continues to [Selecting the Datasets](04_selecting_the_datasets.md).
+When a Catalog version is available, the flow continues to [Choosing the Datasets for Generation](04_selecting_the_datasets.md).

@@ -1,4 +1,4 @@
-# Dataplease Overview
+# Dataplease: Synthetic Test Data on Demand
 
 ### Overview
 
@@ -24,4 +24,4 @@ Dataplease generates data from metadata. It does not copy the original data rows
 
 **No source table rows are sent to the LLM.**
 
-For the end-to-end flow and the solution components, refer to [Dataplease Process](02_dataplease_process.md).
+For the end-to-end flow and the solution components, refer to [How Dataplease Generates Test Data](02_dataplease_process.md).
