@@ -114,10 +114,10 @@ Studio AI is built into the Fabric Web Studio; from Fabric 8.5.2 its default age
         <tr>
             <td align="left">Studio AI Core Artifacts</td>
             <td>studio-ai-core-artifacts</td>
-            <td>1.5.1</td>
-            <td>Nov 11, 2026</td>
-            <td>8.4.7</td>
-            <td>The core Fabric skills for Studio AI (and for Claude Code, through the <strong>Init Claude Skills</strong> command): Broadway flows and actors, Logical Units, interfaces, web services, project helpers, troubleshooting, report and web app builders, security review and more. Before Fabric 8.5.2 it also adds the <strong>@k2-assistant</strong> and <strong>@k2-worker</strong> agents. Installs Studio AI Fabric Wiki as a dependency.</td>
+            <td>1.6.3</td>
+            <td>Nov 29, 2026</td>
+            <td>8.5.2</td>
+            <td>The core Fabric skills for Studio AI (and for Claude Code, through the <strong>Init Claude Skills</strong> command): Broadway flows and actors, Logical Units, interfaces, web services, project helpers, troubleshooting, report and web app builders, security review and more. From version 1.6 it ships skills only, since the <strong>@k2-assistant</strong> and <strong>@k2-worker</strong> agents are built into the Studio. For Fabric 8.4.7 - 8.5.1, use version 1.5.1, which also adds the agents. Installs Studio AI Fabric Wiki as a dependency.</td>
         </tr>
         <tr>
             <td align="left">Studio AI Fabric Wiki</td>
@@ -130,10 +130,10 @@ Studio AI is built into the Fabric Web Studio; from Fabric 8.5.2 its default age
         <tr>
             <td align="left">Studio AI Masking Skill</td>
             <td>studio-ai-masking-skill</td>
-            <td>1.0.0</td>
-            <td>Sep 14, 2026</td>
+            <td>2.0.1</td>
+            <td>Nov 29, 2026</td>
             <td>8.4.7</td>
-            <td>A Studio AI skill for data masking: analysis, implementation, validation and troubleshooting, based on the project's requirements and existing configuration. Installs Studio AI Core Artifacts as a dependency.</td>
+            <td>A Studio AI skill for data masking: analysis, implementation, validation and troubleshooting, based on the project's requirements and existing configuration, including in-place and sequence masking. Requires Python 3; TDM is needed for table-level, in-place and sequence masking, but not for LU-level masking. Installs Studio AI Core Artifacts as a dependency; on Fabric earlier than 8.5.2, first install Studio AI Core Artifacts 1.5.1 manually.</td>
         </tr>
         <tr>
             <td align="left">Studio AI Migration Skills</td>
