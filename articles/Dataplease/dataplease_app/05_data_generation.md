@@ -1,4 +1,4 @@
-# Data Generation
+# Generating Synthetic Data
 
 ### Overview
 
@@ -8,7 +8,7 @@ In this step, the [Dataplease AI Agent](../dataplease_assistant/01_dataplease_as
 
 The progress bar at the top of the screen shows three stages:
 
-1. **Building story** - The agent creates the data story from the user request. Refer to [Selecting the Datasets](04_selecting_the_datasets.md).
+1. **Building story** - The agent creates the data story from the user request. Refer to [Choosing the Datasets for Generation](04_selecting_the_datasets.md).
 2. **Generating** - The agent generates the data for each dataset.
 3. **Completed** - The generation is complete.
 
@@ -32,4 +32,4 @@ When the generation is complete, all three stages show a check mark, and each da
 
 If the generation of a dataset has warnings, a warning icon shows in the row of that dataset. Click the arrow to see the details. The summary panel then shows the **Generated with warnings** link.
 
-To examine the generated data, click **Preview generated data**. Refer to [Data Preview](06_data_preview.md).
+To examine the generated data, click **Preview generated data**. Refer to [Reviewing the Generated Data](06_data_preview.md).

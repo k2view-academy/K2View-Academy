@@ -1,4 +1,4 @@
-# Dataplease Assistant Overview
+# Working with the Dataplease Assistant
 
 ### Overview
 
@@ -8,7 +8,7 @@ After the user selects the datasets, the Dataplease Assistant connects the user 
 
 The Dataplease AI Agent changes natural-language requests into a **data story**. The data story controls the synthetic data generation. The agent:
 
-* Creates a coherent data story from the user request and the Catalog metadata. Refer to [Communicating with the Dataplease AI Agent](/articles/Dataplease/dataplease_assistant/02_communicating_with_the_agent.md#the-data-story).
+* Creates a coherent data story from the user request and the Catalog metadata. Refer to [Communicating with the AI Agent](/articles/Dataplease/dataplease_assistant/02_communicating_with_the_agent.md#the-data-story).
 * Keeps the data logically consistent across **multiple related datasets (tables)**.
 
 Dataplease sends metadata to the LLM. It does not send the source table rows. Refer to [Data Privacy: What Is Sent to the LLM](/articles/Dataplease/01_dataplease_overview.md#data-privacy-what-is-sent-to-the-llm).
@@ -21,7 +21,7 @@ The Dataplease Assistant panel is present during the full flow, described in the
 
   <img src="../images/dataplease_schema_list.jpg" alt="Assistant panel as a guiding script" style="zoom:75%;" />
 
-* When the user selects the datasets and clicks **Continue** (or **Save & Continue**) in [Selecting the Datasets](/articles/Dataplease/dataplease_app/04_selecting_the_datasets.md), Dataplease starts the Dataplease AI Agent. The panel then becomes an interactive chat, and the user can communicate freely with the agent.
+* When the user selects the datasets and clicks **Continue** (or **Save & Continue**) in [Choosing the Datasets for Generation](/articles/Dataplease/dataplease_app/04_selecting_the_datasets.md), Dataplease starts the Dataplease AI Agent. The panel then becomes an interactive chat, and the user can communicate freely with the agent.
 
   <img src="../images/dataplease_generation_special_requests.jpg" alt="Assistant panel as an interactive chat" style="zoom:75%;" />
 
@@ -33,4 +33,4 @@ The Dataplease AI Agent has these components:
 * **Catalog sub-agent** – Answers questions about the Catalog metadata of the selected datasets.
 * **Synthetic Data Generation (SDG) tool** – Generates the synthetic data for the selected datasets. The generation is based on the data story and the Catalog metadata. Dataplease saves the generated data in the staging DB.
 
-For more information about the requests and the data story, refer to [Communicating with the Dataplease AI Agent](/articles/Dataplease/dataplease_assistant/02_communicating_with_the_agent.md).
+For more information about the requests and the data story, refer to [Communicating with the AI Agent](/articles/Dataplease/dataplease_assistant/02_communicating_with_the_agent.md).

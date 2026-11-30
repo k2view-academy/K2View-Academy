@@ -1,10 +1,10 @@
-# Provisioning
+# Provisioning the Generated Data
 
 ### Overview
 
-In this step, Dataplease loads the generated data into the target. Dataplease uses the Fabric data management and provisioning capabilities, and the load mode that the user selected in [Data Preview](06_data_preview.md).
+In this step, Dataplease loads the generated data into the target. Dataplease uses the Fabric data management and provisioning capabilities, and the load mode that the user selected in [Reviewing the Generated Data](06_data_preview.md).
 
-The **Provisioning data** screen shows the progress in the same way as the data generation. The header shows the target interface and schema, for example *CRM_DB / main*.
+The **Provisioning data** screen shows the progress in the same way as the data generation. The header shows the selected interface and schema, for example *CRM_DB / main*.
 
 <img src="../images/dataplease_provisioning_progress.jpg" style="zoom:75%;" />
 

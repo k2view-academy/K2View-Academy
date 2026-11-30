@@ -1,4 +1,4 @@
-# Data Preview
+# Reviewing the Generated Data
 
 ### Overview
 
@@ -29,4 +29,4 @@ The Assistant asks how to load the data into the target interface and schema, fo
 
 The Assistant shows a description of the selected load mode.
 
-To load the data, click **Provision data**. Refer to [Provisioning](07_provisioning.md).
+To load the data, click **Provision data**. Refer to [Provisioning the Generated Data](07_provisioning.md).
