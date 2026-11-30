@@ -73,6 +73,8 @@ While a run is in progress, the case's bullet in the AI Explorer spins and the e
 
 ![AI Explorer with a suite expanded, showing test case bullets in each state](images/eval_tree_bullets.png)
 
+To stop a run, right-click the running case or suite in the AI Explorer and select **Stop Evaluation** (AI Fusion Studio 1.0.4). This works even while the run is still queued. If the run has already ended, the case simply shows its result. While a case or suite is running, **Run Evaluation**, **Rename**, **Move to Suite** and **Enable / Disable** are disabled in its menu.
+
 Studio stops waiting for a case after about five minutes without a result and marks it failed. The time the case's hooks take counts toward this limit.
 
 

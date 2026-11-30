@@ -605,7 +605,7 @@ To keep the dashboard current, schedule the analysis — for example a recurring
 The cleanup process deletes analyzed (`CLOSED`) sessions whose last activity is older than the retention period: their `ACTVSESSION`, `INSIGHTS` and `INSTANCES` rows, their data snapshots, and their `aifusion` LU instance.
 
 - **Retention period.** Set by the `RETENTION_DAYS` global (default 30, allowed range 7–365 days).
-- **Run it on demand** with the `cleanup/start` web service (`POST /api/cleanup/start`, optional `retention_days` parameter) or the `cleanupExecutor` pipeline.
+- **Run it on demand** with the `cleanup/start` web service (`POST /api/cleanup/start`, optional `retention_days` parameter) or the `ObservationCleaner` pipeline (called `cleanupExecutor` before AI Fusion 3.0.11). Evaluation storage has its own cleanup pipeline, `EvaluationCleaner` (formerly `storageCleanupExecutor`).
 - **Schedule it** by running the `aifusion.cleanupJob` flow once: it registers a Broadway job (uid `aifusion_cleanup_job`) that runs the cleanup every day at 02:00.
 - **Scope.** Only `CLOSED` sessions are deleted. Sessions that were never analyzed (`OPEN`, `ABORTED`) or whose batch analysis failed (`FAILED`) are kept, however old they are — run the analysis regularly so that sessions reach `CLOSED`. Renaming a chat updates its last-activity time, which postpones its cleanup.
 

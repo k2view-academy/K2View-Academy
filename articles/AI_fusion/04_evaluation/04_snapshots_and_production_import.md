@@ -50,7 +50,13 @@ Load the instance in that flow with the **`GetWithSnap`** actor instead of a pla
 - **During an evaluation run**, it does not read live data. It imports the snapshot recorded for that instance into an isolated copy and reads the copy, so the replay cannot change the baseline or the real instance.
 - It records which LU instances the session touched, which is what Observation export uses to include the data.
 
-Set the actor's `snapStepsMode` input explicitly to `none` (Studio still captures the first turn). Leaving it empty makes the hook fail on the first turn of every session.
+Set the actor's `snapStepsMode` input explicitly. Leaving it empty makes the hook fail on the first turn of every session. The modes are:
+
+- `none` — no extra snapshots (Studio still captures the first turn). The usual choice.
+- `first` — the first turn only.
+- `all` — every turn. Before AI Fusion 3.0.11 this mode was called `each step`.
+- `first+last` — the first and last turns; the snapshots of the turns in between are deleted.
+- `last` — only the last turn (AI Fusion 3.0.11 or later).
 
 ```yaml
 GetInstance:

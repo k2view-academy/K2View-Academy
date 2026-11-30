@@ -192,11 +192,11 @@ Eval suites and test cases have their own context menus in AI Explorer:
 </tr>
 <tr>
 <td>Eval suite (<code>.csv</code>)</td>
-<td><strong>New Test...</strong>, <strong>Run Evaluation</strong> (runs every enabled case in the suite), <strong>Rename...</strong>, <strong>Enable / Disable</strong> (enables the whole suite if any case is disabled, otherwise disables all cases), <strong>Delete</strong>, <strong>Reveal in Explorer</strong></td>
+<td><strong>New Test...</strong>, <strong>Run Evaluation</strong> (runs every enabled case in the suite), <strong>Stop Evaluation</strong> (while it runs), <strong>Rename...</strong>, <strong>Enable / Disable</strong> (enables the whole suite if any case is disabled, otherwise disables all cases), <strong>Delete</strong>, <strong>Reveal in Explorer</strong></td>
 </tr>
 <tr>
 <td>Test case</td>
-<td><strong>Run Evaluation</strong>, <strong>Duplicate</strong>, <strong>Rename...</strong>, <strong>Move to Suite...</strong> (to another suite of the same agent), <strong>Enable / Disable</strong>, <strong>Delete</strong></td>
+<td><strong>Run Evaluation</strong>, <strong>Stop Evaluation</strong> (while it runs), <strong>Duplicate</strong>, <strong>Rename...</strong>, <strong>Move to Suite...</strong> (to another suite of the same agent), <strong>Enable / Disable</strong>, <strong>Delete</strong></td>
 </tr>
 </tbody>
 </table>

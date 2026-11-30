@@ -77,7 +77,7 @@ Click **Start chat** (or **Cancel**). The cursor moves to the message box (*Mess
 
 Only one chat streams at a time. Starting a new chat, or sending in another chat, stops the reply that is still streaming. You can type your next message while a reply streams; sending is enabled once it finishes.
 
-The editor keeps your chats for each agent file, so you can switch between **Editor** and **Preview** without losing the conversation. Reopening the agent starts on an empty Preview; use **Show chat history** to return to an earlier session.
+The editor keeps your chats for each agent file, so you can switch between **Editor** and **Preview** without losing the conversation. Reopening the agent starts on an empty Preview; use **Show chat history** to return to an earlier session. From AI Fusion Studio 1.0.4 (with AI Fusion 3.0.11), the inputs you entered for a chat are saved with it and shown again when you reopen it. Privileged values, such as a pinned `now`, are not saved.
 
 
 ## Reading an Answer

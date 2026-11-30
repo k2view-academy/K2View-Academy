@@ -26,13 +26,13 @@ AI Fusion 3 is delivered as a set of K2exchange extensions that you install into
 <td><strong>aifusion</strong></td>
 <td>Yes</td>
 <td>The core platform: the <code>aifusion</code> Data Product (agent runtime, session tables, observation and evaluation flows, Observation web application), the AI Fusion web services in <code>k2_ws</code>, shared actors such as <code>AgentInvoke</code>, <code>LLMInvoke</code> and <code>Embed</code>, the <code>Vectors</code> LU and SQLite vector library, and the <code>assurance</code>, <code>evaluation_storage</code> and <code>snapshot_storage</code> interfaces.</td>
-<td>3.0.10 · 8.5.0</td>
+<td>3.0.11 · 8.5.0</td>
 </tr>
 <tr>
 <td><strong>aifusion-studio</strong> (AI Fusion - Studio)</td>
 <td>Yes</td>
 <td>The Studio development experience: AI Explorer, Agent Editor, Preview chat and Trace, Eval Editor, and the Studio AI skills for building agents and diagnosing answers.</td>
-<td>1.0.3 · 8.5.2</td>
+<td>1.0.4 · 8.5.2</td>
 </tr>
 <tr>
 <td><strong>pipeline</strong></td>

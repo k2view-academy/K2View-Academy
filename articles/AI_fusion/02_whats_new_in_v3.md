@@ -77,7 +77,7 @@ This article summarizes the changes and what they mean if you are moving from AI
 
 ## Removed or Replaced
 
-- The `Chat` actor, the `chat` web service and the actors `ChatPromptBuilder`, `ChatSessionParams`, `SetChatSessionParam`, `WriteToOutputStream`, `PrependParamsToStream` and `SaveState` were removed (deprecated in 3.0.0, deleted in 3.0.4). Use the `agent` web service or the `AgentInvoke` actor instead.
+- The `Chat` actor, the `chat` web service and the actors `ChatPromptBuilder`, `ChatSessionParams`, `SetChatSessionParam`, `WriteToOutputStream`, `PrependParamsToStream` and `SaveState` were removed (deprecated in 3.0.0, deleted in 3.0.4). Use the `agent` web service or the `AgentInvoke` actor instead. The old `chat` web service is not restored. From 3.0.11, clients that need a plain-text stream can call a new `chat` endpoint: it is the `agent` endpoint with a plain-text response, and it takes the `agent` parameters, not those of the old service. See [Plain-Text Answers](/articles/AI_fusion/02_agents/09_invoking_agents.md#plain-text-answers).
 - The vector ingestion pipelines, the chunker and the domain demos are no longer part of the core extension. The banking demo ships in the separate **aifusion-banking-demo** extension (AI Fusion - Banking Demo).
 - `.agent` files and earlier agent keys (`input_params`, `content_flows`, `hooks.fabric_get`, nested `tools: {built_in, custom}`, `search_reference.dir`) are obsolete. Agent inputs are now inferred from the hook flows.
 - The web Evaluation workspace, `aifusion.evaluatorPipeline` and MTable-based suites are replaced by per-agent eval suites in Studio. AI-assisted "Copilot" and "Autopilot" test generation are replaced by the Studio AI test generator.

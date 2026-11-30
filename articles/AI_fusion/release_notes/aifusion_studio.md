@@ -5,12 +5,25 @@ Release notes of the **aifusion-studio** extension (AI Fusion - Studio). The new
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v1.0.4">1.0.4</a> — November 30, 2026</li>
 <li><a href="#v1.0.3">1.0.3</a> — November 9, 2026</li>
 <li><a href="#v1.0.2">1.0.2</a> — November 6, 2026</li>
 <li><a href="#v1.0.1">1.0.1</a> — September 29, 2026</li>
 <li><a href="#v1.0.0">1.0.0</a> — September 28, 2026 (GA)</li>
 <li><a href="#preview">0.0.x</a> — June–September 2026 (preview)</li>
 </ul>
+
+
+
+<a id="v1.0.4"></a>
+## Version 1.0.4
+
+**Released:** November 30, 2026 · **Minimum Fabric version:** 8.5.2 · **Requires:** aifusion 3.0.11
+
+- **Stop Evaluation.** Right-click a running test case or suite in the AI Explorer and choose **Stop Evaluation**, even if the run is still queued. See [Running Evaluations](/articles/AI_fusion/04_evaluation/03_running_and_results.md#running-from-studio).
+- While a case or suite is running, the commands that would conflict with the run (**Run Evaluation**, **Rename**, **Move to Suite**, **Enable / Disable**) are disabled.
+- "Couldn't start the evaluation" now appears only when the run fails to start; later errors show their own message.
+- **Preview:** the inputs you enter for a chat are saved with the conversation and shown again when you reopen it.
 
 
 

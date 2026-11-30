@@ -53,12 +53,23 @@ The endpoints run with the **caller's** permissions — none of them elevates pr
 <td>No</td>
 <td>A JSON object, passed as a string, with the agent's inputs, for example <code>{"customerId":"1001"}</code>. Inputs that the agent's hook flows mark as mandatory must be present, or the request fails before the stream opens with <code>Missing required input(s): ...</code>. Get each agent's inputs from the <a href="#agents-and-skills">agents</a> endpoint.</td>
 </tr>
+<tr>
+<td><code>responseFormat</code></td>
+<td>No</td>
+<td><code>sse</code> (default) streams the events described below. <code>text</code> streams only the answer as plain text; see <a href="#plain-text-answers">Plain-Text Answers</a>. Any other value returns HTTP 400. AI Fusion 3.0.11 or later.</td>
+</tr>
 </tbody>
 </table>
 
 `initParams` may not contain the key `now`. A pinned date and time is honored only for Evaluation runs; this endpoint rejects it with HTTP 400.
 
 The response has content type `text/event-stream`. Do not send an `Accept: text/event-stream` header — Fabric's content negotiation rejects it with HTTP 406. Omit the `Accept` header, or use the default.
+
+### Plain-Text Answers
+
+From AI Fusion 3.0.11, a client that cannot read Server-Sent Events can get the answer as plain text (`text/plain`): pass `responseFormat=text` to `/api/v1/agent`, or call `/api/v1/chat`, which takes the same parameters (`agent`, `content`, `sessionId`, `lu`, `initParams`) and always returns plain text.
+
+The plain-text stream contains the main agent's answer as it is generated, the question when the agent asks the user something (`ask_user`), and the error message if the turn fails. Thinking, tool calls, to-dos and sub-agent messages are left out. A blank line separates the agent's narration, such as "Let me check your balance.", from the text that follows a tool call.
 
 ### Errors Before and After the Stream Opens
 

@@ -5,6 +5,7 @@ Release notes of the **aifusion** extension, versions 3.x. The newest version is
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v3.0.11">3.0.11</a> — November 29, 2026</li>
 <li><a href="#v3.0.10">3.0.10</a> — November 9, 2026</li>
 <li><a href="#v3.0.9">3.0.9</a> — November 5, 2026</li>
 <li><a href="#v3.0.8">3.0.8</a> — October 19, 2026</li>
@@ -13,6 +14,33 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v3.0.4">3.0.4</a> — August 18, 2026</li>
 <li><a href="#v3.0.0">3.0.0</a> — August 2026</li>
 </ul>
+
+
+
+<a id="v3.0.11"></a>
+## Version 3.0.11
+
+**Released:** November 29, 2026 · **Minimum Fabric version:** 8.5.0 (8.5.2 required for AI Fusion Studio 1.0.4)
+
+After upgrading, redeploy the `aifusion` Data Product and `k2_ws`. The deploy also adds any new columns to the existing Observation insights tables, on SQLite and Postgres.
+
+### Agents
+
+- **Plain-text answers from the API.** Clients that cannot read Server-Sent Events can now get the answer as plain text: pass `responseFormat=text` to `/api/v1/agent`, or call the new `/api/v1/chat` endpoint, which takes the same parameters. Only the answer text, questions to the user and error messages are sent. See [Invoking Agents](/articles/AI_fusion/02_agents/09_invoking_agents.md#plain-text-answers).
+- **Linked sub-agents from another Data Product work on their own.** A sub-agent linked from another LU now finds its own hooks, tools, skills and sub-agents in its own LU. Before, they were looked up in the calling agent's LU, so its hooks and tools failed and its skills were not loaded. See [Linked Agents from Other Data Products](/articles/AI_fusion/02_agents/06_subagents_and_delegation.md#linked-agents-from-other-data-products).
+- **Init params from API calls are saved** with the conversation, so test cases saved from such conversations, and conversations exported from Observation, keep the agent's inputs.
+
+### Evaluation
+
+- **Clearer failures.** If the judge returns an empty or invalid reply, or the case's snapshot cannot be prepared, the test case now fails with a clear message instead of getting a partial score or running on the original data.
+- **New snapshot mode `last`**, which keeps only the last turn's snapshot. `first+last` now keeps only the first and last snapshots. See [Snapshots](/articles/AI_fusion/04_evaluation/04_snapshots_and_production_import.md#making-an-agent-snapshot-ready).
+- Imported snapshots are never refreshed from live data during a run.
+- Test cases that check only performance dimensions no longer call the judge.
+
+### Breaking Changes
+
+- The cleanup pipelines are renamed: `cleanupExecutor` is now `ObservationCleaner`, and `storageCleanupExecutor` is now `EvaluationCleaner`. Update any jobs or schedules that use the old names.
+- The `each step` snapshot mode of the `Snap` actor is renamed to `all`. Change flows that use `each step`.
 
 
 

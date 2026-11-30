@@ -63,7 +63,7 @@ sub_agents:
     lu: customer_crm            # a top-level agent in another LU
 ```
 
-A linked agent runs with its own definition and settings (it does not inherit the caller's settings).
+A linked agent runs with its own definition and settings (it does not inherit the caller's settings). From AI Fusion 3.0.11, its hook flows, tool flows, skills and sub-agents are looked up in its own Data Product first and then in `aifusion`, exactly as when it runs on its own; its reference search, plan mode, widgets and domain schema also use its own Data Product.
 
 ### Adjusting Sub-Agents
 
