@@ -19,6 +19,17 @@ The Dataplease app walks the user through the following steps:
 
 Throughout this flow, the Dataplease Assistant panel stays present alongside the main screen. Before the dataset selection is locked, the panel explains each step and reacts to the user's selections. After the dataset selection is locked, the panel becomes a chat with the Dataplease AI Agent.
 
+### High-Level Architecture
+
+The diagram shows the main Dataplease components and the connections between them:
+
+* The Dataplease Web Application sends the user requests to the Dataplease AI Agent.
+* The Dataplease AI Agent gets the Catalog metadata through the Catalog Agent. It uses the Synthetic Data Generation Agent to generate the data.
+* Data Discovery & Catalog scans the metadata of the target system and keeps it as Catalog versions.
+* The Data Orchestration Process loads the generated data into the target system.
+
+![](images/dataplease_high_level_architecture.png)
+
 ### Solution Components
 
 Dataplease is built on the following K2view tools:
