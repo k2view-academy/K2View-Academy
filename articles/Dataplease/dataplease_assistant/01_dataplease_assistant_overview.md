@@ -29,8 +29,8 @@ The Dataplease Assistant panel is present during the full flow, described in the
 
 The Dataplease AI Agent has these components:
 
-* **Dataplease AI Agent** – The main agent. It reads each user request and decides on the next action. It sends Catalog questions to the Catalog sub-agent. For data generation requests, it creates the data story and then uses the SDG tool to generate the data.
-* **Catalog sub-agent** – Answers questions about the Catalog metadata of the selected datasets.
+* **Dataplease AI Agent** – The main agent. It reads each user request and decides on the next action. It sends Catalog questions to the Catalog Agent. For data generation requests, it creates the data story and then uses the SDG tool to generate the data.
+* **Catalog Agent** – Answers questions about the Catalog metadata of the selected datasets.
 * **Synthetic Data Generation (SDG) tool** – Generates the synthetic data for the selected datasets. The generation is based on the data story and the Catalog metadata. Dataplease saves the generated data in the staging DB.
 
 For more information about the requests and the data story, refer to [Communicating with the AI Agent](/articles/Dataplease/dataplease_assistant/02_communicating_with_the_agent.md).
