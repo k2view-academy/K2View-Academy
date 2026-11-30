@@ -16,6 +16,20 @@ Please check the release notes for component version support, such as Kafka, Neo
 		</tr>
 		<tr>
             <td align="left">
+                <p><a href="/Release_Notes/V8.5/Fabric_Release_Notes_V8.5.4.pdf">8.5.4</a></p>
+                <p>Nov 30, 2026</p>
+            </td>
+            <td>
+			</td>
+            <td>
+                <p>docker pull docker.share.cloud.k2view.com/k2view-images/fabric:8.5.4_110</p>
+                <p>docker pull docker.share.cloud.k2view.com/k2view-images/fabric-studio:8.5.4_110</p>
+            </td>
+            <td>18.4</td>
+            <td>4.1.8</td>
+        </tr>
+		<tr>
+            <td align="left">
                 <p><a href="/Release_Notes/V8.5/Fabric_Release_Notes_V8.5.3.pdf">8.5.3</a></p>
                 <p>Oct 27, 2026</p>
             </td>
