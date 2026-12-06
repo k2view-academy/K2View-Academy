@@ -81,6 +81,18 @@ The options are passed as command-line arguments. They can also be set as enviro
 <td><p>21</p></td>
 </tr>
 <tr>
+<td><p>-jd / --java-dependencies</p></td>
+<td><p>JAVA_DEPS</p></td>
+<td><p>Downloads the project's Java dependencies with Maven into the project <code>lib</code> folder before compiling. Set to <code>all</code> to use every <code>java-dependencies.xml</code> file under the project directory, or to the path of a specific Maven POM file. See <a href="#download-java-dependencies-with-maven">Download Java Dependencies with Maven</a>. Available starting from Fabric V8.5.4.</p></td>
+<td><p>No download</p></td>
+</tr>
+<tr>
+<td><p>-ms / --maven-settings</p></td>
+<td><p>MAVEN_SETTINGS</p></td>
+<td><p>Path to a Maven <code>settings.xml</code> file used to download the Java dependencies, for example to use a private repository and credentials. Used only together with <code>-jd</code>. Available starting from Fabric V8.5.4.</p></td>
+<td><p>The build machine's Maven settings (<code>~/.m2/settings.xml</code>)</p></td>
+</tr>
+<tr>
 <td><p>-h / --help</p></td>
 <td><p></p></td>
 <td><p>Displays usage information.</p></td>
@@ -102,6 +114,35 @@ The options are passed as command-line arguments. They can also be set as enviro
 ~~~
 
 After a successful build, each LU folder under the output directory contains `ludb.jar` and `ludbXMLs.zip`.
+
+### Download Java Dependencies with Maven
+
+This step is optional. Starting from Fabric V8.5.4, instead of committing third-party JAR files into the project's `lib` folder, you can list them in a Maven POM file (usually `java-dependencies.xml`) and add the `-jd` option. Maven then downloads them, including transitive dependencies, into `lib` before compiling. Without `-jd`, the build works as before. Maven (`mvn`) must be installed on the build machine.
+
+~~~xml
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>my.project</groupId>
+  <artifactId>my-project-deps</artifactId>
+  <version>1.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.14.0</version>
+    </dependency>
+  </dependencies>
+</project>
+~~~
+
+~~~bash
+./buildArtifacts.sh -pd /opt/apps/MyProject -jd all
+~~~
+
+- `-jd all` uses every `java-dependencies.xml` under the project directory. `-jd <FILE>` uses one POM file.
+- To use a private repository or credentials, pass a Maven `settings.xml` with `-ms`.
+- If a download fails, the build stops and no artifacts are built.
+- Downloaded JARs stay in `lib`. After changing a dependency version, remove the old JAR or build from a clean checkout.
 
 ## Next Step
 
