@@ -46,7 +46,7 @@ Here’s an overview of the different components and how their class loading wor
 
 - Each LU is packaged as a JAR during the project build process.
 
-- The LU JAR also includes all project-specific dependencies located in its `lib/` folder, such as custom or third-party libraries, either added manually or  brought by Exchange's extensions, and JDBC drivers.
+- The LU JAR also includes all project-specific dependencies located in its `lib/` folder, such as custom or third-party libraries, either added manually or  brought by Exchange's extensions, and JDBC drivers. Starting from Fabric V8.5.4, third-party libraries can also be downloaded into `lib/` with Maven at build time (see [Download Java Dependencies with Maven](/articles/16_deploy_fabric/03_build_artifacts.md#download-java-dependencies-with-maven)).
 
   Including the full dependency set inside LUs ensures:
 

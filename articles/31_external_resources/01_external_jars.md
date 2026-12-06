@@ -21,6 +21,8 @@ This article discusses the following:
 4. Add the code for importing the required JAR classes. 
 5. Use the JAR classes and methods in the Fabric object.
 
+> Starting from Fabric V8.5.4, when building artifacts on a server, the JAR files can also be downloaded with Maven at build time instead of being committed into the **lib** folder. List them in a Maven POM file and run `buildArtifacts.sh` with the `-jd` option. For more information, see [Download Java Dependencies with Maven](/articles/16_deploy_fabric/03_build_artifacts.md#download-java-dependencies-with-maven).
+
 #### Deploying Java JAR Libraries in the Server
 
 After the JAR files are associated to a specific project in the Fabric Studio, to be deployed they must be copied into the project in the Fabric server.

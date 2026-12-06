@@ -147,6 +147,12 @@ The options are passed as command-line arguments. They can also be set as enviro
 <td><p>21</p></td>
 </tr>
 <tr>
+<td><p>-jd / --java-dependencies</p></td>
+<td><p>JAVA_DEPS</p></td>
+<td><p>Downloads the project's Java dependencies with Maven before the build. Set to <code>all</code> or to the path of a Maven POM file. Passed to <code>buildArtifacts.sh</code>. See <a href="/articles/16_deploy_fabric/03_build_artifacts.md#download-java-dependencies-with-maven">Download Java Dependencies with Maven</a>. This script does not accept <code>-ms</code>, so Maven uses the build machine's settings (<code>~/.m2/settings.xml</code>). Available starting from Fabric V8.5.4.</p></td>
+<td><p>No download</p></td>
+</tr>
+<tr>
 <td><p>-a / --args</p></td>
 <td><p>ARGS</p></td>
 <td><p>Additional arguments passed to broadway.flow.</p></td>
