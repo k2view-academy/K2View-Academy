@@ -177,6 +177,11 @@ The app will automatically load this file based on the configured `aifusionAppId
 <td><code>block</code> / <code>none</code></td>
 <td>Show/hide trace info header</td>
 </tr>
+<tr>
+<td><code>--chat-new-conversation-display</code></td>
+<td><code>inline-flex</code> / <code>none</code></td>
+<td>Show/hide the <strong>New conversation</strong> button inside the chat (default <code>none</code>). Useful when the chat is embedded without the app header. From version 1.0.18.</td>
+</tr>
 </tbody>
 </table>
 

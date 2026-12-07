@@ -29,6 +29,9 @@ The central chat window displays the conversation between the user and the AI as
 - The sender identity (user or assistant name, e.g., 'Elite Assistant')
 - The message content with formatted responses, including bullet points, dates, and monetary values
 - Feedback icons (thumbs up, thumbs down, comment) allowing users to rate and annotate responses
+- A Copy button that copies the message text (from version 1.0.18)
+
+From version 1.0.18, the active conversation is kept in the browser for up to 8 hours: reopening the chat restores it, and other open tabs of the same customer stay in sync with it.
 
 ### Input Field
 
