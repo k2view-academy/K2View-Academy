@@ -19,11 +19,11 @@ Latest Release and Released Date are the versions published on K2exchange. Click
 <table>
     <thead>
         <tr>
-            <th align="left">AI Fusion Version</th>
-            <th>Latest Release</th>
-            <th>Released Date</th>
-            <th>Minimum Fabric Version</th>
-            <th>Status</th>
+            <th align="left" width="180px">AI Fusion Version</th>
+            <th width="180px">Latest Release</th>
+            <th width="180px">Released Date</th>
+            <th width="180px">Minimum Fabric Version</th>
+            <th width="180px">Status</th>
         </tr>
     </thead>
     <tbody>
@@ -54,6 +54,7 @@ Latest Release and Released Date are the versions published on K2exchange. Click
 
 
 
+
 ### AI Fusion Related Modules and Extensions
 
 Extensions that are used together with AI Fusion. From AI Fusion 3.0.8 they are installed separately.
@@ -61,13 +62,13 @@ Extensions that are used together with AI Fusion. From AI Fusion 3.0.8 they are 
 <table>
     <thead>
         <tr>
-            <th align="left">Module</th>
-            <th>Extension</th>
-            <th>Latest Release</th>
-            <th>Released Date</th>
-            <th>Minimum Fabric Version</th>
-            <th>Compatible AI Fusion</th>
-            <th>Description</th>
+            <th align="left" width="120px">Module</th>
+            <th width="120px">Extension</th>
+            <th width="120px">Latest Release</th>
+            <th width="120px">Released Date</th>
+            <th width="120px">Minimum Fabric Version</th>
+            <th width="120px">Compatible AI Fusion</th>
+            <th width="180px">Description</th>
         </tr>
     </thead>
     <tbody>
@@ -95,6 +96,7 @@ Extensions that are used together with AI Fusion. From AI Fusion 3.0.8 they are 
 
 
 
+
 ## Studio AI Extensions
 
 Studio AI is built into the Fabric Web Studio; from Fabric 8.5.2 its default agents (**@k2-assistant** and **@k2-worker**) are part of the Studio. The extensions below add the Fabric skills and the reference content that the skills use. They are not related to AI Fusion. See [Getting Started with Studio AI](/articles/04_fabric_studio/studio_ai/01_getting_started_with_studio_ai.md) and [Skills and Slash Commands](/articles/04_fabric_studio/studio_ai/11_skills_and_slash_commands.md).
@@ -102,12 +104,12 @@ Studio AI is built into the Fabric Web Studio; from Fabric 8.5.2 its default age
 <table>
     <thead>
         <tr>
-            <th align="left">Module</th>
-            <th>Extension</th>
-            <th>Latest Release</th>
-            <th>Released Date</th>
-            <th>Minimum Fabric Version</th>
-            <th>Description</th>
+            <th align="left" width="120px">Module</th>
+            <th width="150px">Extension</th>
+            <th width="150px">Latest Release</th>
+            <th width="150px">Released Date</th>
+            <th width="150px">Minimum Fabric Version</th>
+            <th width="180px">Description</th>
         </tr>
     </thead>
     <tbody>
@@ -148,6 +150,7 @@ Studio AI is built into the Fabric Web Studio; from Fabric 8.5.2 its default age
 
 
 
+
 ## AI Connectors
 
 LLM and MCP connectors are general Fabric AI extensions. They are not specific to AI Fusion, but AI Fusion agents use them to reach LLM providers and MCP servers. Install the connectors that your organization uses; see [LLM Connectors](/articles/AI_fusion/02_agents/10_llm_connectors.md) and [AI LLM Interface](/articles/24_non_DB_interfaces/15_LLM_interface.md).
@@ -155,12 +158,12 @@ LLM and MCP connectors are general Fabric AI extensions. They are not specific t
 <table>
     <thead>
         <tr>
-            <th align="left">Connector</th>
-            <th>Extension</th>
-            <th>Latest Release</th>
-            <th>Released Date</th>
-            <th>Minimum Fabric Version</th>
-            <th>Interface Types</th>
+            <th align="left" width="120px">Connector</th>
+            <th width="150px">Extension</th>
+            <th width="150px">Latest Release</th>
+            <th width="150px">Released Date</th>
+            <th width="150px">Minimum Fabric Version</th>
+            <th width="180px">Interface Types</th>
         </tr>
     </thead>
     <tbody>
@@ -172,6 +175,7 @@ LLM and MCP connectors are general Fabric AI extensions. They are not specific t
         <tr><td align="left">MCP Client (preview)</td><td>mcp</td><td>1.0.1</td><td>Apr 9, 2026</td><td>8.3.0</td><td>Mcp</td></tr>
     </tbody>
 </table>
+
 
 Connector notes:
 
