@@ -43,8 +43,8 @@ Latest Release and Released Date are the versions published on K2exchange. Click
         </tr>
         <tr>
             <td align="left">AI Fusion 1</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_1.md#v1.0.8">1.0.8</a></td>
-            <td>Jan 12, 2026</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_1.md#v1.0.18">1.0.18</a></td>
+            <td>Dec 7, 2026</td>
             <td>8.3.0</td>
             <td>Legacy</td>
         </tr>
