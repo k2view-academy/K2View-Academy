@@ -433,7 +433,7 @@
 			]
 		},
 		{
-			"group display name": "Installation, Upgrades & Runbooks",
+			"group display name": "Installation and Upgrades",
 			"group icon": "images/deployment-icon.png",
 			"visible in main": true,
 			"topics": [
@@ -565,28 +565,28 @@
 	"KB": [
 		{
 			"KB display name": "Product Release Notes",
-			"KB display text": "Product release notes documents, including the latest features description and a list of fixes per each release.",
+			"KB display text": "New features, enhancements, and fixed issues for each product release..",
 			"KB icon": "images/icon-release.png",
 			"link": "Academy/Release_Notes/V8.5/Fabric_Release_Notes_V8.5.0.pdf.html",
 			"visible": true
 		},
 		{
 			"KB display name": "Product Versions",
-			"KB display text": "List of Fabric, ADI, TDM and AI Fusion available versions, including their release information and end of life date.",
+			"KB display text": "Available versions of Fabric, TDM, ADI, and GenAI Data Fusion, with release and end-of-life dates.",
 			"KB icon": "images/product_version_icon.png",
 			"link": "Academy/articles/Product_Versions/README.html",
 			"visible": true
 		},
 		{
 			"KB display name": "Technical Notes",
-			"KB display text": "Administration, installation, how-to, and operations technical notes.",
+			"KB display text": "Step-by-step guides for administration, configuration, and operations tasks.",
 			"KB icon": "images/administration_icon.png",
 			"link": "Academy/articles/44_administration_and_operations/README.html",
 			"visible": true
 		},
 		{
 			"KB display name": "Best Practices",
-			"KB display text": "Recommended tools, best practices and examples. Tips & tricks for working with Fabric.",
+			"KB display text": "Recommended methods, tools, and examples for working with K2view products.",
 			"KB icon": "images/icon-best.png",
 			"link": "Academy/articles/COE/README.html",
 			"visible": true
