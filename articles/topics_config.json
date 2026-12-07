@@ -565,7 +565,7 @@
 	"KB": [
 		{
 			"KB display name": "Product Release Notes",
-			"KB display text": "New features, enhancements, and fixed issues for each product release..",
+			"KB display text": "New features, enhancements, and fixed issues for each product release.",
 			"KB icon": "images/icon-release.png",
 			"link": "Academy/Release_Notes/V8.5/Fabric_Release_Notes_V8.5.0.pdf.html",
 			"visible": true
