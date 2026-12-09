@@ -34,3 +34,5 @@ The Dataplease AI Agent has these components:
 * **Synthetic Data Generation (SDG) tool** – Generates the synthetic data for the selected datasets. The generation is based on the data story and the Catalog metadata. Dataplease saves the generated data in the staging DB.
 
 For more information about the requests and the data story, refer to [Communicating with the AI Agent](/articles/Dataplease/dataplease_assistant/02_communicating_with_the_agent.md).
+
+To find a previous conversation and continue it, refer to [Working with the Chat History](/articles/Dataplease/dataplease_assistant/03_chat_history.md).
