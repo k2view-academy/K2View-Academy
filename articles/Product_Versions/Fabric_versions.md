@@ -34,6 +34,8 @@ Please check the release notes for component version support, such as Kafka, Neo
                 <p>Oct 27, 2026</p>
             </td>
             <td>
+				<p><a href="/Release_Notes/V8.5/Fabric_Release_Notes_V8.5.3_HF1.pdf">HF1</a></p>
+                <p>Dec 9, 2026</p>
 			</td>
             <td>
                 <p>docker pull docker.share.cloud.k2view.com/k2view-images/fabric:8.5.3_37</p>
