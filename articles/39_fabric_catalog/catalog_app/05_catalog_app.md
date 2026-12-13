@@ -6,7 +6,7 @@ The Catalog application is accessible from the [K2view Web Framework](/articles/
 
 The Catalog has a top bar for navigation, which includes the following areas:
 
-* The **Navigator** displays the Catalog tree. It allows to navigate through the Catalog tree and to perform various activities. The Navigator is described in this article, in the following sub-sections:
+* The **Navigator** presents the Catalog tree, where you can navigate between nodes and perform various activities. The Navigator is described in this article, in the following sub-sections:
 
   * [Navigator's main area](05_catalog_app.md#navigators-main-area), which displays the Catalog tree.
 
@@ -14,9 +14,9 @@ The Catalog has a top bar for navigation, which includes the following areas:
 
   * [Properties tab](05_catalog_app.md#properties-tab), which displays the properties of the selected node or relation.
 
-* The **Discovery** displays the Discovery job execution progress. It allows to either re-run the job for a selected data platform or stop the currently running job. For more information about the Discovery job execution monitor click [here](12_discovery_monitor.md). 
+* The **Discovery** allows monitoring the Discovery progress, re-running the job for a selected data platform, or stopping the currently running job. For more information, see [Monitoring Discovery Progress](12_discovery_monitor.md). 
 
-* The **Settings** allows to view and edit the pre-defined Catalog configuration. For more information about the Catalog Settings click [here](10_catalog_settings.md). 
+* The **Settings** displays the pre-defined Catalog configuration, which you can edit. For more information, see [Configuring Catalog Rules and Settings](10_catalog_settings.md). 
 
 The URL of each Catalog screen is described in [Deep Linking](05_catalog_app.md#deep-linking).
 
