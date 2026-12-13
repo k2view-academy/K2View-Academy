@@ -79,7 +79,7 @@ Clicking on any dataset node opens its context menu, which includes the followin
 
     ​	<img src="../images/legend.png" style="zoom: 67%;" />
 
-  * ​
+  * 
 
   * To collapse an expanded dataset, click the three dots in the corner of the node. To do so for all dataset nodes together, click the <img src="../images/eye.png" alt="." style="zoom:80%;" /> icon in the Catalog's Legend.
 
@@ -148,13 +148,34 @@ The ```<version>``` should be either the word **latest**, or alternatively the l
 
 #### Discovery and Catalog Settings
 
-| Screen                                | URL                             |
-| ------------------------------------- | ------------------------------- |
-| Discovery Monitor                     | /app/catalog/discovery          |
-| Catalog Settings / Classifier Regex   | /app/catalog/classifier-regex   |
-| Catalog Settings / PII & Masking      | /app/catalog/pii-masking        |
-| Catalog Settings / Sequences          | /app/catalog/sequences          |
-| Catalog Settings / Discovery Pipeline | /app/catalog/discovery-pipeline |
+<table style="width: 900px;">
+<tbody>
+<tr>
+<td style="width: 400px;"><strong>Screen</strong></td>
+<td style="width: 500px;"><strong>URL</strong></td>
+</tr>
+<tr>
+<td>Discovery Monitor</td>
+<td>/app/catalog/discovery</td>
+</tr>
+<tr>
+<td>Catalog Settings / Classifier Regex</td>
+<td>/app/catalog/classifier-regex</td>
+</tr>
+<tr>
+<td>Catalog Settings / PII &amp; Masking</td>
+<td>/app/catalog/pii-masking</td>
+</tr>
+<tr>
+<td>Catalog Settings / Sequences</td>
+<td>/app/catalog/sequences</td>
+</tr>
+<tr>
+<td>Catalog Settings / Discovery Pipeline</td>
+<td>/app/catalog/discovery-pipeline</td>
+</tr>
+</tbody>
+</table>
 
 <web>
 
