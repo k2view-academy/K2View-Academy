@@ -14,11 +14,11 @@ The Catalog has a top bar for navigation, which includes the following areas:
 
   * [Properties tab](05_catalog_app.md#properties-tab), which displays the properties of the selected node or relation.
 
-  * Catalog's [deep linking](05_catalog_app.md#deep-linking) mechanism.
-
-* The **Monitor** displays the Discovery job execution progress. It allows to either re-run the job for a selected data platform or stop the currently running job. For more information about the Discovery job execution monitor click [here](12_discovery_monitor.md). 
+* The **Discovery** displays the Discovery job execution progress. It allows to either re-run the job for a selected data platform or stop the currently running job. For more information about the Discovery job execution monitor click [here](12_discovery_monitor.md). 
 
 * The **Settings** allows to view and edit the pre-defined Catalog configuration. For more information about the Catalog Settings click [here](10_catalog_settings.md). 
+
+The URL of each Catalog screen is described in [Deep Linking](05_catalog_app.md#deep-linking).
 
 ### Navigator's Main Area
 
@@ -124,6 +124,10 @@ Note that in case there are more than one *refers to* relation between 2 dataset
 
 ### Deep Linking
 
+Each Catalog screen has a URL. Use the URL to share a direct link to a screen or to a node in the Catalog tree.
+
+#### Navigator
+
 When navigating the Catalog tree and clicking a node, the node's path is added to the application URL using the following format:
 
 ~~~
@@ -141,6 +145,16 @@ The ```<version>``` should be either the word **latest**, or alternatively the l
 ~~~
 /app/catalog/V2/CRM_DB/public/customer/customer_id
 ~~~
+
+#### Discovery and Catalog Settings
+
+| Screen                                | URL                             |
+| ------------------------------------- | ------------------------------- |
+| Discovery Monitor                     | /app/catalog/discovery          |
+| Catalog Settings / Classifier Regex   | /app/catalog/classifier-regex   |
+| Catalog Settings / PII & Masking      | /app/catalog/pii-masking        |
+| Catalog Settings / Sequences          | /app/catalog/sequences          |
+| Catalog Settings / Discovery Pipeline | /app/catalog/discovery-pipeline |
 
 <web>
 

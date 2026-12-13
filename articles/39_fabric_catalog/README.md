@@ -6,7 +6,7 @@
 	<li><a href="/articles/39_fabric_catalog/03_discovery_process.md">How Data Discovery Works</a></li>
 	<li><a href="/articles/39_fabric_catalog/04_discovery_pipeline.md">Discovery Pipeline: Steps and Plugins</a></li>
 	<li><a href="/articles/39_fabric_catalog/05_cataloging_of_files.md">Discovering and Cataloging Files</a></li>
-	<li><a href="/articles/39_fabric_catalog/06_open_api_support.md">Discovering REST APIs (OpenAPI)</a></li>
+	<li><a href="/articles/39_fabric_catalog/06_open_api_support.md">Discovering OpenAPIs</a></li>
 	<li><a href="/articles/39_fabric_catalog/04a_catalog_integration_with_fabric.md">Catalog Integration with Fabric Studio</a></li>
 	<li><a href="/articles/39_fabric_catalog/20_catalog_APIs.md">Catalog APIs</a></li>
 	<li><a href="/articles/39_fabric_catalog/21_advanced_settings.md">Discovery Advanced Configuration</a></li>
