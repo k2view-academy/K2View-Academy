@@ -1,4 +1,4 @@
-# Tracking Changes Across Catalog Versions
+# Tracking Changes Across Versions
 
 K2view's Catalog supports **versioning**, which is the ability to create a new Catalog version in the Neo4j Graph DB whenever the Discovery process runs and detects differences compared to the previous version.
 

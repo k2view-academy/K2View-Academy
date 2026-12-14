@@ -1,4 +1,4 @@
-# Searching Data Assets in the Catalog
+# Searching in the Catalog
 
 ### Overview
 

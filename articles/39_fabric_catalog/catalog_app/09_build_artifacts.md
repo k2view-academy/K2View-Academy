@@ -1,4 +1,4 @@
-# Building Catalog Artifacts for Masking and Synthetic Data
+# Building Catalog Artifacts
 
 ### Overview
 
