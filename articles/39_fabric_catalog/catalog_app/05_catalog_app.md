@@ -4,9 +4,15 @@
 
 The Catalog application is accessible from the [K2view Web Framework](/articles/30_web_framework/01_web_framework_overview.md) by selecting the **Catalog** from the menu. Upon opening, the application displays the data retrieved from the Neo4j Graph DB and it allows navigating from one level to another through a data model’s graph, expanding and/or collapsing various nodes, searching for nodes, viewing their properties, and more.
 
+<web>
+
+The Catalog can also be accessed from the [DB Interface Explorer](/articles/04_fabric_studio/25_web_data_explorer.md) tab in the Web Studio. For more information, see [Open in Catalog](/articles/39_fabric_catalog/04a_catalog_integration_with_fabric.md#open-in-catalog).
+
+</web>
+
 The Catalog has a top bar for navigation, which includes the following areas:
 
-* The **Navigator** presents the Catalog tree, where you can navigate between nodes and perform various activities. The Navigator is described in this article, in the following sub-sections:
+* The **Navigator** presents the Catalog tree, where you can navigate between nodes and perform various activities. The Navigator is described in this article, in the following subsections:
 
   * [Navigator's main area](05_catalog_app.md#navigators-main-area), which displays the Catalog tree.
 
@@ -18,7 +24,7 @@ The Catalog has a top bar for navigation, which includes the following areas:
 
 * The **Settings** displays the pre-defined Catalog configuration, which you can edit. For more information, see [Configuring Catalog Rules and Settings](10_catalog_settings.md). 
 
-The URL of each Catalog screen is described in [Deep Linking](05_catalog_app.md#deep-linking).
+For the URL of each Catalog screen, see [Deep Linking](05_catalog_app.md#deep-linking).
 
 ### Navigator's Main Area
 
@@ -28,7 +34,7 @@ The Catalog Navigator's main area enables navigation between different hierarchy
 
 The initial view displays the data platform nodes (the data source interfaces defined in the Fabric project), for which the Discovery process is performed. In case the Discovery process hasn't been executed on any project interface, the main area would be empty. 
 
-The Catalog's Legend, which presents the 3 node types with their respective icons, allows to hide or unhide all the elements of the same type.
+The Catalog's Legend, which presents the 3 node types with their respective icons, allows hiding or unhiding all the elements of the same type.
 
 <img src="../images/catalog_app.png" style="zoom:75%;" />
 
@@ -39,7 +45,7 @@ The Navigator displays the latest Catalog version by default. The version number
 * **View** another version, by clicking its number in the drop-down list.
 * **Compare** between 2 versions, by clicking the compare <img src="../images/compare.png" style="zoom:75%;" /> icon.  
 
-[Click here for more information about the Catalog Versioning](06_catalog_versioning.md).
+For more information, see [Tracking Changes Across Catalog Versions](06_catalog_versioning.md).
 
 **Data Platform and Schema's Context Menu**
 
@@ -59,7 +65,7 @@ The context menu allows performing the following actions:
 
 * **Focus** <img src="../images/focus.png" style="zoom:80%;" /> on the next level elements.
   * The Focus action differs from the Expand action in a way that it dives into the next hierarchy level, eliminating other nodes from the screen.
-  * For example, when<img src="../images/focus.png" style="zoom:80%;" />is clicked on a schema node, the Catalog will only display the dataset nodes of the selected schema. 
+  * For example, when <img src="../images/focus.png" style="zoom:80%;" /> is clicked on a schema node, the Catalog will only display the dataset nodes of the selected schema. 
 
   * In the Focus view, breadcrumbs are displayed in the upper-left corner of the main area, indicating your path within the Catalog tree. The breadcrumbs are clickable, and they allow to navigate up the tree.
 
@@ -79,8 +85,6 @@ Clicking on any dataset node opens its context menu, which includes the followin
 
     ​	<img src="../images/legend.png" style="zoom: 67%;" />
 
-  * 
-
   * To collapse an expanded dataset, click the three dots in the corner of the node. To do so for all dataset nodes together, click the <img src="../images/eye.png" alt="." style="zoom:80%;" /> icon in the Catalog's Legend.
 
 * **Hide** <img src="../images/hide.png" style="zoom:80%;" /> an element from the window.
@@ -90,16 +94,16 @@ Clicking on any dataset node opens its context menu, which includes the followin
 The menu bar is a toolbar located at the top of the window, featuring the following options:
 
 * **Actions** menu:
-  * **Build artifacts**: Initiate the building of Catalog artifacts. Starting from Fabric V8.4, you can build artifacts for the entire Catalog or a selected data platform. You can track the progress and see when the action is completed. For more information about Catalog artifacts, click [here](09_build_artifacts.md).
-  * **Edit catalog**: Switch the Catalog to Edit mode to perform manual overrides. For more information about manual overrides, click [here](07_manual_overrides.md).
-  * **Revert**: Revert the entire Catalog or a selected data platform to an earlier version. Available in V8.4. For more information about reverting, click [here](16_revert_catalog_version.md). 
-  * **Delete**: Delete the entire Catalog or a selected data platform from the Neo4j Graph DB. Available in V8.4. For more information about deletion, click [here](17_delete_catalog.md).
-  * **Hidden nodes**: View the list of nodes, hidden from the Catalog's graph. Clicking a node in this list, unhides it and returns to the Catalog graph.
-* **Search** <img src="../images/search.png" style="zoom:90%;" /> the Catalog. For more information about the Catalog search, click [here](08_search_catalog.md). 
-* **Filter** <img src="../images/filter.png" style="zoom:90%;" /> the Catalog graph by property. When a filter is set, the icon changes its color to orange. For more information about the Catalog filter, click [here](08a_filter_catalog.md). 
-* **Bulk**  <img src="../images/bulk_icon.png" > indicates whether there are entities in bulk. When the bulk is not empty, the icon changes its color to orange. Available in V8.3. For more information about the Catalog bulk creation, click [here](14_1_bulk_creation.md). 
+  * **Build artifacts**: Initiate the building of Catalog artifacts. Starting from Fabric V8.4, you can build artifacts for the entire Catalog or a selected data platform. You can track the progress and see when the action is completed. For more information, see [Building Catalog Artifacts for Masking and Synthetic Data](09_build_artifacts.md).
+  * **Edit catalog**: Switch the Catalog to Edit mode to perform manual overrides. For more information, see [Refining Discovery Results Manually](07_manual_overrides.md).
+  * **Revert**: Revert the entire Catalog or a selected data platform to an earlier version. Available starting from Fabric V8.4. For more information, see [Reverting to a Previous Catalog Version](16_revert_catalog_version.md). 
+  * **Delete**: Delete the entire Catalog or a selected data platform from the Neo4j Graph DB. Available starting from Fabric V8.4. For more information, see [Removing Obsolete Catalog Data](17_delete_catalog.md).
+  * **Hidden nodes**: View the list of nodes, hidden from the Catalog's graph. Clicking a node in this list unhides it and returns to the Catalog graph.
+* **Search** <img src="../images/search.png" style="zoom:90%;" /> the Catalog. For more information, see [Searching Data Assets in the Catalog](08_search_catalog.md). 
+* **Filter** <img src="../images/filter.png" style="zoom:90%;" /> the Catalog graph by property. When a filter is set, the icon changes its color to orange. For more information, see [Filtering the Catalog by Properties](08a_filter_catalog.md). 
+* **Bulk**  <img src="../images/bulk_icon.png" > indicates whether there are entities in bulk. When the bulk is not empty, the icon changes its color to orange. Available starting from Fabric V8.3. For more information, see [Grouping Entities for Bulk Updates](14_1_bulk_creation.md). 
 * **Hide** <img src="../images/hide.png" style="zoom:80%;" />the node from the Catalog graph. Multiple element selection is supported.  
-* **Show only connected** <img src="../images/connected_only.png" style="zoom:80%;" />, used for focusing only on a selected node with its predecessors and successors. When clicked, all other nodes are hidden, and the icon changes its color to orange, indicating it is now in use. Clicking the icon again, unhides the other nodes and returns to the original view.
+* **Show only connected** <img src="../images/connected_only.png" style="zoom:80%;" />, used for focusing only on a selected node with its predecessors and successors. When clicked, all other nodes are hidden, and the icon changes its color to orange, indicating it is now in use. Clicking the icon again unhides the other nodes and returns to the original view.
 * **Run Discovery** <img src="../images/run_discovery.png" style="zoom:75%;" />, used for running the Discovery Job on the selected data platform.
 * **Schema Insights** <img src="../images/insights.png" style="zoom:75%;" />, used for analyzing the Catalog's statistics in either a view version mode or a version comparison mode. The insights are currently available only on a schema level.
 * **Data Viewer** <img src="../images/data_viewer.png" style="zoom:75%;" />, used for connecting to the selected Fabric interface and querying the data directly from the data source.
@@ -110,11 +114,11 @@ The menu bar is a toolbar located at the top of the window, featuring the follow
 
 The Properties tab displays the icon indicating the entity type (field, dataset, schema or data platform) and the entity name. 
 
-For the Catalog fields - the **Defined By** property (e.g. STRING) is displayed next to the field name. This is available starting from Fabric V8.3.1.
+For the Catalog fields, the **Defined By** property (e.g. STRING) is displayed next to the field name. This is available starting from Fabric V8.3.1.
 
-​	<img src="../images/properties.png" style="zoom: 67%;" />
+<img src="../images/properties.png" style="zoom: 67%;" />
 
-Each entity has different properties - some are created by the Crawler, some - by the plugins. 
+Each entity has different properties - some are created by the Crawler, and some by the plugins. 
 
 Clicking the property name or the <img src="../images/info.png" style="zoom: 95%;" /> icon next to the element's name, opens the More Info pop-up window that provides more details about the property, e.g., the property's Origin, which could be either the Crawler, one of the plugins or manual.
 
@@ -134,9 +138,13 @@ When navigating the Catalog tree and clicking a node, the node's path is added t
 /app/catalog/<version>/<data platform>/<schema>/<dataset>/<field>
 ~~~
 
-Having a full node path allows sharing it as a direct link to a specific in-app location, thus saving the time and energy trying to locate a particular node.
+For [complex structures](/articles/39_fabric_catalog/plugins/01_complex_field.md) that include a `class` object under the `dataset`, the `class` is also part of the URL:
 
-The ```<version>``` should be either the word **latest**, or alternatively the letter **V** followed by the version number, for example:
+~~~
+/app/catalog/<version>/<data platform>/<schema>/<dataset>/<class>/<field>
+~~~
+
+The `<version>` should be either the word **latest**, or alternatively the letter **V** followed by the version number, for example:
 
 ~~~
 /app/catalog/latest/CRM_DB/public/customer/customer_id
@@ -148,6 +156,8 @@ The ```<version>``` should be either the word **latest**, or alternatively the l
 
 #### Discovery and Catalog Settings
 
+The URL of a Catalog tree node changes based on the selected node. The URLs of the other Catalog screens are fixed and listed below:
+
 <table style="width: 900px;">
 <tbody>
 <tr>
@@ -155,7 +165,7 @@ The ```<version>``` should be either the word **latest**, or alternatively the l
 <td style="width: 500px;"><strong>URL</strong></td>
 </tr>
 <tr>
-<td>Discovery Monitor</td>
+<td>Discovery</td>
 <td>/app/catalog/discovery</td>
 </tr>
 <tr>
@@ -177,11 +187,6 @@ The ```<version>``` should be either the word **latest**, or alternatively the l
 </tbody>
 </table>
 
-<web>
-
-The Catalog can also be accessed from the [DB Interface Explorer](/articles/04_fabric_studio/25_web_data_explorer.md) tab in the Web Studio, as explained [here](/articles/39_fabric_catalog/04a_catalog_integration_with_fabric.md#open-in-catalog).
-
-</web>
 
 [<img align="right" width="60" height="54" src="/articles/images/Next.png">](06_catalog_versioning.md) 
 
