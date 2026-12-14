@@ -4,8 +4,8 @@
 * Enhancements
   * **Passwordless Fabric System Database (AWS and GCP)**  
     Added opt-in IAM authentication for the Fabric system database on AWS RDS and GCP Cloud SQL, enabled by setting `MANAGED_DB_IAM_AUTH=true` in the agent secret. Applies to newly created spaces only; the default remains user/password authentication.
-  * **Per-Space Fabric Version Check**  
-    IAM authentication is applied only to spaces whose Fabric image supports it (AWS: 8.5.4_88 or later; GCP: 8.5.5_14 or later). Other spaces use user/password authentication, so one site can run both modes.
+  * **IAM authentication applicability**  
+    IAM authentication is available for Spaces running Fabric 8.5.4_88 or later on AWS and Fabric 8.5.5_14 or later on GCP. Azure-managed PostgreSQL has supported IAM authentication since Fabric 8.2.0. Other Spaces use username/password authentication, allowing a single site to support both authentication modes.
   * **Managed Database Version on GCP**  
     `MANAGED_DB_VERSION` now accepts a plain version number on GCP (for example, `18`), as on AWS and Azure.
   * **Clearer Logs**  
