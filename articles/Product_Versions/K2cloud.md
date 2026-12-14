@@ -124,11 +124,6 @@ After you load the Deployer image to your OCI registry, remember to notify K2vie
   </thead>
   <tbody>
     <tr>
-      <td>1.8.43</td>
-      <td>sha256:ed4246017034d8216b349eec18f27cae73f140bb0662ee5b3268b3e13c3c6d41</td>
-      <td>13 Dec 2026, 14:24 UTC</td>
-    </tr>
-    <tr>
       <td>1.8.41</td>
       <td>sha256:806ed8eefde82d332a8b9114ff46885ccf8a2d4fbb2902bbb979ad09455d16ee</td>
       <td>29 Oct 2026, 10:18 UTC</td>
