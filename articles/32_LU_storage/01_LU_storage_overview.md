@@ -15,7 +15,7 @@ The location of a Logical Unit's permanent storage depends on the LU Schema's St
 * **S3** — stores LU instances in AWS S3 after execution of the GET command.
 * **Azure Blob Store** — stores LU instances in Azure Blob Storage after execution of the GET command.
 * **Google Cloud Storage (GCS)** — stores LU instances in Google Cloud Storage after execution of the GET command.
-* **NFS** — stores LU instances in shared NFS storage.
+* **NFS** — stores LU instances in shared **Network File System** storage.
 * **Cassandra** — stores LU instances in Cassandra after execution of the GET command.
 
 To display an LU's storage type, use the Fabric LIST command.
