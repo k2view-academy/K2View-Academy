@@ -106,7 +106,7 @@ With **All Agents** selected, the dashboard shows the overall widgets defined in
 <tr>
 <td><strong>Avg. Tokens/Conversation</strong></td>
 <td>box</td>
-<td>Mean tokens per session, with a breakdown into input, cached and output tokens</td>
+<td>Mean total tokens per session, with a breakdown into input (without cache), cache read, cache write and output tokens. The parts add up to the total</td>
 </tr>
 <tr>
 <td><strong>Avg. Steps/Conversation</strong></td>
@@ -146,7 +146,7 @@ With **All Agents** selected, the dashboard shows the overall widgets defined in
 <tr>
 <td><strong>Token Consumption by Agent</strong></td>
 <td>stacked bar</td>
-<td>Input (without cache), cached and output tokens per agent</td>
+<td>Input (without cache), cache read, cache write and output tokens per agent</td>
 </tr>
 </tbody>
 </table>
@@ -171,7 +171,7 @@ A new agent created in AI Fusion Studio comes with a starter `widgets.yaml` that
 
 ## Conversation Details Table
 
-The **Conversation Details** table lists the sessions created in the selected period, newest first, for the current scope and filter. It includes sessions that have not been analyzed yet (and sessions whose turn is still running); only sessions whose batch analysis failed are excluded. Click a row to open it in [Conversation Review](/articles/AI_fusion/05_observation/02_conversation_review.md).
+The **Conversation Details** table lists the sessions created in the selected period, newest first, for the current scope and filter. Click a column header to sort by that column (every column except Summary); click it again to reverse the order. The sort is remembered, and **Prev** / **Next** in Conversation Review follow it. It includes sessions that have not been analyzed yet (and sessions whose turn is still running); only sessions whose batch analysis failed are excluded. Click a row to open it in [Conversation Review](/articles/AI_fusion/05_observation/02_conversation_review.md).
 
 > **Why the table and the widgets can show different counts:** the table selects sessions by when they were **created**, while the widgets select sessions by their **last activity** and, for tag-based figures such as **Total**, count only analyzed sessions. A conversation started before the period but continued during it is counted by the widgets but not listed in the table, and a new, not yet analyzed conversation is listed in the table but not counted in **Total**.
 
@@ -186,8 +186,12 @@ The **Conversation Details** table lists the sessions created in the selected pe
 <td><strong>Description</strong></td>
 </tr>
 <tr>
+<td><strong>☆</strong> (pin)</td>
+<td>Pins or unpins the conversation. A pinned conversation (★) is never removed by the <a href="/articles/AI_fusion/05_observation/03_configuring_observation.md#session-retention-and-cleanup">retention cleanup</a>. Pinning needs permission to the <code>admin/chats/{sessionId}/pin</code> web service; without it, a message explains that your role cannot pin. AI Fusion 3.0.12 and later</td>
+</tr>
+<tr>
 <td><strong>Date</strong></td>
-<td>When the session started, shown as date and time</td>
+<td>When the session started, shown as date and time. The default sort, newest first</td>
 </tr>
 <tr>
 <td><strong>Topics</strong></td>
@@ -239,6 +243,10 @@ Select a filter from the drop-down list next to the table title:
 <tr>
 <td><strong>All</strong></td>
 <td>Every conversation in the period (default)</td>
+</tr>
+<tr>
+<td><strong>Pinned Conversations</strong></td>
+<td>Pinned conversations, whatever the selected time range. AI Fusion 3.0.12 and later</td>
 </tr>
 <tr>
 <td><strong>High Risk Conversations</strong></td>

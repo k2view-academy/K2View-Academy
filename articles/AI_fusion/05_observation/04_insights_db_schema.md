@@ -95,7 +95,7 @@ The central monitoring table: one row per conversation session.
 <tr>
 <td><code>input_tokens</code>, <code>output_tokens</code></td>
 <td>INTEGER</td>
-<td>Input and output tokens across all LLM calls of the session. <code>input_tokens</code> includes cache-read tokens. Written by the analysis.</td>
+<td>Input and output tokens across all LLM calls of the session. <code>input_tokens</code> includes the cached tokens (cache read and cache write) and <code>output_tokens</code> includes thinking tokens, for every provider (connectors 3.1.6 and later). The input without cache is <code>input_tokens - cache_read_tokens - cache_write_tokens</code>. Written by the analysis. The AI Fusion 3.0.12 deploy corrects the <code>input_tokens</code> of sessions recorded before; rows that are already correct are left alone.</td>
 </tr>
 <tr>
 <td><code>cache_read_tokens</code>, <code>cache_write_tokens</code></td>
@@ -105,7 +105,7 @@ The central monitoring table: one row per conversation session.
 <tr>
 <td><code>total_tokens</code></td>
 <td>INTEGER</td>
-<td>Total tokens of the session. Written by the analysis.</td>
+<td>Total tokens of the session: <code>input_tokens + output_tokens</code>. Written by the analysis.</td>
 </tr>
 <tr>
 <td><code>conversation_pairs</code></td>
@@ -131,6 +131,11 @@ The central monitoring table: one row per conversation session.
 <td><code>submitted_by</code></td>
 <td>TEXT</td>
 <td>The user who ran the session.</td>
+</tr>
+<tr>
+<td><code>pinned</code></td>
+<td>INTEGER</td>
+<td><code>1</code> when the chat is pinned; <code>0</code> or NULL otherwise. Pinned sessions are skipped by the cleanup. Set through the pin web services (see <a href="/articles/AI_fusion/02_agents/09_invoking_agents.md#pin-a-chat">Pin a Chat</a>). Added in AI Fusion 3.0.12.</td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -522,8 +527,8 @@ The detailed record of each session is stored in the `aifusion` LU, in one insta
 </tr>
 <tr>
 <td><strong>EXECUTIONS</strong></td>
-<td><code>execution_id</code>, <code>step_id</code>, <code>name</code>, <code>status</code>, <code>duration</code>, <code>tool_call_id</code></td>
-<td>The agent and sub-agent executions in each turn</td>
+<td><code>execution_id</code>, <code>step_id</code>, <code>name</code>, <code>status</code>, <code>duration</code>, <code>tool_call_id</code>, <code>kind</code></td>
+<td>The agent and sub-agent executions in each turn, and (from AI Fusion 3.0.12) the side LLM calls made beside them. <code>kind</code> is <code>agent</code> for an agent run, or the kind of the side call; see <a href="/articles/AI_fusion/02_agents/08_sessions_and_context.md#llm-usage-by-kind">LLM Usage by Kind</a></td>
 </tr>
 <tr>
 <td><strong>MESSAGES</strong></td>
@@ -537,8 +542,8 @@ The detailed record of each session is stored in the `aifusion` LU, in one insta
 </tr>
 <tr>
 <td><strong>USAGE</strong></td>
-<td><code>execution_id</code>, <code>interface</code>, <code>input_tokens</code>, <code>output_tokens</code>, <code>cache_read_tokens</code>, <code>cache_write_tokens</code>, <code>total_tokens</code>, <code>duration</code></td>
-<td>Token usage of each LLM call</td>
+<td><code>execution_id</code>, <code>interface</code>, <code>input_tokens</code>, <code>output_tokens</code>, <code>cache_read_tokens</code>, <code>cache_write_tokens</code>, <code>total_tokens</code>, <code>duration</code>, <code>step_id</code>, <code>kind</code></td>
+<td>Token usage of each LLM call. <code>step_id</code> and <code>kind</code> were added in AI Fusion 3.0.12; older rows have no kind and count as the agent's. To read totals, use the <a href="/articles/AI_fusion/02_agents/08_sessions_and_context.md#token-totals-the-usagetotals-actor">UsageTotals</a> actor rather than summing this table</td>
 </tr>
 <tr>
 <td><strong>FEEDBACK</strong></td>

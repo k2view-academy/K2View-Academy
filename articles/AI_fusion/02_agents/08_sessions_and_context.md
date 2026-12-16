@@ -12,7 +12,7 @@ A session is identified by a **sessionId** that the caller supplies on every req
 
 - **Start a new conversation** by sending a new, unique sessionId (a UUID is a good choice).
 - **Continue a conversation** by sending the same sessionId again. The runtime loads the session's history and the model sees the earlier turns.
-- A session belongs to one agent. Use a new sessionId when you switch agents.
+- A session belongs to one agent. Use a new sessionId when you switch agents. From AI Fusion 3.0.12 this is enforced: a session can be continued only by the agent, in the Data Product, that started it. Any other call — through the REST API, `AgentInvoke` or the MCP `invokeAgent` tool — is refused with "This session can't be continued by this agent. Start a new session." Sessions created before 3.0.12 are checked by agent name only.
 
 ### One Request at a Time
 
@@ -295,12 +295,80 @@ With `observability: true` (the default), the runtime records each run in the se
 - **Executions** — one per agent or sub-agent run, with status (for example `DONE`, `ERROR`, `PENDING_USER_INPUT`), duration and the parent tool call that spawned it.
 - **Messages** — every message exchanged with the model, which is also the history replayed on the next turn.
 - **Tool calls** — name, arguments, result and duration.
-- **Usage** — input, output, cache-read and cache-write tokens and duration for each LLM call.
+- **Usage** — input, output, cache-read and cache-write tokens and duration for each LLM call, with the step it ran in and its kind (see [LLM Usage by Kind](#llm-usage-by-kind)).
 - Session-level aggregates in the Insights database, used by the Observation dashboard.
 
 This data feeds the trace view in Studio, the Observation module and Evaluation. Because the stored messages are also the conversation history, turning observability off means earlier turns are not replayed to the model and the session has no trace. Keep it on unless you have a specific reason. See [Observation](/articles/AI_fusion/05_observation/README.md).
 
 `logging_level` (`off`, `debug`, `info`, `warn`; default `info`) controls the agent's server log output separately.
+
+### LLM Usage by Kind
+
+From AI Fusion 3.0.12, a session records every LLM call made for the chat, not only the agent's own. Calls made beside the agent are called **side calls**. Each call has a **kind** that says what made it:
+
+<table>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td><strong>What made the call</strong></td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>The agent's own LLM calls (main agent and sub-agents). Calls recorded before 3.0.12 have no kind and count as <code>agent</code>.</td>
+</tr>
+<tr>
+<td><code>chat_name</code>, <code>compaction</code></td>
+<td><a href="#chat-naming">Chat naming</a> and <a href="#context-compaction">context compaction</a>.</td>
+</tr>
+<tr>
+<td><code>llm_invoke</code></td>
+<td>An <code>LLMInvoke</code> actor inside a tool or hook flow, with no kind of its own.</td>
+</tr>
+<tr>
+<td><code>chat_analysis</code>, <code>evaluation</code></td>
+<td>The Observation analysis and the evaluation judge.</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>An <code>Embed</code> actor. Counted in the totals, with no trace entry.</td>
+</tr>
+<tr>
+<td><code>direct</code>, or your own kind</td>
+<td>Your own <a href="#tracking-your-own-llm-calls">tracked calls</a>.</td>
+</tr>
+</tbody>
+</table>
+
+Side calls are shown in the trace where they ran, marked "side · &lt;kind&gt;" with their tokens:
+
+- A call made in a tool, or by a `pre_tool_call` or `post_tool_call` hook, appears under that tool call. This includes a flow tool in another Data Product.
+- Any other side call (a `step_start` or `step_end` hook, compaction, chat naming) appears inside the agent that made it, at the point it ran.
+
+The trace total counts only the agent's own tokens; side tokens are shown next to it. Side calls never appear in the conversation history, Regenerate, pending questions or compaction. The `agent_stop` event of the [event stream](/articles/AI_fusion/02_agents/09_invoking_agents.md#the-event-stream) reports the agent's own side calls in `side_usage`.
+
+Chat analysis and test-case generation run outside the chat's session, so their calls are recorded only in the Insights database, not in the chat's trace.
+
+### Token Totals: the UsageTotals Actor
+
+To read a chat's token totals in a flow, use the **UsageTotals** actor after loading the chat's `aifusion` instance (for example with `FabricGet`), rather than summing the usage table yourself.
+
+- Inputs: `stepId` limits the totals to one step (empty: the whole chat); `excludeKinds` is a comma-separated list of kinds to leave out, for example `evaluation`.
+- Outputs: `total`, `chat` (the agent's own calls), `side` (all side calls), `by_kind` and `by_step` (tokens per step, whole chat only). Each total has `input_tokens`, `output_tokens`, `cache_read_tokens`, `cache_write_tokens`, `total_tokens`, `duration` and `calls`. `total` = `chat` + `side`.
+
+### Tracking Your Own LLM Calls
+
+LLM calls that your tool and hook flows make are recorded in the chat automatically. To give them your own kind, so you can tell them apart in the trace and in the totals, use one of these options. A kind is any string of up to 64 characters; give it a project prefix, for example `sdg_story`.
+
+- **Broadway:** set the `kind` input of the `LLMInvoke`, `LLMToolInvoke` or `LLMAgentInvoke` actor.
+- **Shared function:** `trackedLlmInvoke(kind, interfaceOrTag, messages, params)` makes one tracked call and returns the answer. Use it from an LU function or as a function actor in a flow. An empty `kind` is recorded as `direct`, and an empty `interfaceOrTag` uses the `default` interface. `messages` is a list of `{role, content}` maps. Set `writeToStream: true` in `params` to stream the answer to the chat.
+
+  ```java
+  String answer = trackedLlmInvoke("tdm_top_candidates", "default", messages, Map.of("writeToStream", false));
+  ```
+
+- **Java:** `TrackedLlm.invoke(...)` (package `com.k2view.cdbms.usercode.common.ai`) replaces a direct `IoLLMInvoke.invoke` call; the call is made exactly as before and then recorded. To record a call you made yourself, use `LlmInvokeRecorder.record(...)`.
+
+The chat, step and tool call are taken from the Fabric session, so a call made inside an agent's tool appears under that tool in the trace. A call made outside a chat, or on a worker thread that has no Fabric session, is not recorded. Recording never fails the call.
 
 
 

@@ -60,6 +60,8 @@ Each connector caches one client per interface configuration. Changing any prope
 
 All AI interface types have a **Tag** property, used to select the interface (see [Selecting an Interface](#selecting-an-interface)).
 
+**Max Tokens and long replies.** Max Tokens (Max Output Tokens on Google) caps the length of one reply, thinking included; output is billed by what the model writes, not by the cap. On new interfaces it defaults to `64000` (anthropic 3.1.4, openai 3.1.4, aws-bedrock 3.1.2) or `32768` (google-genai 3.0.3); existing interfaces keep their value, so raise it there by hand. Models with a smaller output cap (for example gpt-4o, or some non-Claude Bedrock models) reject the larger value, so lower it for those. When a reply hits the cap, the call fails with a message that names the interface and the property to raise, for example `Output token limit reached: the model stopped at its 4096-token output cap before it finished its reply. Raise Max Tokens on interface 'claude' and try again.` From AI Fusion 3.0.12 the agent chat shows this message.
+
 ### Anthropic
 
 <table>
@@ -82,7 +84,7 @@ All AI interface types have a **Tag** property, used to select the interface (se
 </tr>
 <tr>
 <td><strong>Max Tokens</strong></td>
-<td>Maximum response length. Required; default <code>4096</code>. Reasoning and answer share this budget on Claude 4.6 and later — see <a href="#thinking-levels">Thinking Levels</a>.</td>
+<td>Maximum response length. Required; default <code>64000</code> from anthropic 3.1.4 (<code>4096</code> before). Reasoning and answer share this budget on Claude 4.6 and later — see <a href="#thinking-levels">Thinking Levels</a>.</td>
 </tr>
 <tr>
 <td><strong>Temperature - deprecated in newer models (4.7+)</strong></td>
@@ -99,6 +101,10 @@ All AI interface types have a **Tag** property, used to select the interface (se
 <tr>
 <td><strong>Timeout (MS)</strong></td>
 <td>Default <code>180000</code>.</td>
+</tr>
+<tr>
+<td><strong>Custom Header Key 1-3</strong>, <strong>Custom Header Value 1-3</strong></td>
+<td>Up to three extra request headers, for gateways and proxies that need them (for example a subscription key). A header is sent only when both its key and value are set. Values can be taken from Fabric's secret manager. Requires anthropic 3.1.4.</td>
 </tr>
 </tbody>
 </table>
@@ -198,11 +204,15 @@ The IAM identity needs `bedrock:InvokeModel` and `bedrock:InvokeModelWithRespons
 </tr>
 <tr>
 <td><strong>Model ID</strong>, <strong>Max Tokens</strong>, <strong>Temperature</strong>, <strong>Timeout (ms)</strong></td>
-<td>The model (or Azure deployment) and generation settings.</td>
+<td>The model (or Azure deployment) and generation settings. <strong>Max Tokens</strong> defaults to <code>64000</code> from openai 3.1.4.</td>
 </tr>
 <tr>
 <td><strong>Host</strong></td>
-<td>Leave empty for the OpenAI API. Set it to the base URL of an OpenAI-compatible service, or to the Azure OpenAI resource or gateway URL.</td>
+<td>Leave empty for the OpenAI API. Set it to the base URL of an OpenAI-compatible service, or to the Azure OpenAI resource or gateway URL. From openai 3.1.5, with API Type <code>OpenAI</code>, a Host on an Azure domain (for example an Azure API Management gateway on <code>*.azure-api.net</code>) is used exactly as configured.</td>
+</tr>
+<tr>
+<td><strong>Custom Header Key 1-3</strong>, <strong>Custom Header Value 1-3</strong></td>
+<td>Up to three extra request headers, for gateways and proxies that need them. A header is sent only when both its key and value are set. Also on <code>OpenAIEmbedding</code>. Requires openai 3.1.4.</td>
 </tr>
 </tbody>
 </table>
@@ -326,6 +336,18 @@ settings:
 - Reasoning is streamed to the client as `thinking_delta` events. The level applies to the main agent's LLM calls.
 
 ![Studio Preview of banking](images/10_thinking_in_chat.png)
+
+
+
+## Token Usage
+
+Every LLM call reports its token usage: input, output, cache-read and cache-write tokens, and the total. From connector version 3.1.6 (all connectors), the numbers mean the same for every provider:
+
+- **Input** includes the cached tokens (cache read and cache write).
+- **Output** includes thinking (reasoning) tokens.
+- **Total** = input + output.
+
+Before 3.1.6, Anthropic and Bedrock counted only the uncached part as input, OpenAI reported no cached tokens, and Google did not count thinking as output. AI Fusion 3.0.12 requires connectors 3.1.6. Redeploying the `aifusion` Data Product after the upgrade corrects the input tokens of older sessions in the Insights database. See [LLM Usage by Kind](/articles/AI_fusion/02_agents/08_sessions_and_context.md#llm-usage-by-kind).
 
 
 

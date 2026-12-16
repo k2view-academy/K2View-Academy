@@ -5,6 +5,7 @@ Release notes of the **aifusion-studio** extension (AI Fusion - Studio). The new
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v1.0.5">1.0.5</a> — December 16, 2026</li>
 <li><a href="#v1.0.4">1.0.4</a> — November 30, 2026</li>
 <li><a href="#v1.0.3">1.0.3</a> — November 9, 2026</li>
 <li><a href="#v1.0.2">1.0.2</a> — November 6, 2026</li>
@@ -12,6 +13,34 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v1.0.0">1.0.0</a> — September 28, 2026 (GA)</li>
 <li><a href="#preview">0.0.x</a> — June–September 2026 (preview)</li>
 </ul>
+
+
+
+<a id="v1.0.5"></a>
+## Version 1.0.5
+
+**Released:** December 16, 2026 · **Minimum Fabric version:** 8.5.2 · **Requires:** aifusion 3.0.12
+
+### Trace
+
+- **All LLM calls are shown.** Chat naming, compaction, `LLMInvoke` calls inside tools and hooks, and your own tracked calls appear where they ran, marked "side · &lt;kind&gt;". The trace total counts the agent's own tokens and shows the rest as "+N side".
+- **Totals include everything inside.** An entry's tokens (marked Σ) and time cover its nested LLM calls and tools, including a tool's pre- and post-tool hooks.
+- **Usage report.** Click any token count for a breakdown of token types, calls and LLM time. The trace header shows the whole chat's time and tokens, with the same report.
+- **A card per step.** Each chat step is a "Step N" card with its LLM and tool calls, tokens and time. The agent's name is in the trace header, next to a button that collapses or expands all steps.
+- Tools name the sub-agent they ran, for example `Tool — task → credit-card`.
+- Fixed: the collapsed trace bar counted the agent's tokens and time once per step.
+
+See [The Trace Drawer](/articles/AI_fusion/03_studio/03_preview_and_trace.md#the-trace-drawer).
+
+### Preview
+
+- **Reopened chats keep their inputs.** Opening a chat from history restores the init params it started with, including chats started through the API. They are sent with new messages and included in **Save as test case**, **Share** and **Analyze**.
+
+### Agent and Eval Editors
+
+- Right-click shows **Cut / Copy / Paste / Select All**.
+- **Ctrl+A** selects only the field or text you are in, not the whole page.
+- Fixed: on long prompts, the Outline panel beside prompt fields stopped short.
 
 
 

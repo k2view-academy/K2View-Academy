@@ -73,8 +73,9 @@ The plain-text stream contains the main agent's answer as it is generated, the q
 
 ### Errors Before and After the Stream Opens
 
-- A failure **before** any event is sent — a missing parameter or required input, `now` in `initParams`, an unknown agent, or `A request is already being processed for this session` — is returned as a regular HTTP error.
+- A failure **before** any event is sent — a missing parameter or required input, `now` in `initParams`, an unknown agent, `A request is already being processed for this session`, or (from AI Fusion 3.0.12) a sessionId that another agent started — is returned as a regular HTTP error.
 - A failure **after** the stream opened is reported in the stream: an `error` event with a user-facing message, followed by `done`. The technical cause is written only to the server log. An agent's `on_error` hook can replace the message (see [Hooks and Agent Inputs](/articles/AI_fusion/02_agents/07_hooks_and_inputs.md)).
+- From AI Fusion 3.0.12, when a reply hits the LLM interface's output-token limit, the message is the connector's own, which names the interface and the property to raise, for example `Output token limit reached: ... Raise Max Tokens on interface 'claude' and try again.` Any other failure shows a generic message. See [Key Interface Properties](/articles/AI_fusion/02_agents/10_llm_connectors.md#key-interface-properties).
 
 ### Example: curl
 
@@ -175,7 +176,7 @@ Every frame carries `agent_id`, the ID of the agent run that produced it. For th
 <tr>
 <td><code>agent_stop</code></td>
 <td>An agent run completed.</td>
-<td><code>agent_id</code>, <code>iterations</code>, <code>duration_ms</code>, <code>usage</code> (the run's own LLM calls, same fields as above), <code>timestamp</code></td>
+<td><code>agent_id</code>, <code>iterations</code>, <code>duration_ms</code>, <code>usage</code> (the run's own LLM calls, same fields as above), <code>timestamp</code>; from AI Fusion 3.0.12, <code>side_usage</code> when the run made side calls such as chat naming or compaction: their token totals and a <code>by_kind</code> breakdown (see <a href="/articles/AI_fusion/02_agents/08_sessions_and_context.md#llm-usage-by-kind">LLM Usage by Kind</a>)</td>
 </tr>
 <tr>
 <td><code>error</code></td>
@@ -194,7 +195,7 @@ Notes for client developers:
 
 - **Read the stream until `done`.** Sub-agents emit `agent_start` and `agent_stop` too, but never `done`.
 - **Use `done.answer` as the answer of record.** The streamed text can include narration ("let me check the balance first…") and a delegated sub-agent's commentary. `done.answer` is exactly the text stored as the turn's answer.
-- **Turn token total.** Sum the main agent's `agent_stop.usage` and every `tool_usage` event.
+- **Turn token total.** Sum the main agent's `agent_stop.usage` and every `tool_usage` event. Side calls (`side_usage`) are counted apart from the agent's own tokens. From connectors 3.1.6, `input_tokens` includes the cached tokens and `total_tokens` = input + output for every provider (see [Token Usage](/articles/AI_fusion/02_agents/10_llm_connectors.md#token-usage)).
 - **A paused turn** ends with `ask_user` and then the regular `agent_stop` and `done`. Send the user's answer as the next `content` on the same sessionId. The question may come from a sub-agent; its frames carry the sub-agent's `agent_id`.
 - **The answer turn repeats the paused calls.** When the question came from a sub-agent, the stream of the answer turn starts the paused `task` or `delegate` call again (a new `tool_use_start` for the same call) before the sub-agent continues. Render it as the continuation of the earlier call.
 - **Output from flows.** Hook flows and flow tools can stream too (AI Fusion 3.0.9 and later) — for example an `LLMInvoke` actor with streaming to the chat on, or a custom event written with the `WriteSseEvent` actor. Their events are framed like the agent's own and attributed to the agent that ran the flow. Their text is not part of `done.answer`. A custom event name is ignored by Studio unless you add handling for it in your client.
@@ -317,7 +318,18 @@ The probe never creates a session, so it is safe to call with an unknown ID.
 
 ### Chats of the Current User
 
-`GET /api/v1/chats?agentName=<agent>&limit=<n>` lists the calling user's recent conversations with one agent, newest first. The user is taken from the authenticated session and cannot be passed as a parameter. `limit` defaults to 20 and is capped at 100. Each entry has `sessionId`, `name` (the generated chat name), `agentName`, `createdAt`, `lastModifiedAt` and `status`.
+`GET /api/v1/chats?agentName=<agent>&limit=<n>` lists the calling user's recent conversations with one agent, newest first. The user is taken from the authenticated session and cannot be passed as a parameter. `limit` defaults to 20 and is capped at 100. Each entry has `sessionId`, `name` (the generated chat name), `agentName`, `createdAt`, `lastModifiedAt`, `status` and, from AI Fusion 3.0.12, `pinned`. Pinned chats are returned even when they are older than the `limit` window.
+
+From AI Fusion 3.0.12, the optional `tags` parameter adds each chat's insight tags (the signals the Observation analysis wrote for it). Pass a comma-separated list of tag names, for example `tags=Topic,Sentiment`. Each chat then has a `tags` array of `{tag_name, tag_value}`; a chat with no matching tag has an empty array. Without `tags`, the response is unchanged. See [Signals](/articles/AI_fusion/05_observation/03_configuring_observation.md#signals).
+
+### Pin a Chat
+
+From AI Fusion 3.0.12, a pinned chat is kept by the [retention cleanup](/articles/AI_fusion/05_observation/03_configuring_observation.md#session-retention-and-cleanup) and is easy to find again.
+
+- `PUT /api/v1/chats/{sessionId}/pin?pinned=true|false` pins or unpins one of the calling user's own chats. It returns `{"STATUS":"OK","sessionId":"<id>","pinned":true}`. A chat started by another user returns HTTP 403, an unknown session 404 and a `pinned` value other than `true` or `false` 400.
+- `PUT /api/v1/admin/chats/{sessionId}/pin?pinned=true|false` pins or unpins any user's chat. The Observation dashboard uses it. Access is controlled by the role permission on this web service, so a role can read Observation without being able to pin.
+
+Pinning does not change the chat's last-modified date, so it does not move the chat in the recent-chats list. Unpinning gives no grace period: an unpinned chat that is older than the retention period can be removed by the next cleanup.
 
 ### Trace
 
@@ -376,6 +388,49 @@ Call them only for sessions that have run: looking up an unknown ID creates an e
 </table>
 
 `GET /api/v1/skills` (optional `luName`) lists the LU-wide skills — those under `<LU>/AI/Skills/` and shared skills — with `name`, `lu`, `description` and `shared`. Agent-private skills are not listed.
+
+### Agents and Skills over MCP
+
+From AI Fusion 3.0.12, the MCP server of every Data Product (`/mcp/<lu>`) has five tools for that Data Product's agents. An MCP client connected to one Data Product can find, inspect and run its agents and read their skills, with no second connection to the `aifusion` Data Product. See [Data Product MCP](/articles/46_MCP/README.md).
+
+<table>
+<tbody>
+<tr>
+<td><strong>Tool</strong></td>
+<td><strong>Inputs</strong></td>
+<td><strong>Returns</strong></td>
+</tr>
+<tr>
+<td><code>listAgents</code></td>
+<td>none</td>
+<td>The agents, each with its name, description, sub-agents and the init params it needs.</td>
+</tr>
+<tr>
+<td><code>getAgent</code></td>
+<td><code>agent</code> (required), <code>subagent</code></td>
+<td>One agent's (or sub-agent's) description, system prompt, tools, MCP interfaces, sub-agents, skills and init params. The system prompt is the text written in the agent's YAML, not the full generated prompt.</td>
+</tr>
+<tr>
+<td><code>invokeAgent</code></td>
+<td><code>agent</code>, <code>content</code> (required), <code>sessionId</code>, <code>initParams</code></td>
+<td>Runs one agent turn and waits for it: <code>response</code> (the final answer, or the agent's question) and <code>sessionId</code>. Pass the returned <code>sessionId</code> back to continue the conversation or answer a question; leave it empty to start a new one. <code>initParams</code> is a JSON object string and may not set the <code>now</code> key. An empty <code>response</code> means the turn failed.</td>
+</tr>
+<tr>
+<td><code>listSkills</code></td>
+<td><code>agent</code>, <code>subagent</code></td>
+<td>Skill names and descriptions. With <code>agent</code> (and optionally <code>subagent</code>), exactly the skills that agent can load. Without <code>agent</code>, the Data Product's LU-wide skills.</td>
+</tr>
+<tr>
+<td><code>readSkill</code></td>
+<td><code>skill</code> (required), <code>agent</code>, <code>subagent</code></td>
+<td>One skill's full text, including generated content such as the live table schema. With <code>agent</code>, only a skill that agent can load. Without <code>agent</code>, only LU-wide skills; agent-private skills stay private.</td>
+</tr>
+</tbody>
+</table>
+
+- **One Data Product only.** None of the tools takes an LU input: they reach only the Data Product whose MCP server received the call. A client allowed on `/mcp/customer_bank` cannot reach another Data Product's agents through them.
+- **`subagent`** can be a sub-agent in the agent's `Subagents/` folder or a linked agent in the same Data Product. A linked sub-agent from another Data Product is refused; use that Data Product's MCP server.
+- `invokeAgent` runs the turn through the `AgentInvoke` actor, so the session, history, hooks and trace are recorded as for any other call.
 
 
 

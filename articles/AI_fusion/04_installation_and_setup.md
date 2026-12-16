@@ -6,7 +6,7 @@ AI Fusion 3 is delivered as a set of K2exchange extensions that you install into
 
 ## Prerequisites
 
-- **K2view Fabric and Web Studio 8.5.2 or later.** The full AI Fusion stack requires **Fabric 8.5.2**: AI Fusion Studio 1.0.2 and later require 8.5.2, and the `aifusion` extension 3.0.9 and later require 8.5.0. The minimum versions of the other extensions are listed in the table below.
+- **K2view Fabric and Web Studio 8.5.2 or later.** The full AI Fusion stack requires **Fabric 8.5.2**: AI Fusion Studio 1.0.2 and later require 8.5.2, the `aifusion` extension 3.0.9 – 3.0.11 requires 8.5.0, and 3.0.12 and later require 8.5.1. The minimum versions of the other extensions are listed in the table below.
 - **An LLM provider account** — Anthropic (or Claude on Microsoft Foundry), AWS Bedrock, OpenAI (or Azure OpenAI, or another OpenAI-compatible endpoint), Google Vertex AI, or Ollama — and the credentials your organization approved for it.
 - **A database for insights** — SQLite (default, suitable for development) or PostgreSQL for shared and production environments.
 
@@ -26,13 +26,13 @@ AI Fusion 3 is delivered as a set of K2exchange extensions that you install into
 <td><strong>aifusion</strong></td>
 <td>Yes</td>
 <td>The core platform: the <code>aifusion</code> Data Product (agent runtime, session tables, observation and evaluation flows, Observation web application), the AI Fusion web services in <code>k2_ws</code>, shared actors such as <code>AgentInvoke</code>, <code>LLMInvoke</code> and <code>Embed</code>, the <code>Vectors</code> LU and SQLite vector library, and the <code>assurance</code>, <code>evaluation_storage</code> and <code>snapshot_storage</code> interfaces.</td>
-<td>3.0.11 · 8.5.0</td>
+<td>3.0.12 · 8.5.1</td>
 </tr>
 <tr>
 <td><strong>aifusion-studio</strong> (AI Fusion - Studio)</td>
 <td>Yes</td>
 <td>The Studio development experience: AI Explorer, Agent Editor, Preview chat and Trace, Eval Editor, and the Studio AI skills for building agents and diagnosing answers.</td>
-<td>1.0.4 · 8.5.2</td>
+<td>1.0.5 · 8.5.2</td>
 </tr>
 <tr>
 <td><strong>pipeline</strong></td>
@@ -44,7 +44,7 @@ AI Fusion 3 is delivered as a set of K2exchange extensions that you install into
 <td>LLM connector: <strong>anthropic</strong>, <strong>aws-bedrock</strong>, <strong>openai</strong>, <strong>google-genai</strong> or <strong>ollama</strong></td>
 <td>At least one</td>
 <td>The AI interface types for the provider (LLM and, where supported, embedding). Install the connectors your organization uses.</td>
-<td>anthropic 3.1.1 · 8.4.0<br>aws-bedrock 3.0.3 · 8.4.0<br>openai 3.1.0 · 8.4.9<br>google-genai 3.0.1 · 8.4.0<br>ollama 3.0.1 · 8.4.0</td>
+<td>anthropic 3.1.6 · 8.4.0<br>aws-bedrock 3.1.6 · 8.4.0<br>openai 3.1.6 · 8.4.9<br>google-genai 3.1.6 · 8.4.0<br>ollama 3.1.6 · 8.4.0<br>AI Fusion 3.0.12 requires 3.1.6 of each connector you use.</td>
 </tr>
 <tr>
 <td><strong>mcp</strong> (MCP Client)</td>
@@ -82,7 +82,11 @@ After the deploy, open the AI Explorer in Studio to confirm that the installatio
 
 ### Upgrading
 
-After you upgrade the `aifusion` extension, redeploy the `aifusion` Data Product (a full deploy) and `k2_ws`. Upgrading to 3.0.9 adds a column to the session tables that stores the per-turn context of `step_start` hooks, and enables the results of evaluation hooks; both need the redeploy.
+After you upgrade the `aifusion` extension, redeploy the `aifusion` Data Product (a full deploy) and `k2_ws`.
+
+**Upgrading to 3.0.12.** Follow this order: (1) install AI Fusion 3.0.12; (2) install version 3.1.6 of each LLM connector you use, because older connectors count tokens the old way; (3) redeploy the `aifusion` Data Product, which adds the pinned-chat and cache-token columns to the insights tables and corrects the token counts of older sessions; (4) agent developers install AI Fusion Studio 1.0.5.
+
+Upgrading to 3.0.9 adds a column to the session tables that stores the per-turn context of `step_start` hooks, and enables the results of evaluation hooks; both need the redeploy.
 
 
 

@@ -72,6 +72,8 @@ See [Collecting Feedback](/articles/AI_fusion/05_observation/06_feedback.md) for
 
 The trace panel shows the execution behind each assistant answer: the agent and sub-agent executions, the LLM calls with their responses and token usage (including cached tokens), and the tool calls with their inputs and outputs. It shows the same information, with the same terms, as the trace in the Studio Preview; see [Preview and Trace](/articles/AI_fusion/03_studio/03_preview_and_trace.md).
 
+From AI Fusion 3.0.12, the trace panel also shows the side LLM calls (chat naming, compaction, `LLMInvoke` calls inside tools and hooks, your own tracked calls), marked "side · &lt;kind&gt;". Each step is its own **Step N** card with its LLM and tool calls, tokens and time; each entry's tokens and time include everything nested under it (marked Σ); and clicking a token count opens a usage report by token type and kind. See [LLM Usage by Kind](/articles/AI_fusion/02_agents/08_sessions_and_context.md#llm-usage-by-kind).
+
 Use it to diagnose why an answer was wrong or slow — for example, a tool that returned unexpected data, a sub-agent that was not called, or a step that consumed far more tokens than expected.
 
 ![Trace panel expanded on one assistant turn](images/conversation_review_trace.png)

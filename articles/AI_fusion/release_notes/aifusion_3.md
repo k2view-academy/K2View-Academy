@@ -5,6 +5,7 @@ Release notes of the **aifusion** extension, versions 3.x. The newest version is
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v3.0.12">3.0.12</a> — December 16, 2026</li>
 <li><a href="#v3.0.11">3.0.11</a> — November 29, 2026</li>
 <li><a href="#v3.0.10">3.0.10</a> — November 9, 2026</li>
 <li><a href="#v3.0.9">3.0.9</a> — November 5, 2026</li>
@@ -14,6 +15,42 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v3.0.4">3.0.4</a> — August 18, 2026</li>
 <li><a href="#v3.0.0">3.0.0</a> — August 2026</li>
 </ul>
+
+
+
+<a id="v3.0.12"></a>
+## Version 3.0.12
+
+**Released:** December 16, 2026 · **Minimum Fabric version:** 8.5.1 (8.5.2 required for AI Fusion Studio 1.0.5)
+
+### Upgrading
+
+Follow this order:
+
+1. Install AI Fusion 3.0.12.
+2. Install version 3.1.6 of each LLM connector you use: anthropic, openai, aws-bedrock, google-genai, ollama. Older connectors count tokens the old way.
+3. Redeploy the `aifusion` Data Product. The deploy adds the new columns to the insights tables (pinned chats and cache tokens) and corrects the token counts of older sessions.
+4. Agent developers: install [AI Fusion Studio 1.0.5](/articles/AI_fusion/release_notes/aifusion_studio.md#v1.0.5).
+
+### Pinned Chats
+
+- **Pin a chat to keep it.** Pinned chats are never removed by the retention cleanup. A user can pin or unpin their own chats with the new `chats/{sessionId}/pin` web service, and `GET /chats` returns pinned chats even when they are older than the list's limit. See [Pin a Chat](/articles/AI_fusion/02_agents/09_invoking_agents.md#pin-a-chat).
+- **Observation:** a star column pins and unpins a conversation, a **Pinned Conversations** filter finds pinned chats in any date range, and the conversations table sorts by any column except Summary. See [Conversation Details Table](/articles/AI_fusion/05_observation/01_observation_dashboard.md#conversation-details-table).
+
+### LLM Usage and Tokens
+
+- **Every LLM call is in the trace.** Besides the agent's own calls, the trace now shows chat naming, compaction, `LLMInvoke` calls inside tool and hook flows, the evaluation judge, embeddings and your own calls, each marked with its kind and its tokens. They are shown where they ran (under the tool call, or inside the agent) and counted next to the agent's own tokens, not inside them. They never enter the chat history. See [LLM Usage by Kind](/articles/AI_fusion/02_agents/08_sessions_and_context.md#llm-usage-by-kind).
+- **Track your own LLM calls.** Give an `LLMInvoke`, `LLMToolInvoke` or `LLMAgentInvoke` actor a `kind`, or call the new `trackedLlmInvoke` function, and the call is recorded in the chat's usage and trace. See [Tracking Your Own LLM Calls](/articles/AI_fusion/02_agents/08_sessions_and_context.md#tracking-your-own-llm-calls).
+- **Token totals by kind.** The new **UsageTotals** actor returns a chat's or step's tokens split into the agent's own, side calls, by kind and by step.
+- **Same token counts for every provider.** Input tokens include cached tokens (cache read and cache write), output includes thinking, and total = input + output. Observation no longer shows negative "input without cache" numbers for Anthropic and Bedrock sessions. Requires connectors 3.1.6. See [Token Usage](/articles/AI_fusion/02_agents/10_llm_connectors.md#token-usage).
+- **Fixed:** evaluation stats credited each step of a multi-step chat with the whole chat's tokens.
+
+### Agents
+
+- **Agents and skills over MCP.** The MCP server of each Data Product can now list, inspect and run its agents and read their skills, with the new `listAgents`, `getAgent`, `invokeAgent`, `listSkills` and `readSkill` tools. See [Agents and Skills over MCP](/articles/AI_fusion/02_agents/09_invoking_agents.md#agents-and-skills-over-mcp).
+- **Chat tags.** `GET /chats` takes a new optional `tags` parameter (for example `tags=Topic,Sentiment`) and returns each chat's insight tags. See [Chats of the Current User](/articles/AI_fusion/02_agents/09_invoking_agents.md#chats-of-the-current-user).
+- **A chat session stays with its agent.** A session can be continued only by the agent, in the Data Product, that started it. Other calls are refused with "This session can't be continued by this agent. Start a new session." See [Sessions](/articles/AI_fusion/02_agents/08_sessions_and_context.md#sessions).
+- **Clear message when a reply is too long.** When a reply hits the interface's output-token limit, the chat shows the connector's message, which names the interface and the property to raise, instead of a generic error. Requires anthropic 3.1.4, openai 3.1.4, aws-bedrock 3.1.2 or google-genai 3.0.3 or later. See [Key Interface Properties](/articles/AI_fusion/02_agents/10_llm_connectors.md#key-interface-properties).
 
 
 

@@ -169,19 +169,22 @@ The **Trace** drawer sits at the bottom of the Preview. Collapsed, it is a singl
 
 The header reads **Trace**, followed by the chat ID (`chatid`) and the date; chips below it repeat the chat's input values. While the trace loads, the drawer shows *Loading trace…*.
 
+From AI Fusion Studio 1.0.5 (with AI Fusion 3.0.12), the header also shows the agent's name, the whole chat's time and its input, cached and output tokens, and a button that collapses or expands all steps. The trace total counts the agent's own tokens; tokens of side calls (see below) are shown next to it as "+N side".
+
 ![Trace drawer at half height for a banking chat](images/s03_trace_drawer.png)
 
 ### The Trace Tree
 
-The trace is a tree, with a **Step N** separator above each conversation turn. Under each step:
+The trace is a tree, grouped by conversation turn. From AI Fusion Studio 1.0.5, each turn is a **Step N** card that shows how many LLM and tool calls the step made, and its tokens and time. The card's header stays pinned to the top of the drawer while you scroll through the step, and its arrow collapses the step. Under each step:
 
 - **Execution** nodes are agent runs — the agent itself and each sub-agent it called.
 - **System (goals, instructions & context)** is the prompt sent to the model.
 - **User** is the user message.
 - **Tool Response** is a tool result sent back to the model.
-- **LLM Response** is a model answer; an answer that requested tools is shown as **LLM Tool calls**, with one **Tool — &lt;name&gt;** node per call nested under it. Each tool node has an **Input** (the arguments) and an **Output** (the result).
+- **LLM Response** is a model answer; an answer that requested tools is shown as **LLM Tool calls**, with one **Tool — &lt;name&gt;** node per call nested under it. Each tool node has an **Input** (the arguments) and an **Output** (the result). A tool that ran a sub-agent names it, for example `Tool — task → credit-card`.
+- **Side calls** (AI Fusion 3.0.12 and later) are LLM calls made beside the agent: chat naming, compaction, an `LLMInvoke` inside a tool or hook flow, and your own tracked calls. They are marked "side · &lt;kind&gt;" and appear where they ran: a call made by a tool, or by its pre- or post-tool hook, under that tool; any other call inside the agent that made it. See [LLM Usage by Kind](/articles/AI_fusion/02_agents/08_sessions_and_context.md#llm-usage-by-kind).
 
-Each node shows its duration and token usage after **Tokens:** — the input (↗), cached (↺) and output token counts. Click **Open full content** on a node to read the full message in a dialog. When a `step_start` hook returns additional context, it appears in the **System (goals, instructions & context)** node of that turn, under *Additional Context*.
+Each node shows its duration and token usage after **Tokens:** — the input (↗), cached (↺) and output token counts. From AI Fusion Studio 1.0.5, a node's tokens and time include everything nested under it (marked **Σ**); a tool's time includes the LLM calls of its pre- and post-tool hooks. Click a token count to open the usage report: input, output, cache read, cache write and total tokens, number of calls and LLM time, for the node itself, its nested calls and each kind. Click **Open full content** on a node to read the full message in a dialog. When a `step_start` hook returns additional context, it appears in the **System (goals, instructions & context)** node of that turn, under *Additional Context*.
 
 ![Trace tree with a sub-agent execution](images/s03_trace_tree_subagent.png)
 

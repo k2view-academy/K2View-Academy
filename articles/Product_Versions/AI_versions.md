@@ -29,9 +29,9 @@ Latest Release and Released Date are the versions published on K2exchange. Click
     <tbody>
         <tr>
             <td align="left">AI Fusion 3</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_3.md#v3.0.11">3.0.11</a></td>
-            <td>Nov 29, 2026</td>
-            <td>8.5.0; 8.5.2 recommended</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_3.md#v3.0.12">3.0.12</a></td>
+            <td>Dec 16, 2026</td>
+            <td>8.5.1; 8.5.2 recommended</td>
             <td>Current</td>
         </tr>
         <tr>
@@ -75,10 +75,10 @@ Extensions that are used together with AI Fusion. From AI Fusion 3.0.8 they are 
         <tr>
             <td align="left">AI Fusion Studio</td>
             <td>aifusion-studio</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_studio.md#v1.0.4">1.0.4</a></td>
-            <td>Nov 30, 2026</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_studio.md#v1.0.5">1.0.5</a></td>
+            <td>Dec 16, 2026</td>
             <td>8.5.2</td>
-            <td>3.0.11</td>
+            <td>3.0.12</td>
             <td>Studio extension that provides the UI for managing AI Fusion agents: AI Explorer, Agent Editor, Preview and Trace, Eval Editor, AI-assisted agent building.</td>
         </tr>
         <tr>
@@ -116,8 +116,8 @@ Studio AI is built into the Fabric Web Studio; from Fabric 8.5.2 its default age
         <tr>
             <td align="left">Studio AI Core Artifacts</td>
             <td>studio-ai-core-artifacts</td>
-            <td>1.6.3</td>
-            <td>Nov 29, 2026</td>
+            <td>1.7.0</td>
+            <td>Dec 4, 2026</td>
             <td>8.5.2</td>
             <td>The core Fabric skills for Studio AI (and for Claude Code, through the <strong>Init Claude Skills</strong> command): Broadway flows and actors, Logical Units, interfaces, web services, project helpers, troubleshooting, report and web app builders, security review and more. From version 1.6 it ships skills only, since the <strong>@k2-assistant</strong> and <strong>@k2-worker</strong> agents are built into the Studio. For Fabric 8.4.7 - 8.5.1, use version 1.5.1, which also adds the agents. Installs Studio AI Fabric Wiki as a dependency.</td>
         </tr>
@@ -167,11 +167,11 @@ LLM and MCP connectors are general Fabric AI extensions. They are not specific t
         </tr>
     </thead>
     <tbody>
-        <tr><td align="left">Anthropic</td><td>anthropic</td><td>3.1.1</td><td>Nov 10, 2026</td><td>8.4.0</td><td>Anthropic</td></tr>
-        <tr><td align="left">AWS Bedrock</td><td>aws-bedrock</td><td>3.1.0</td><td>Nov 9, 2026</td><td>8.4.0</td><td>AWSBedrockLLM, AWSBedrockEmbedding, AWSBedrockKnowledgeBase</td></tr>
-        <tr><td align="left">OpenAI</td><td>openai</td><td>3.1.0</td><td>Oct 19, 2026</td><td>8.4.9</td><td>OpenAI (OpenAI or Azure OpenAI), OpenAIEmbedding</td></tr>
-        <tr><td align="left">Google GenAI</td><td>google-genai</td><td>3.0.0</td><td>Aug 23, 2026</td><td>8.4.0</td><td>GoogleLLM, GoogleEmbedding</td></tr>
-        <tr><td align="left">Ollama (preview)</td><td>ollama</td><td>Not on K2exchange</td><td></td><td>8.4.0</td><td>OllamaLLM, OllamaEmbedding</td></tr>
+        <tr><td align="left">Anthropic</td><td>anthropic</td><td>3.1.6</td><td>Dec 16, 2026</td><td>8.4.0</td><td>Anthropic</td></tr>
+        <tr><td align="left">AWS Bedrock</td><td>aws-bedrock</td><td>3.1.6</td><td>Dec 16, 2026</td><td>8.4.0</td><td>AWSBedrockLLM, AWSBedrockEmbedding, AWSBedrockKnowledgeBase</td></tr>
+        <tr><td align="left">OpenAI</td><td>openai</td><td>3.1.6</td><td>Dec 16, 2026</td><td>8.4.9</td><td>OpenAI (OpenAI or Azure OpenAI), OpenAIEmbedding</td></tr>
+        <tr><td align="left">Google GenAI</td><td>google-genai</td><td>3.1.6</td><td>Dec 16, 2026</td><td>8.4.0</td><td>GoogleLLM, GoogleEmbedding</td></tr>
+        <tr><td align="left">Ollama (preview)</td><td>ollama</td><td>3.1.6</td><td>Dec 16, 2026</td><td>8.4.0</td><td>OllamaLLM, OllamaEmbedding</td></tr>
         <tr><td align="left">MCP Client (preview)</td><td>mcp</td><td>1.0.1</td><td>Apr 9, 2026</td><td>8.3.0</td><td>Mcp</td></tr>
     </tbody>
 </table>
@@ -179,6 +179,8 @@ LLM and MCP connectors are general Fabric AI extensions. They are not specific t
 
 Connector notes:
 
+- **AI Fusion 3.0.12 requires version 3.1.6 of each LLM connector you use.** From 3.1.6 all connectors report tokens the same way: input includes cached tokens, output includes thinking, and total = input + output. Older connectors count tokens the old way. See [Token Usage](/articles/AI_fusion/02_agents/10_llm_connectors.md#token-usage).
+- Other connector changes since the versions previously listed here: **Max Tokens** (Max Output Tokens on Google) now defaults to 64000 (32768 on Google) on new interfaces, and a reply that hits this limit fails with a message that names the interface and the property to raise (anthropic 3.1.4, openai 3.1.4, aws-bedrock 3.1.2, google-genai 3.0.3). Up to three custom request headers on the Anthropic, OpenAI and OpenAIEmbedding interfaces (anthropic 3.1.4, openai 3.1.4). A longer stream read timeout on Bedrock (aws-bedrock 3.1.1). OpenAI Hosts on Azure domains with API Type `openai` are used as configured (openai 3.1.5).
 - When a 3.x connector is installed alongside AI Fusion, use AI Fusion 3.0.4 or later.
-- The `xhigh` and `max` thinking levels require anthropic 3.0.3 or later, and aws-bedrock, openai and google-genai 3.0.1 or later (google-genai 3.0.1 is not yet on K2exchange).
+- The `xhigh` and `max` thinking levels require anthropic 3.0.3 or later, and aws-bedrock, openai and google-genai 3.0.1 or later.
 - Claude on Microsoft Foundry requires anthropic 3.1.0 or later. Taking the Anthropic API key from Fabric's secret manager requires anthropic 3.1.1. Azure OpenAI, the Chat Completions API option and OAuth 2.0 client-credentials authentication require openai 3.1.0.

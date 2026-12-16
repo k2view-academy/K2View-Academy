@@ -148,7 +148,7 @@ Conversations, traces and snapshots are kept until a cleanup process removes the
 </tbody>
 </table>
 
-Values outside the range are clamped. A session counts as closed once the Observation analyzer has processed it; sessions that were never analyzed are not removed by the cleanup.
+Values outside the range are clamped. A session counts as closed once the Observation analyzer has processed it; sessions that were never analyzed are not removed by the cleanup. From AI Fusion 3.0.12, pinned sessions are not removed either (see [Pin a Chat](/articles/AI_fusion/02_agents/09_invoking_agents.md#pin-a-chat)). A user can pin only their own chats; pinning another user's chat requires permission to the `admin/chats/{sessionId}/pin` web service.
 
 To run the conversation cleanup on demand, call `POST /api/v1/cleanup/start` (optional `retention_days`). To schedule it, run the `aifusion.cleanupJob` flow once: it registers a Broadway job that runs the cleanup daily at 02:00. `aifusion.cleanupEvaluationStorageJob` likewise registers the evaluation-storage cleanup weekly (Sunday 03:00). Because `cleanup/start` deletes data, grant it only to administrators.
 
