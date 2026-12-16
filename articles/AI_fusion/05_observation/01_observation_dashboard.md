@@ -281,6 +281,8 @@ The feedback filters read the feedback counters stored by the last analysis. Fee
 
 ![Two crops side by side](images/observation_table_filters.png)
 
+![Conversation Details table filtered to Pinned Conversations](images/observation_pinned_filter.png)
+
 ### Exporting the list
 
 Click **Export List** to download the current list — the selected scope, time range and filter — as a CSV file. The file contains all the fields returned for each session, including fields that are not shown as columns. Use it for reporting or to load into an external analytics tool.
