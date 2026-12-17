@@ -11,7 +11,10 @@ Test and development environments need data that looks and behaves like producti
 
 The result is an intuitive, self-service flow: a user points Dataplease at an interface and, with the agent's help, gets freshly generated, referentially consistent synthetic data for the selected datasets.
 
-The Dataplease MVP version supports relational databases that have a JDBC driver, such as Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server.
+Dataplease supports these interface types:
+
+* Relational databases that have a JDBC driver, for example Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server.
+* Google BigQuery. Dataplease uses the Fabric connector for BigQuery to connect to this data source.
 
 ### Data Privacy: What Is Sent to the LLM
 

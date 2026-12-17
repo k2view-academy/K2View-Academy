@@ -6,7 +6,7 @@ The Dataplease flow starts with the data source. The user selects a Fabric inter
 
 <img src="../images/dataplease_interface_list.jpg" style="zoom:100%;" />
 
-The **Where would you like your data?** screen shows the available interfaces as cards. Each card shows the interface name and the interface type, for example SQLite (Db), SQLServer (Db) or PostgreSQL (Db). The **Total** counter shows the number of connected interfaces.
+The **Where would you like your data?** screen shows the available interfaces as cards. Each card shows the interface name and the interface type, for example SQLite (Db) or PostgreSQL (Db). The **Total** counter shows the number of connected interfaces.
 
 In the MVP, Dataplease supports these interface types:
 
