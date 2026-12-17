@@ -32,6 +32,8 @@ To open a chat, click it. The Assistant panel loads the previous conversation. T
 * If data was generated in the session, the Dataplease App opens the **Preview generated data** step. Refer to [Reviewing the Generated Data](/articles/Dataplease/dataplease_app/06_data_preview.md).
 * If no data was generated, the Dataplease App opens the **Select your datasets** step. Refer to [Choosing the Datasets for Generation](/articles/Dataplease/dataplease_app/04_selecting_the_datasets.md).
 
+<img src="../images/chat_history_list.jpg" style="zoom:100%;" />
+
 ### Searching the Chats
 
 To find a chat, type text in the **Search chats** box. The list shows only the chats that contain this text in the chat name, the interface name or the schema name.
@@ -49,8 +51,8 @@ The AI agent gives the initial name to the chat automatically during the session
 
 1. Click the **Rename** icon. The chat name changes to a text field.
 2. Type the new name and do one of these steps:
-   * To save the name, press **Enter** or click the check icon.
-   * To cancel the change, press **Esc** or click the **X** icon.
+   * To save the name, press **Enter** or click outside the name text box.
+   * To cancel the change, press **Esc**.
 
 The chat name cannot be empty.
 
