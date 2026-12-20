@@ -8,6 +8,8 @@ This article covers security, configuration, observability, runtime behavior, an
 
 MCP server security follows the same RBAC (Role-Based Access Control) model as Fabric APIs.
 
+> For an architecture-level comparison of the ways to bind a session to an entity instance (IID in the URL, JWT claim or `attach`), see [Data Product Access: Architecture View](/articles/26_fabric_security/07_data_product_access_architecture.md).
+
 ### Authentication
 
 Clients authenticate using one of:
@@ -33,6 +35,16 @@ Security profiles can also be applied to mask or anonymize sensitive data in MCP
 ### Data Isolation
 
 Because each MCP session is scoped to a specific LU and IID, data isolation is enforced at the architecture level. The MicroDB contains only data for the attached entity instance. For example, a session connected to `customer/1` cannot access data from `customer/2`, preventing cross-entity data leakage.
+
+### Request Flow
+
+The diagram below shows how an MCP session is created and how each later request is handled:
+
+![MCP request flow: session creation, routing and per-request checks](images/mcp_request_flow.svg)
+
+* **Every request is checked.** Each MCP request, not only the first, is authenticated, authorized against the role's permissions on the data product, and checked against the session's IID.
+* **The session lives on one node.** The `initialize` request creates the MCP session and returns an `Mcp-Session-Id`. Later requests carry that ID, and Fabric routes them to the node that holds the session.
+* **Results come from the instance only.** Tools run against the bound instance's MicroDB, and the result is masked according to the role's security profile before it is returned.
 
 
 

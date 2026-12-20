@@ -9,6 +9,8 @@
     </li>
     <li><a href="/articles/26_fabric_security/06_jwt-custom-claims-and-iid-access-control.md">IID-Based Access Control</a>
     </li>
+    <li><a href="/articles/26_fabric_security/07_data_product_access_architecture.md">Data Product Access: Architecture View</a>
+    </li>
     <li><a href="/articles/26_fabric_security/18_FIPS_implementation.md">FIPS Compliance</a></li>
 </ul>
 

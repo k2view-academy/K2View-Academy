@@ -4,6 +4,8 @@
 
 Fabric extends its JWT-based session tokens to support custom (non-standard) claims, enabling fine-grained authorization throughout the session lifecycle. Combined with a new `READ_WITH_CLAIM` permission, these claims can restrict a session to a single Logical Unit Instance (LUI/IID), so that any attempt to read a different instance is denied.
 
+> For a high-level view of how authentication methods, role permissions and instance binding (URL, claim or `attach`) fit together, see [Data Product Access: Architecture View](/articles/26_fabric_security/07_data_product_access_architecture.md).
+
 
 
 ## Core Concepts
