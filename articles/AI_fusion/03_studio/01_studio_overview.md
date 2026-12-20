@@ -11,12 +11,13 @@ The tooling is delivered by the **AI Fusion - Studio** extension. It provides:
 - **Agent Editor** — a form-based editor for `agent.yaml` and sub-agent files. See [Agent Editor](/articles/AI_fusion/03_studio/02_agent_editor.md).
 - **Preview and Trace** — a chat panel, inside the Agent Editor, that talks to the deployed agent and shows the full execution trace of each answer. See [Preview and Trace](/articles/AI_fusion/03_studio/03_preview_and_trace.md).
 - **Eval Editor** — an editor for eval suites and their test cases. See [Authoring Test Cases](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md).
+- **Widgets and Client Designer** — create widgets and preview them as you edit, and design chat clients with a live preview. See [Widgets and Client Designer](/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md).
 - **AI-assisted development** — Studio AI skills that build agents and diagnose bad answers. See [AI-Assisted Agent Development](/articles/AI_fusion/03_studio/04_ai_assisted_development.md).
 
 
 ## Installing the Extension
 
-The extension is published on K2exchange as **AI Fusion - Studio** (version 1.0.2 at the time of writing) and requires Fabric 8.5.2 or later. Install it from the Extensions view of Web Studio, as described in [K2exchange](/articles/04_fabric_studio/28_web_k2exchange.md). The extension contributes no settings of its own — it talks to the Fabric server that hosts your Studio session.
+The extension is published on K2exchange as **AI Fusion - Studio** (version 3.1.0 at the time of writing) and requires Fabric 8.5.5 or later. From 3.1.0, its version numbers follow AI Fusion: Studio 3.1.x works with AI Fusion 3.1.x. Install it from the Extensions view of Web Studio, as described in [K2exchange](/articles/04_fabric_studio/28_web_k2exchange.md). The extension contributes no settings of its own — it talks to the Fabric server that hosts your Studio session.
 
 Installing the extension also adds two Studio AI skills to your project, under `.agents/skills/`: `agent-builder` and `researcher`. They power the AI-assisted features described in [AI-Assisted Agent Development](/articles/AI_fusion/03_studio/04_ai_assisted_development.md). Commit them to Git together with the rest of the extension's files.
 

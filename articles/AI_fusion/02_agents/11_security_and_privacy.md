@@ -190,3 +190,7 @@ To run the conversation cleanup on demand, call `POST /api/v1/cleanup/start` (op
 </table>
 
 The trace contains the data the agent saw, including any unmasked values. Protect the trace endpoints, the Insights database and the retention settings accordingly. For the overall runtime picture, see [Architecture](/articles/AI_fusion/03_architecture.md).
+
+
+
+**Next article:** [Widgets and Follow-up Questions](/articles/AI_fusion/02_agents/12_widgets.md)

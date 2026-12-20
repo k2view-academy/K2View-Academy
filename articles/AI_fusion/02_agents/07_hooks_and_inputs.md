@@ -17,9 +17,10 @@ hooks:
   pre_tool_call: GuardTools
   post_tool_call: AuditTools
   on_error: FriendlyError
+  output_stream: UnmaskAnswer     # AI Fusion 3.1.0: rewrites the answer text, see below
 ```
 
-Each value is the name of one Broadway flow in the agent's Data Product, or `LU__<lu>__<flow>` for a flow in another Data Product.
+Each value is the name of one Broadway flow in the agent's Data Product, or `LU__<lu>__<flow>` for a flow in another Data Product. `output_stream` works differently from the other hooks: see [Transforming the Answer](#transforming-the-answer-output_stream).
 
 <table>
 <tbody>
@@ -137,6 +138,67 @@ Each hook type has a pair of Broadway actors, found under the **agent_hooks** ta
 Place the input actor first and the output actor last, and map the output actor's ports to the flow's output externals as shown.
 
 ![Broadway editor of the Banking_CustomerStory flow](images/07_step_start_flow.png)
+
+
+
+## Transforming the Answer: output_stream
+
+From AI Fusion 3.1.0, the `output_stream` hook rewrites the agent's **answer text** on its way to the user. The typical use is unmasking: the LLM only ever sees code words such as `K2[CUST_17]`, and the transform replaces them with the real values before the user sees the answer.
+
+```yaml
+hooks:
+  output_stream:
+    type: regex
+    regex: 'K2\[(.*?)\]'
+    group: 1               # the part of the match sent to the flow; the whole match is replaced
+    flow: UnmaskValue      # gets the input `value` and returns the replacement as output `value`
+```
+
+<table>
+<tbody>
+<tr>
+<td width="120pxl"><strong>Key</strong></td>
+<td width="140pxl"><strong>Default</strong></td>
+<td><strong>Meaning</strong></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>custom</code></td>
+<td><code>regex</code>: each match of <code>regex</code> is replaced by the result of <code>flow</code>, called once for each different match in the turn.<br><code>custom</code>: your own hook flow builds the transform. <code>output_stream: MyFlow</code> is short for a custom flow.<br><code>log</code>: logs the answer stream and changes nothing, for debugging.</td>
+</tr>
+<tr>
+<td><code>flow</code></td>
+<td>—</td>
+<td>For <code>regex</code>, the flow that returns the replacement (input <code>value</code>, output <code>value</code>). For <code>custom</code>, the hook flow.</td>
+</tr>
+<tr>
+<td><code>regex</code>, <code>group</code></td>
+<td>—, <code>0</code></td>
+<td>For <code>regex</code>: a Java regular expression, and the group sent to the flow.</td>
+</tr>
+<tr>
+<td><code>max_hold</code></td>
+<td><code>200</code></td>
+<td>For <code>regex</code>: the most characters held back while a match may still be forming.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td><code>own</code></td>
+<td><code>parent</code>: a sub-agent uses its parent's transform. Other keys are then ignored.</td>
+</tr>
+</tbody>
+</table>
+
+How it behaves:
+
+- **Only the answer text** goes through the transform. Thinking, tool calls and other events don't.
+- **A match split across tokens is still found.** Text that could still become a match is held back until it is complete, and the text is always sent in order.
+- **The stored answer is the original.** The chat history, and everything the LLM sees on the next turn, keep the text the LLM wrote. A chat reopened from history shows that text.
+- **Fails open.** If the transform fails, a warning is logged and the answer is sent unchanged.
+
+**A custom flow.** The flow runs once per turn, before the answer is sent. It gets the answer stream as the `stream` external and returns the stream to use, also as `stream`. Build it with the actors under the **agent_hooks** tag: `RegexStreamTransform`, `SegmentStreamTransform` (replaces each segment of text, cut at separator characters, with a flow's result), `JavaStreamTransform` (runs your own Java class from the flow's Data Product) and `LogOutputStream`. Each takes a `stream` and returns a `stream`, so you can chain them in one flow, for example to unmask two kinds of code words. The flows they call can read the agent's context with the `AgentInitParams` actor.
+
+In AI Fusion Studio, set the transform in the **Hooks** card of the [Agent Editor](/articles/AI_fusion/03_studio/02_agent_editor.md#hooks).
 
 
 

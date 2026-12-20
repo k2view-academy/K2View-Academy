@@ -68,7 +68,7 @@ This article lists every key of an agent definition. The same schema is used for
 <tr>
 <td><code>hooks</code></td>
 <td>map</td>
-<td>Broadway flows for <code>step_start</code>, <code>step_end</code>, <code>pre_tool_call</code>, <code>post_tool_call</code> and <code>on_error</code>. See <a href="/articles/AI_fusion/02_agents/07_hooks_and_inputs.md">Hooks and Agent Inputs</a>.</td>
+<td>Broadway flows for <code>step_start</code>, <code>step_end</code>, <code>pre_tool_call</code>, <code>post_tool_call</code> and <code>on_error</code>, and the <code>output_stream</code> transform of the answer text (AI Fusion 3.1.0). See <a href="/articles/AI_fusion/02_agents/07_hooks_and_inputs.md">Hooks and Agent Inputs</a>.</td>
 </tr>
 <tr>
 <td><code>planning</code></td>
@@ -82,8 +82,13 @@ This article lists every key of an agent definition. The same schema is used for
 </tr>
 <tr>
 <td><code>widget</code></td>
-<td>boolean<br>default: <code>false</code></td>
-<td>Adds the <code>build_widget</code> tool, with which the agent renders charts, tables and links in the chat.</td>
+<td>list of widget names<br>default: none</td>
+<td>The widgets the agent may show, for example <code>[table, bar, kpi]</code>. Adds the <code>show_widget</code> and <code>load_widget_data</code> tools. <code>true</code> is deprecated. AI Fusion 3.1.0. See <a href="/articles/AI_fusion/02_agents/12_widgets.md">Widgets</a>.</td>
+</tr>
+<tr>
+<td><code>followups</code></td>
+<td>boolean or map<br>default: off</td>
+<td>Two to four suggested next questions as chips after every answer (top-level agents only). Map form: <code>{skill, interface}</code>. AI Fusion 3.1.0. See <a href="/articles/AI_fusion/02_agents/12_widgets.md#follow-up-questions-after-every-answer">Follow-up Questions</a>.</td>
 </tr>
 <tr>
 <td><code>settings</code></td>
@@ -115,7 +120,7 @@ tools:
   - LU__customer_crm__getCases  # flow tool pinned to another LU
 ```
 
-Platform tools — `task`, `ask_user`, `load_skill`, `search_references`, the planning tools, `build_widget` and the MCP tools — are added automatically according to the other keys. Do not list them. See [Tools](/articles/AI_fusion/02_agents/03_tools.md).
+Platform tools — `task`, `ask_user`, `load_skill`, `search_references`, the planning tools, the widget tools and the MCP tools — are added automatically according to the other keys. Do not list them. See [Tools](/articles/AI_fusion/02_agents/03_tools.md).
 
 
 
@@ -296,7 +301,8 @@ planning:
   approve: false                # plan-then-execute without asking for approval
 
 search_reference: true
-widget: true
+widget: [table, bar, pie, line, kpi, profile-card, alert-card, info-card, pending-card, pre-conversation, letter-card, document-card]
+followups: true
 ```
 
 The six sub-agents (credit-card, crm, dda, loan, payroll, tax) are not listed in the file: they are discovered from the agent's `Subagents/` folder. Add a `sub_agents:` entry only to disable a folder sub-agent, restrict its route (`invoke`), or link an agent from another LU — see [Sub-Agents and Delegation](/articles/AI_fusion/02_agents/06_subagents_and_delegation.md).

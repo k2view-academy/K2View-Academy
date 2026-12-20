@@ -155,9 +155,9 @@ The server's tools are offered to the LLM as `MCP__<interface>__<tool>`. Fabric 
 <td>Creates a plan from the procedures and tracks its execution as a to-do list shown to the user.</td>
 </tr>
 <tr>
-<td><code>build_widget</code></td>
-<td><code>widget: true</code></td>
-<td>Renders a chart, table or links in the chat (see below).</td>
+<td><code>show_widget</code>, <code>load_widget_data</code></td>
+<td><code>widget</code> lists widgets</td>
+<td>Shows a widget in the chat, and reads back the data of a widget shown earlier (see below).</td>
 </tr>
 <tr>
 <td><code>mcp_list_tools</code>, <code>mcp_call_tool</code> and <code>MCP__*</code></td>
@@ -173,9 +173,7 @@ Only tools that were offered to the model can be executed; a call to any other t
 
 ## Widgets
 
-With `widget: true`, the agent can call `build_widget` with a goal and, optionally, data. A dedicated widget sub-agent — which can use the agent's flow and MCP tools and the same LLM interface — returns a widget specification, streamed to the client as a `widget` event.
-
-Supported widget types: `table`, `bar`, `stackedbar`, `line`, `area`, `pie`, `link` and `simplelink`. The Studio Preview renders them; your own client receives the specification and can render it with any library.
+List the widgets the agent may show under `widget:`, for example `widget: [table, bar, kpi]`. The agent shows one with `show_widget`, and its data is checked against the widget's schema before it reaches the user. Each widget is a skill plus a JS file that draws it, and you can build your own. See [Widgets and Follow-up Questions](/articles/AI_fusion/02_agents/12_widgets.md).
 
 
 

@@ -12,4 +12,6 @@
 	<li><a href="/articles/AI_fusion/02_agents/09_invoking_agents.md">Invoking Agents (API and Actors)</a></li>
 	<li><a href="/articles/AI_fusion/02_agents/10_llm_connectors.md">LLM Connectors</a></li>
 	<li><a href="/articles/AI_fusion/02_agents/11_security_and_privacy.md">Security and Privacy</a></li>
+	<li><a href="/articles/AI_fusion/02_agents/12_widgets.md">Widgets and Follow-up Questions</a></li>
+	<li><a href="/articles/AI_fusion/02_agents/13_chat_clients.md">Chat Clients</a></li>
 </ul>

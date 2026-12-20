@@ -5,6 +5,7 @@ Release notes of the **aifusion-studio** extension (AI Fusion - Studio). The new
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v3.1.0">3.1.0</a> — December 20, 2026</li>
 <li><a href="#v1.0.5">1.0.5</a> — December 16, 2026</li>
 <li><a href="#v1.0.4">1.0.4</a> — November 30, 2026</li>
 <li><a href="#v1.0.3">1.0.3</a> — November 9, 2026</li>
@@ -13,6 +14,41 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v1.0.0">1.0.0</a> — September 28, 2026 (GA)</li>
 <li><a href="#preview">0.0.x</a> — June–September 2026 (preview)</li>
 </ul>
+
+
+
+<a id="v3.1.0"></a>
+## Version 3.1.0
+
+**Released:** December 20, 2026 · **Minimum Fabric version:** 8.5.5 · **Requires:** aifusion 3.1.0
+
+From this version, AI Fusion Studio follows the AI Fusion version numbers: Studio 3.1.x works with AI Fusion 3.1.x.
+
+### Widgets
+
+- **New Widget...** creates a widget (its skill and JS file) in one step and adds it to the agent.
+- **Widget Preview** shows a widget beside its files while you edit them, in any client's look, light or dark, left-to-right or right-to-left.
+- **Widgets picker** in the Agent Editor, and settings for **follow-up questions**.
+- Widgets in Preview look as they do in the chat, and come back when a chat is reopened.
+
+See [Widgets and Client Designer](/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md).
+
+### Hooks
+
+- **Output stream** row in the Agent Editor's Hooks section, to set up the answer transform.
+- The **?** on the Hooks section explains each hook and how to build its flow.
+
+### Client Designer
+
+- **Design a chat client in Studio**, with a live preview: its settings, its texts in any language, its stylesheet and how each widget looks.
+- **New**, **Duplicate** and **Delete** chat clients from the AI Explorer.
+
+See [Client Designer](/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md#client-designer).
+
+### AI Explorer and Editors
+
+- The AI Explorer follows the editor you're in, and its shared and category folders start collapsed.
+- One tab style across the Agent, Eval and Client Designer editors, and "Data Product" instead of "LU" throughout.
 
 
 

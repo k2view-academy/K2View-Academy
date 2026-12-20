@@ -5,6 +5,7 @@
 	<li><a href="/articles/AI_fusion/03_studio/02_agent_editor.md">Agent Editor</a></li>
 	<li><a href="/articles/AI_fusion/03_studio/03_preview_and_trace.md">Preview and Trace</a></li>
 	<li><a href="/articles/AI_fusion/03_studio/04_ai_assisted_development.md">AI-Assisted Agent Development</a></li>
+	<li><a href="/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md">Widgets and Client Designer</a></li>
 	<li><a href="/articles/AI_fusion/04_evaluation/README.md">Evaluation in Studio</a>
 	<ul>
 		<li><a href="/articles/AI_fusion/04_evaluation/00_intro_to_evaluation.md">Introduction to Evaluation</a></li>

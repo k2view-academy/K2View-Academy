@@ -5,6 +5,7 @@ Release notes of the **aifusion** extension, versions 3.x. The newest version is
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v3.1.0">3.1.0</a> — December 20, 2026</li>
 <li><a href="#v3.0.12">3.0.12</a> — December 16, 2026</li>
 <li><a href="#v3.0.11">3.0.11</a> — November 29, 2026</li>
 <li><a href="#v3.0.10">3.0.10</a> — November 9, 2026</li>
@@ -15,6 +16,60 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v3.0.4">3.0.4</a> — August 18, 2026</li>
 <li><a href="#v3.0.0">3.0.0</a> — August 2026</li>
 </ul>
+
+
+
+<a id="v3.1.0"></a>
+## Version 3.1.0
+
+**Released:** December 20, 2026 · **Minimum Fabric version:** 8.5.5
+
+### Upgrading
+
+1. Install AI Fusion 3.1.0.
+2. Redeploy the `aifusion` Data Product and its web files, and every Data Product that has widgets or chat clients.
+3. Agent developers: install [AI Fusion Studio 3.1.0](/articles/AI_fusion/release_notes/aifusion_studio.md#v3.1.0).
+4. Replace `widget: true` in your agents with a list of widgets, and move chat clients off `widgets.json` (see Breaking Changes).
+
+### Widgets Are Skills
+
+- **Build your own widgets.** A widget (chart, table, card) is now a skill that describes its data, plus a JS file that draws it. The agent fills in the data, and the widget looks the same in the chat, the agent playground, Observation, Studio and your own web app. Create one in AI Fusion Studio with **New Widget...**.
+- **Choose each agent's widgets** with a list in `agent.yaml`, for example `widget: [table, bar, kpi, profile-card]`, or in the Studio widget picker.
+- **Ten built-in widgets:** table, bar, line, area, stacked bar, pie, KPI, link, single link and follow-up questions.
+- **The agent's widget data is checked** before it is shown, so a bad widget is fixed by the agent instead of reaching the user broken.
+- **Widgets come back with the chat.** A chat reopened in Studio or reviewed in Observation shows its widgets again, and the agent can answer questions about a widget it showed earlier.
+
+See [Widgets and Follow-up Questions](/articles/AI_fusion/02_agents/12_widgets.md).
+
+### Follow-up Questions
+
+- **`followups: true`** ends every answer with two to four suggested next questions as clickable chips. You can use your own wording and a cheaper model for them. If they can't be made, the answer is shown without them. See [Follow-up Questions](/articles/AI_fusion/02_agents/12_widgets.md#follow-up-questions-after-every-answer).
+
+### Chat Clients
+
+- **One chat, styled per customer.** Each chat client sets its own look, texts and languages (including right-to-left), logo and icons, without code changes. Pick it with `?client=<name>` on the chat URL.
+- **Embed the chat in a customer's site** in an iframe, and control it from the host page: send messages, add widgets, react to links and handoff.
+- **Agent and inputs on the URL.** `?agent=<name>&lu=<LU>&in.<input>=<value>` opens the chat on any agent with its inputs, and can open with the agent's answer instead of a greeting.
+- **Clients can draw widgets their own way** for their brand.
+- **Client Preview**, a new page of the AI Data Fusion app, shows the chat as a customer's site embeds it and copies the embed URL.
+
+See [Chat Clients](/articles/AI_fusion/02_agents/13_chat_clients.md).
+
+### Output Stream Hooks
+
+- **Transform the answer on its way to the chat (`hooks.output_stream`).** A hook can rewrite the agent's answer text before the user sees it, for example to unmask values such as `K2[CUST_17]` that the LLM only sees masked. Use a regex with a lookup flow, your own flow, or a log of the stream. Only the answer text is changed, and the chat history keeps what the LLM wrote. If the transform fails, the answer goes out unchanged. A sub-agent can use its own transform or its parent's. See [Transforming the Answer](/articles/AI_fusion/02_agents/07_hooks_and_inputs.md#transforming-the-answer-output_stream).
+- **Add widgets after a reply.** `hooks.afterMessage` in a chat client names a web service called after each reply; the widgets it returns are shown under that reply.
+
+### Chat History
+
+- **A chat history panel** for pages that host the chat: the user's chats with search, pinning, renaming and tags.
+
+### Breaking Changes
+
+- **`widget: true` is deprecated**, and the `build_widget` tool is removed. List the agent's widgets instead, for example `widget: [table, bar, line, pie]`. See [Upgrading from AI Fusion 3.0](/articles/AI_fusion/02_agents/12_widgets.md#upgrading-from-ai-fusion-30).
+- **Every widget needs its JS file.** Widget skills that still have a `layout:` don't load, and the data key is renamed from `data:` to `schema:`.
+- **Chat clients no longer read `widgets.json`.** Move the widgets to the server as widget skills. Widget CSS uses new class names, and the chat's texts move from `ui.jsonc` to `translations.json`. See [Upgrading Clients](/articles/AI_fusion/02_agents/13_chat_clients.md#upgrading-clients-from-ai-fusion-30).
+- The standalone `chat` entry is removed from `apps.json`.
 
 
 

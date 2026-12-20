@@ -29,9 +29,9 @@ Latest Release and Released Date are the versions published on K2exchange. Click
     <tbody>
         <tr>
             <td align="left">AI Fusion 3</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_3.md#v3.0.12">3.0.12</a></td>
-            <td>Dec 16, 2026</td>
-            <td>8.5.1; 8.5.2 recommended</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_3.md#v3.1.0">3.1.0</a></td>
+            <td>Dec 20, 2026</td>
+            <td>8.5.5</td>
             <td>Current</td>
         </tr>
         <tr>
@@ -75,11 +75,11 @@ Extensions that are used together with AI Fusion. From AI Fusion 3.0.8 they are 
         <tr>
             <td align="left">AI Fusion Studio</td>
             <td>aifusion-studio</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_studio.md#v1.0.5">1.0.5</a></td>
-            <td>Dec 16, 2026</td>
-            <td>8.5.2</td>
-            <td>3.0.12</td>
-            <td>Studio extension that provides the UI for managing AI Fusion agents: AI Explorer, Agent Editor, Preview and Trace, Eval Editor, AI-assisted agent building.</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_studio.md#v3.1.0">3.1.0</a></td>
+            <td>Dec 20, 2026</td>
+            <td>8.5.5</td>
+            <td>3.1.0</td>
+            <td>Studio extension that provides the UI for managing AI Fusion agents: AI Explorer, Agent Editor, Preview and Trace, Eval Editor, Client Designer, Widget Preview, AI-assisted agent building.</td>
         </tr>
         <tr>
             <td align="left">Pipeline</td>
@@ -179,7 +179,7 @@ LLM and MCP connectors are general Fabric AI extensions. They are not specific t
 
 Connector notes:
 
-- **AI Fusion 3.0.12 requires version 3.1.6 of each LLM connector you use.** From 3.1.6 all connectors report tokens the same way: input includes cached tokens, output includes thinking, and total = input + output. Older connectors count tokens the old way. See [Token Usage](/articles/AI_fusion/02_agents/10_llm_connectors.md#token-usage).
+- **AI Fusion 3.0.12 and later require version 3.1.6 of each LLM connector you use.** From 3.1.6 all connectors report tokens the same way: input includes cached tokens, output includes thinking, and total = input + output. Older connectors count tokens the old way. See [Token Usage](/articles/AI_fusion/02_agents/10_llm_connectors.md#token-usage).
 - Other connector changes since the versions previously listed here: **Max Tokens** (Max Output Tokens on Google) now defaults to 64000 (32768 on Google) on new interfaces, and a reply that hits this limit fails with a message that names the interface and the property to raise (anthropic 3.1.4, openai 3.1.4, aws-bedrock 3.1.2, google-genai 3.0.3). Up to three custom request headers on the Anthropic, OpenAI and OpenAIEmbedding interfaces (anthropic 3.1.4, openai 3.1.4). A longer stream read timeout on Bedrock (aws-bedrock 3.1.1). OpenAI Hosts on Azure domains with API Type `openai` are used as configured (openai 3.1.5).
 - When a 3.x connector is installed alongside AI Fusion, use AI Fusion 3.0.4 or later.
 - The `xhigh` and `max` thinking levels require anthropic 3.0.3 or later, and aws-bedrock, openai and google-genai 3.0.1 or later.

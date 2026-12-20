@@ -145,3 +145,7 @@ Both skills stop for you at the points that change your project or your environm
 Review the changes Studio AI makes as you would any other change, and commit them to Git when you are satisfied.
 
 ![The researcher's suggested fix and the approval buttons](images/s04_researcher_report.png)
+
+
+
+**Next article:** [Widgets and Client Designer](/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md)

@@ -170,8 +170,8 @@ Every frame carries `agent_id`, the ID of the agent run that produced it. For th
 </tr>
 <tr>
 <td><code>widget</code></td>
-<td>The agent rendered a UI widget (when <code>widget: true</code>).</td>
-<td>The widget specification. Its <code>type</code> field is the widget type (<code>table</code>, <code>bar</code>, <code>line</code>, <code>area</code>, <code>stackedbar</code>, <code>pie</code>, <code>link</code>, <code>simplelink</code>), followed by the type's fields — for example <code>title</code>, <code>data</code>, <code>xKey</code>, <code>series</code>, <code>columns</code>, or <code>url</code> and <code>label</code> for links.</td>
+<td>The agent showed a widget (see <a href="/articles/AI_fusion/02_agents/12_widgets.md">Widgets</a>), or the follow-up questions after the answer.</td>
+<td>From AI Fusion 3.1.0: <code>widget</code> (the widget's name), <code>title</code>, <code>data</code> (checked against the widget's schema), <code>lu</code> (the agent's Data Product) and <code>widget_id</code>. Follow-up questions also have <code>placement: "end"</code>, to be shown under the finished answer. Widgets from AI Fusion 3.0 and earlier have a <code>type</code> field (<code>table</code>, <code>bar</code>, <code>line</code>, <code>area</code>, <code>stackedbar</code>, <code>pie</code>, <code>link</code>, <code>simplelink</code>) followed by the type's fields.</td>
 </tr>
 <tr>
 <td><code>agent_stop</code></td>

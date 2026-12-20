@@ -189,12 +189,21 @@ Agent-level lifecycle hooks, each a single Broadway flow. YAML key: `hooks`. Eac
 <td><code>on_error</code></td>
 <td>Customize the error message shown when an agent run fails. Tool errors are handled by the after-a-tool-call hook.</td>
 </tr>
+<tr>
+<td><strong>Answer stream transform</strong></td>
+<td><code>output_stream</code></td>
+<td>Rewrite the answer text on its way to the user, for example to unmask values (AI Fusion 3.1.0). Choose this agent's own transform or its parent's (<strong>Inherit</strong>), then the type (<strong>Custom flow</strong>, <strong>Regex replace</strong> or <strong>Log</strong>) and its fields. Its <strong>?</strong> explains the types and the actors you can build on. See <a href="/articles/AI_fusion/02_agents/07_hooks_and_inputs.md#transforming-the-answer-output_stream">Transforming the Answer</a>.</td>
+</tr>
 </tbody>
 </table>
+
+The <strong>?</strong> on the Hooks card explains each hook: what its flow gets and returns, and how to build it.
 
 The external parameters of the hook flows are the agent's inputs — they are what the Preview **New chat** dialog asks for. See [Hooks and Inputs](/articles/AI_fusion/02_agents/07_hooks_and_inputs.md).
 
 ![Hooks card of the banking agent](images/s02_hooks_card.png)
+
+![Answer stream transform settings in the Hooks card](images/s02_output_stream_row.png)
 
 
 ## Subagents
@@ -234,8 +243,6 @@ Shown for top-level agents only (sub-agents never plan). YAML key: `planning`.
 
 See [References and Planning](/articles/AI_fusion/02_agents/05_references_and_planning.md).
 
-![The Planning, Reference search and Widgets cards of the banking agent](images/s02_planning_refsearch_widgets.png)
-
 
 ## Reference Search
 
@@ -244,7 +251,20 @@ See [References and Planning](/articles/AI_fusion/02_agents/05_references_and_pl
 
 ## Widgets
 
-**Enable widget building** lets the agent produce charts and tables in the chat. YAML key: `widget`.
+The widgets the agent may show: charts, tables and cards. Click to add a widget from the built-in widgets, the Data Product's widgets and the agent's own; each entry shows where it comes from, for example **Data Product** or **agent**. YAML key: `widget`. See [Widgets](/articles/AI_fusion/02_agents/12_widgets.md).
+
+An agent with the deprecated `widget: true` shows the eight widgets it stands for. A widget that can't be found in the project is marked **not found**.
+
+To create a new widget, right-click the agent in the AI Explorer and select **New Widget...**. See [Widgets and Client Designer](/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md).
+
+![Widgets card of the banking agent](images/s02_widgets_card.png)
+
+
+## Follow-up Chips
+
+**Suggest next questions after every answer** ends each answer with two to four suggested questions as chips. Optionally choose the widget that writes and draws them, and a cheaper LLM interface for them. Shown for top-level agents only. YAML key: `followups`. See [Follow-up Questions](/articles/AI_fusion/02_agents/12_widgets.md#follow-up-questions-after-every-answer).
+
+![Follow-up chips card of the banking agent](images/s02_followups_card.png)
 
 
 ## Skills
