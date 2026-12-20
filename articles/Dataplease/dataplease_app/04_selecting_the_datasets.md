@@ -4,11 +4,11 @@
 
 In this step, the user examines the datasets of the selected schema. Then the user selects all or part of the datasets for data generation, in order to continue to data generation step.
 
-After the user selects the datasets and clicks **Continue**, the user can also ask the Dataplease AI Agent questions about the Catalog metadata of the selected datasets, for example about fields, data types, PII, classifications and relationships.
+After the user selects the datasets and clicks **Continue**, the user can also ask the Dataplease AI Agent questions about the Catalog metadata of the selected datasets, for example about columns, data types, PII, classifications and relationships.
 
 <img src="../images/dataplease_dataset_selection.jpg" style="zoom:100%;" />
 
-The header of the **Select your datasets** screen shows the interface, the schema and the schema description from the Catalog. Click the edit icon next to the schema name to edit the schema description. Click **Go to catalog** to open the schema in the Catalog app.
+The header of the **Select your datasets** screen shows the interface, the schema and the schema description from the Catalog. Click the edit icon next to the schema name to edit the schema description. Click **Go to catalog** to open the schema in the Catalog application.
 
 The screen has three panels:
 
@@ -63,7 +63,7 @@ These options are only examples of possible requests. Type the request in the **
 
 The Dataplease AI Agent converts the request into a **data story**. The data story drives the generation. It keeps the data logically consistent across all the selected tables.
 
-The generation starts when the user types the request in the **Type a request** box and presses **Enter**. The flow then continues to [Generating Synthetic Data](05_data_generation.md).
+Type the request in the **Type a request** box and press **Enter**. The Dataplease AI Agent identifies the request type. If the request is a data generation request, the agent starts the generation, and the flow continues to [Generating Synthetic Data](05_data_generation.md).
 
 ### Editing the Selection
 

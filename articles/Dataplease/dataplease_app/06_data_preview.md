@@ -6,7 +6,7 @@ In this step, the user examines the generated data before Dataplease loads it in
 
 <img src="../images/dataplease_data_preview.jpg" style="zoom:75%;" />
 
-The header of the **Preview generated data** screen shows the interface and the schema. Click **Go to catalog** to open the schema in the Catalog app.
+The header of the **Preview generated data** screen shows the interface and the schema. Click **Go to catalog** to open the schema in the Catalog application.
 
 The screen has these areas:
 

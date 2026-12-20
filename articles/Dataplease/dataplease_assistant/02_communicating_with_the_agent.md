@@ -4,7 +4,7 @@
 
 After the [Dataplease AI Agent](/articles/Dataplease/dataplease_assistant/01_dataplease_assistant_overview.md) starts, the user can write requests in natural language. The agent handles two types of requests:
 
-* **Catalog questions** – Questions about the Catalog metadata of the selected datasets, for example about fields, data types, PII, classifications and relationships.
+* **Catalog questions** – Questions about the Catalog metadata of the selected datasets, for example about columns, data types, PII, classifications and relationships.
 * **Data generation** – Requests to generate synthetic data for the selected datasets.
 
 The Dataplease Assistant also shows quick-pick options, for example **Summarize the selected datasets** and **Suggest a data generation plan**. For the full list of options, refer to [Choosing the Datasets for Generation](/articles/Dataplease/dataplease_app/04_selecting_the_datasets.md).
@@ -15,7 +15,7 @@ During the generation, the panel shows the user request and the response of the 
 
 The data story describes the business scenario that the generated data represents. The agent creates the data story from the user request and the Catalog metadata of the selected datasets. The user request is the base of the data story. The agent uses the Catalog metadata to add the details that are missing from the request.
 
-The generation starts only after the user sends a request. To send a request, type it in the **Type a request** box and press **Enter**. Describe the necessary data, for example the business scenario, the number of records, the languages or the ID ranges.
+To send a request, type it in the **Type a request** box and press **Enter**. The agent identifies the request type. If the request is a data generation request, the agent starts the generation. Describe the necessary data, for example the business scenario, the number of records, the languages or the ID ranges.
 
 The agent creates the data story in the **Building story** stage of the generation. Refer to [Generating Synthetic Data](/articles/Dataplease/dataplease_app/05_data_generation.md).
 

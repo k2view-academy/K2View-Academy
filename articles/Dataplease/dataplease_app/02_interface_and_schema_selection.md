@@ -2,13 +2,13 @@
 
 ### Overview
 
-The Dataplease flow starts with the data source. The user selects a Fabric interface, and then a schema under that interface.
+The Dataplease flow starts with the selection of the interface. The user selects a Fabric interface, and then a schema under that interface.
 
 <img src="../images/dataplease_interface_list.jpg" style="zoom:100%;" />
 
 The **Where would you like your data?** screen shows the available interfaces as cards. Each card shows the interface name and the interface type, for example SQLite (Db) or PostgreSQL (Db). The **Total** counter shows the number of connected interfaces.
 
-In the MVP, Dataplease supports these interface types:
+Dataplease supports these interface types:
 
 * Relational databases that have a JDBC driver, for example Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server.
 * Google BigQuery. Dataplease uses the Fabric connector for BigQuery to connect to this data source.
@@ -40,8 +40,8 @@ When the user selects a schema that has a Catalog version, the Assistant shows t
 Then the Assistant asks how to continue:
 
 * **Use existing metadata** - Use the existing Catalog version and skip the scan.
-* **Re-scan schema** - Start a new Discovery run on the source to create an up-to-date Catalog version.
+* **Re-scan schema** - Start a new discovery run on the selected interface to create an up-to-date Catalog version.
 
-When the user selects a schema that has no Catalog version, the user clicks **Scan interface schema** to start the Discovery process.
+When the user selects a schema that has no Catalog version, the user clicks **Scan interface schema** to start the discovery process.
 
 The selected option sets the next step of the flow. Refer to [Scanning the Schema Metadata](03_scanning.md).

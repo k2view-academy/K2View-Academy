@@ -47,7 +47,7 @@ When the user moves the pointer over a chat, two icons replace the time stamp on
 
 #### Renaming a Chat
 
-The AI agent gives the initial name to the chat automatically during the session. To change the name:
+The Dataplease AI Agent gives the initial name to the chat automatically during the session. To change the name:
 
 1. Click the **Rename** icon. The chat name changes to a text field.
 2. Type the new name and do one of these steps:

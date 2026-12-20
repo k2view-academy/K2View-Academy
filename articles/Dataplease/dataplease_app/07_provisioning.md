@@ -31,4 +31,4 @@ For example, the **Insert** load mode fails with a primary key constraint error 
 
 To start a new Dataplease flow from the first step, click **Start over**.
 
-This step completes the end-to-end Dataplease flow: select a data source, create and update the Catalog, generate synthetic data, examine the data and load it into the target.
+This step completes the end-to-end Dataplease flow: select an interface, create and update the Catalog, generate synthetic data, examine the data and load it into the target.
