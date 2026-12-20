@@ -268,3 +268,7 @@ For example, a client with a JWT containing  `"k2_data_product_customer": "12345
 
 If an IID **is specified in the URL**, and the user’s role has the `READ_WITH_CLAIM` permission for the requested data product, Fabric validates that the IID in the JWT claim **matches the IID specified in the URL**.
 
+
+
+
+[![Previous](/articles/images/Previous.png)](/articles/26_fabric_security/05_fabric_webservices_security.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](/articles/26_fabric_security/07_data_product_access_architecture.md)

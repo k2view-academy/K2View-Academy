@@ -17,7 +17,9 @@
 
 ## Authentication Methods
 
-Fabric secures and controls Web Services (WS) access through an authentication and authorization mechanism that verifies each API call. 
+Fabric secures and controls Web Services (WS) access through an authentication and authorization mechanism that verifies each API call. The same methods apply to MCP clients of Fabric's data products, as an MCP request is an API call.
+
+> For a summary of these methods and how they combine with instance binding (IID), see [Data Product Access: Architecture View](/articles/26_fabric_security/07_data_product_access_architecture.md).
 
 Fabric supports several methods for that purpose:
 
@@ -233,12 +235,14 @@ Web service authorization is performed using the roles attached to the API call.
 
 Read this [article](/articles/26_fabric_security/01_fabric_security_overview.md#rbac-in-fabric) for the RBAC mechanism, and then [here](/articles/17_fabric_credentials/02_fabric_credentials_commands.md#grant-ws_name-to-role-) to learn how to grant permissions to specific roles.
 
-In addition, IID-Based access control can be applied, restricting a session to a single LUI. Read [here]() for more information.
+In addition, IID-Based access control can be applied, restricting a session to a single LUI. Read [here](/articles/26_fabric_security/06_jwt-custom-claims-and-iid-access-control.md) for more information.
+
+For an architecture-level view of how these authentication methods, role permissions and instance binding work together for REST and MCP clients, see [Data Product Access: Architecture View](/articles/26_fabric_security/07_data_product_access_architecture.md).
 
 
 
 
 
 
-[![Previous](/articles/images/Previous.png)](/articles/26_fabric_security/04_fabric_interfaces_security.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](/articles/26_fabric_security/18_FIPS_implementation.md)
+[![Previous](/articles/images/Previous.png)](/articles/26_fabric_security/04_fabric_interfaces_security.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](/articles/26_fabric_security/06_jwt-custom-claims-and-iid-access-control.md)
 

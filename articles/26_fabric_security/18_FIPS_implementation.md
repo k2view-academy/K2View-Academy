@@ -49,6 +49,6 @@ The following response is returned:
 
 
 
-[![Previous](/articles/images/Previous.png)](/articles/26_fabric_security/05_fabric_webservices_security.md)
+[![Previous](/articles/images/Previous.png)](/articles/26_fabric_security/07_data_product_access_architecture.md)
 
 

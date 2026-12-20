@@ -31,7 +31,14 @@ Every request to a data product answers two questions:
 
 Fabric supports several authentication methods for API calls. They differ in who issues and signs the credential, but they all end in the same session identity.
 
-An MCP request is an API call like any REST web service call: the MCP endpoint authenticates through the same mechanism as the REST API, so the same methods apply. Browser-based logins such as SAML are for users of Fabric's web applications and are not used by MCP or REST API clients.
+An MCP request is an API call like any REST web service call: the MCP endpoint authenticates through the same mechanism as the REST API, so the same methods apply.
+
+Two kinds of access should not be confused:
+
+* **User access**: a person signs in to Fabric's web applications through an identity provider, for example with SAML or LDAP. See [User Identification and Access Management](/articles/26_fabric_security_iam/07_user_IAM_overview.md).
+* **API access**: an application, service or AI agent calls Fabric's REST or MCP endpoints with one of the methods below, typically an API Key or an OAuth access token.
+
+This article is about API access.
 
 <table>
   <thead>
@@ -275,3 +282,7 @@ Read more: [MCP Access Patterns](/articles/46_MCP/01_data-product-mcp-overview.m
 * [JWT Custom Claims & IID-Based Access Control](/articles/26_fabric_security/06_jwt-custom-claims-and-iid-access-control.md)
 * [Data Product as MCP Server: Overview](/articles/46_MCP/01_data-product-mcp-overview.md)
 * [Data Product MCP Server: Operations Guide](/articles/46_MCP/03_data-product-mcp-operations.md)
+
+
+
+[![Previous](/articles/images/Previous.png)](/articles/26_fabric_security/06_jwt-custom-claims-and-iid-access-control.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](/articles/26_fabric_security/18_FIPS_implementation.md)
