@@ -24,7 +24,9 @@ If the data does not meet the requirements of the user, the user can give more i
 The Assistant asks how to load the data into the target interface and schema, for example *How should this data be loaded into CRM_DB / main?* The user selects one of these load modes:
 
 * **Insert** - Adds the generated rows as new records. The load fails if a row with a matching key already exists.
+  * For the BigQuery interface type, the load does not fail. BigQuery does not enforce primary keys, thus the load can create duplicate keys.
 * **Upsert** - Adds the generated rows as new records, and updates the existing records that have a matching key.
+  * Not available for the BigQuery interface type because BigQuery does not support Upsert.
 * **Truncate & Insert** - Deletes all the records in the target tables, and then adds the generated rows.
 
 The Assistant shows a description of the selected load mode.
