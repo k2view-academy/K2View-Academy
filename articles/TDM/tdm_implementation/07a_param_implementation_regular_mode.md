@@ -14,7 +14,7 @@ Prerequisite: Verify that the LU_PARAMS table has been attached to the LU Schema
    - column_name — Populated with the parameter name. Note that the parameter name may differ from the corresponding LU table field name. 
    - sql
    - description — This optional field allows adding a short description to the business parameters. The description is displayed in the task when hovering over a parameter, which helps users select business parameters for entity subsetting.
-   - display_order - The display order of business parameters in tasks can be customized using the display_order column. Assign a numeric value to the display_order column to define the position of a business parameter in the task's parameter list. Parameters are displayed in ascending order of their display_order values. Parameters without a defined display_order are displayed in alphabetical order.
+   - display_order - The display order of business parameters in tasks can be customized using the display_order column. Assign a numeric value to the display_order column to define the position of a business parameter in the task's parameter list. Parameters are displayed in ascending order of their display_order values. Parameters with the same display_order are sorted alphabetically by name. Parameters without a defined display_order are displayed in alphabetical order.
 
 3. **LuParams** example:
 
