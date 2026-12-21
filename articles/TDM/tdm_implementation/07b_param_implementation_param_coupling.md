@@ -5,12 +5,12 @@
 - Verify that the LU_PARAMS table is attached to the LU schema.
 - Verify that the TDM_BE_IIDS table is attached to the LU Schema. This table is mandatory for the parameters coupling mode and is used for joining multiple LU schemas when a task contains parameters of multiple LUs.
 - Verify that the **FABRIC_TDM_ROOT** table has a PK on the **iid** field. This PK is required in order to export the LU schema tables into the TDM DB. The parameters selection query runs on the exported tables.
-- Verify that the **linked fields** in the LU tables have **identical data types**. This is required for supporting the [MDB export](/articles/02_fabric_architecture/04_fabric_commands.md#mdb-export--import) of the LU schema into the TDM DB.
+- Verify that the **linked fields** in the LU tables have **identical data types**. This is required to support the [MDB export](/articles/02_fabric_architecture/04_fabric_commands.md#mdb-export--import) of the LU schema into the TDM DB.
 
 ### FK Creation in the TDM DB
   - By default, the TDM process runs the MDB_EXPORT command in a mode that creates physical FKs on child tables in the TDM DB. For example, the Subscriber table is linked to the Customer table via the customer_id field. The MDB_EXPORT command creates an FK on the Subscriber.customer_id field. Verify that linked fields in the parent LU table are defined as either PKs or unique indexes, and ensure **all
  parent PK/unique index fields** are linked to the child LU table as a way to enable FK creation on the child table.
- -  Occasionally, the parent-child tables are not linked via a parent's unique field. As an example, the Subscriber table has a PK on the combination of subscriber_id and contact_id fields, but only the latter is linked to the Contact table. To handle such cases, TDM V9.3.1 introduces a new mode to support schema export without FK creations:
+ -  Occasionally, the parent-child tables are not linked via a parent's unique field. As an example, the Subscriber table has a PK on the combination of subscriber_id and contact_id fields, but only the latter is linked to the Contact table. To handle such cases, TDM V9.3.1 introduces a new mode to support schema export without FK creation:
     - A new Global, **CREATE_PHYSICAL_FK_IN_MDB_EXPORT_SCHEMA**, has been added. When set to **false** (the default is **true**), it prevents FK creation on the exported LU schema in the TDM DB.    
 
 ## Optional — Adding Parameters to a Logical Unit
@@ -29,7 +29,7 @@
 
   - description — this optional field allows adding a short description to the business parameters. The description is displayed in the task when hovering over a parameter, which helps users select business parameters for entity subsetting.
  
-  - display_order - The display order of business parameters in tasks can be customized using the display_order column. Assign a numeric value to the display_order column to define the position of a business parameter in the task's parameter list. Parameters are displayed in ascending order of their display_order values. Parameters without a defined display_order are displayed in alphabetical order.
+  - display_order - The display order of business parameters in tasks can be customized using the display_order column. Assign a numeric value to the display_order column to define the position of a business parameter in the task's parameter list. Parameters are displayed in ascending order of their display_order values. Parameters with the same display_order are sorted alphabetically by name. Parameters without a defined display_order are displayed in alphabetical order.
 
 - Each parameter must be mapped to a field in an LU table. The parameter name does not need to match the lu_table_field name.
 
