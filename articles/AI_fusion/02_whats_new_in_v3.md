@@ -6,6 +6,27 @@ This article summarizes the changes and what they mean if you are moving from AI
 
 
 
+## From a Pipeline to an Agent Loop
+
+The biggest change is who decides what happens next.
+
+In AI Fusion 1.x and 2.x, the agent was a pipeline you built in Broadway: a fixed order of steps, with one LLM call each, decided in advance. If a step went wrong, for example a generated SQL query that failed or returned nothing, the answer was wrong, because no step checked the result and tried again. Each new capability meant new flows to wire.
+
+In AI Fusion 3, the model decides, inside a loop that the runtime runs:
+
+1. **Think** — the model reasons about the task, as much as the agent's `thinking` level allows (`off` to `max`).
+2. **Act** — it calls a tool: `query` over the customer's data, a flow tool, an MCP tool, a skill, reference search, a sub-agent, or `ask_user`.
+3. **Observe** — it reads the tool's result, including an error or an empty result.
+4. **Decide** — it answers, or goes around again: for example, it fixes the failed query and runs it again.
+
+The loop repeats until the task is done or the agent reaches `max_iterations`. You don't design the steps; you declare what the agent is and what it may use, in `agent.yaml`.
+
+This is the same pattern that modern agent harnesses use: a model in a tool-calling loop, with skills loaded on demand, sub-agents, plan-then-execute with a to-do list, and context management for long sessions. AI Fusion 3 applies it to your Data Products, with the customer's data, your flows and your rules as the agent's tools and instructions.
+
+![From a pipeline you wire to a loop the model drives](images/agent_loop.svg)
+
+
+
 ## At a Glance
 
 <table>
