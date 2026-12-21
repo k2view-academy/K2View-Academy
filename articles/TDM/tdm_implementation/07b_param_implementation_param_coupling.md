@@ -27,7 +27,9 @@
 
   - lu_table_field
 
-  - description — this optional field allows adding a short description to the business parameters. The description is displayed in the task when hovering over a parameter, which helps users select business parameters for entity sub-setting. 
+  - description — this optional field allows adding a short description to the business parameters. The description is displayed in the task when hovering over a parameter, which helps users select business parameters for entity subsetting.
+ 
+  - display_order - The display order of business parameters in tasks can be customized using the display_order column. Assign a numeric value to the display_order column to define the position of a business parameter in the task's parameter list. Parameters are displayed in ascending order of their display_order values. Parameters without a defined display_order are displayed in alphabetical order.
 
 - Each parameter must be mapped to a field in an LU table. The parameter name does not need to match the lu_table_field name.
 
