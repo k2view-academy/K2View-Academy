@@ -11,9 +11,10 @@ Prerequisite: Verify that the LU_PARAMS table has been attached to the LU Schema
 2. The **LuParams** has the following fields:
 
    - lu_name
-   - column_name — populated with the parameter name. Note that the parameter name may differ from the corresponding LU table field name. 
+   - column_name — Populated with the parameter name. Note that the parameter name may differ from the corresponding LU table field name. 
    - sql
-   - description — this optional field allows adding a short description to the business parameters. The description is displayed in the task when hovering over a parameter, which helps users select business parameters for entity sub-setting. 
+   - description — This optional field allows adding a short description to the business parameters. The description is displayed in the task when hovering over a parameter, which helps users select business parameters for entity subsetting.
+   - display_order - The display order of business parameters in tasks can be customized using the display_order column. Assign a numeric value to the display_order column to define the position of a business parameter in the task's parameter list. Parameters are displayed in ascending order of their display_order values. Parameters without a defined display_order are displayed in alphabetical order.
 
 3. **LuParams** example:
 
@@ -23,79 +24,92 @@ Prerequisite: Verify that the LU_PARAMS table has been attached to the LU Schema
    <td width="150pxl"><strong>lu_name</strong></td>
    <td width="150pxl"><strong>column_name</strong></td>
    <td width="600pxl"><strong>sql</strong></td>
-   <td width="600pxl"><strong>description</strong></td>    
+   <td width="600pxl"><strong>description</strong></td>
+   <td width="200pxl"><strong>display_order</strong></td>   
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">first_name</td>
    <td width="600pxl">Select first_name<br />&nbsp;From customer</td>
-   <td width="600pxl">Customer's first name.<br />&nbsp;From customer</td>    
+   <td width="600pxl">Customer's first name.<br />&nbsp;From customer</td> 
+   <td width="200pxl">1</td>   
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">last_name</td>
    <td width="600pxl">Select last_name<br />&nbsp;From customer</td>
-   <td width="600pxl">Customer's last name.<br />&nbsp;From customer</td>        
+   <td width="600pxl">Customer's last name.<br />&nbsp;From customer</td> 
+   <td width="200pxl">2</td>      
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">line_number</td>
    <td width="600pxl">Select contract.associated_line As line_number From contract</td>
-   <td></td>   
+   <td></td>
+   <td width="200pxl">3</td>   
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">num_of_open_cases</td>
    <td width="600pxl">Select Count(*) As num_of_open_cases<br />From cases<br />Where Upper(cases.status) != 'CLOSED'</td>
-   <td></td>   
+   <td></td> 
+    <td></td>    
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">open_case_date</td>
    <td width="600pxl">Select case_date As open_case_date<br />From cases<br />Where Upper(cases.status) != 'CLOSED'</td>
-   <td></td>  
+   <td></td> 
+   <td></td>   
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">num_of_subscribers</td>
    <td width="600pxl">Select Count(*) As num_of_subscribers From contract</td>
-   <td></td>   
+   <td></td>
+    <td width="200pxl">4</td>   
    </tr>
    <tr>
    <td width="150pxl">CRM</td>
    <td width="150pxl">state</td>
    <td width="600pxl">Select state From address</td>
-   <td></td>   
+   <td></td> 
+     <td></td>   
    </tr>
    <tr>
    <td width="150pxl">Billing</td>
    <td width="150pxl">total_balance_amount</td>
    <td width="600pxl">Select Sum(ifNull(Billing.balance.available_amount, 0)) As total_balance_amount<br />From Billing.balance</td>
-   <td width="600pxl">Subscriber's debt balance.</td>    
+   <td width="600pxl">Subscriber's debt balance.</td>  
+     <td></td>   
    </tr>
    <tr>
    <td width="150pxl">Billing</td>
    <td width="150pxl">num_of_open_invoices</td>
    <td width="600pxl">Select Count(*) As num_of_open_invoices<br />From Billing.invoice<br />Where Upper(Billing.invoice.status) = 'OPEN'</td>
-   <td></td>   
+   <td></td> 
+     <td></td>   
    </tr>
    <tr>
    <td width="150pxl">Billing</td>
    <td width="150pxl">total_payment_amount</td>
    <td width="600pxl">Select Sum(ifNull(Billing.payment.amount, 0)) As total_payment_amount<br />From Billing.payment</td>
-   <td></td>   
+   <td></td>
+     <td></td>   
    </tr>
    <tr>
    <td width="150pxl">Billing</td>
    <td width="150pxl">vip_status</td>
    <td width="600pxl">Select Distinct vip_status <br />From Billing.subscriber</td>
    <td width="600pxl">Subscriber's VIP status.</td>
+     <td></td>   
    </tr>
    <tr>
    <td width="150pxl">Billing</td>
    <td width="150pxl">subscriber_type</td>
    <td width="600pxl">Select Distinct subscriber_type From Billing.subscriber</td>
-   <td></td>   
+   <td></td>  
+     <td></td>   
    </tr>
    </tbody>
    </table>
