@@ -6,13 +6,13 @@ This article summarizes the changes and what they mean if you are moving from AI
 
 
 
-## From a Pipeline to an Agent Loop
+## From Broadway Flows to One Agent Loop
 
 The biggest change is who decides what happens next.
 
-In AI Fusion 1.x and 2.x, the agent was a pipeline you built in Broadway: a fixed order of steps, with one LLM call each, decided in advance. If a step went wrong, for example a generated SQL query that failed or returned nothing, the answer was wrong, because no step checked the result and tried again. Each new capability meant new flows to wire.
+In AI Fusion 1.x and 2.x, you built the agent as Broadway flows. For each question, an orchestrator flow chose one path at the start of the turn: answer from context, call a sub-agent, build a plan, or ask for clarification. The sub-agent, or the plan, then ran on the `LLMAgent` actor, which already called tools in a loop and could react to a tool's error. That loop stayed inside its own step, though: what the agent found could not change the path. Each new sub-agent, tool or rule also meant flows, prompts and tool tags to maintain.
 
-In AI Fusion 3, the model decides, inside a loop that the runtime runs:
+In AI Fusion 3, one loop, run by the runtime, covers the whole turn. Planning, sub-agents, skills and references are no longer steps around the loop; they are things the model can use inside it:
 
 1. **Think** — the model reasons about the task, as much as the agent's `thinking` level allows (`off` to `max`).
 2. **Act** — it calls a tool: `query` over the customer's data, a flow tool, an MCP tool, a skill, reference search, a sub-agent, or `ask_user`.
@@ -23,7 +23,7 @@ The loop repeats until the task is done or the agent reaches `max_iterations`. Y
 
 This is the same pattern that modern agent harnesses use: a model in a tool-calling loop, with skills loaded on demand, sub-agents, plan-then-execute with a to-do list, and context management for long sessions. AI Fusion 3 applies it to your Data Products, with the customer's data, your flows and your rules as the agent's tools and instructions.
 
-![From a pipeline you wire to a loop the model drives](images/agent_loop.svg)
+![From flows wired around a tool loop to one loop that runs the whole turn](images/agent_loop.svg)
 
 
 
@@ -53,7 +53,7 @@ This is the same pattern that modern agent harnesses use: a model in a tool-call
 </tr>
 <tr>
 <td>Data access</td>
-<td>Custom SQL-generation and describe-domain flows.</td>
+<td>A data-retrieval agent flow with <code>describeDomain</code> and <code>queryExecute</code> tool flows.</td>
 <td>The built-in <code>query</code> tool over the entity micro-database, guided by schema skills that can embed the live LU schema.</td>
 </tr>
 <tr>
@@ -115,7 +115,7 @@ AI Fusion 3 is not a drop-in upgrade for 2.x implementations. Agents built as Br
 2. For each 2.x application, create an agent in the Data Product that holds the entity data (AI Explorer → **New Agent...**).
 3. Move the system prompt and business rules into `system_prompt`, `response_prompt` and `constraints`.
 4. Replace the customer-profile / data-loading logic with a `step_start` hook flow that loads the entity and declares its inputs (for example `customerId`).
-5. Replace SQL-generation flows with the built-in `query` tool and schema skills; keep business operations as flow tools.
+5. Replace the data-retrieval agent and its `describeDomain` and `queryExecute` flows with the built-in `query` tool and schema skills; keep business operations as flow tools.
 6. Convert KB and procedure documents to Markdown reference packs (`References/KB`, `References/Procedures`).
 7. Recreate evaluation suites by saving conversations from the Studio Preview as test cases, or generate them with Studio AI.
 8. Move custom Observation tags into the agent's `Observation/signals.yaml`.

@@ -1,40 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="From a pipeline to an agent loop: in AI Fusion 1.x and 2.x each step is a flow you wire in a fixed order; in AI Fusion 3 the model thinks, calls a tool, observes the result and decides whether to answer or go again" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="In AI Fusion 1.x and 2.x, an orchestrator flow picks one path and the LLMAgent step calls tools in a loop of its own; in AI Fusion 3, one loop runs the whole turn: the model thinks, calls a tool, observes the result and decides whether to answer or go again" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
   <defs>
     <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0a6"/></marker>
     <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fed"/></marker>
   </defs>
   <rect width="900" height="460" fill="#ffffff"/>
 
-  <!-- Left: pipeline -->
-  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f2328">AI Fusion 1.x / 2.x: a pipeline you wire</text>
-  <text x="24" y="52" font-size="11.5" fill="#5b6169">Fixed steps, one LLM call each, decided in advance</text>
+  <!-- Left: flows around a tool loop -->
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f2328">AI Fusion 1.x / 2.x: flows around a tool loop</text>
+  <text x="24" y="52" font-size="11.5" fill="#5b6169">The orchestrator picks one path at the start of the turn</text>
   <g fill="#f6f8fa" stroke="#9aa0a6" stroke-width="1.2">
-    <rect x="90" y="76" width="200" height="40" rx="8"/>
-    <rect x="90" y="140" width="200" height="40" rx="8"/>
-    <rect x="90" y="204" width="200" height="40" rx="8"/>
-    <rect x="90" y="268" width="200" height="40" rx="8"/>
-    <rect x="90" y="332" width="200" height="40" rx="8"/>
+    <rect x="80" y="72" width="220" height="48" rx="8"/>
+    <rect x="80" y="144" width="220" height="48" rx="8"/>
+    <rect x="80" y="216" width="220" height="48" rx="8"/>
+    <rect x="80" y="360" width="220" height="48" rx="8"/>
   </g>
+  <rect x="80" y="288" width="220" height="48" rx="8" fill="#ffffff" stroke="#2f6fed" stroke-width="1.8"/>
   <g fill="#1f2328" text-anchor="middle" font-weight="600">
-    <text x="190" y="101">Chat actor</text>
-    <text x="190" y="165">Prompt builder</text>
-    <text x="190" y="229">LLM</text>
-    <text x="190" y="293">SQL generation</text>
-    <text x="190" y="357">Answer</text>
+    <text x="190" y="92">Chat flow</text>
+    <text x="190" y="164">Reflect</text>
+    <text x="190" y="236">Refiner or planner</text>
+    <text x="190" y="308">LLMAgent</text>
+    <text x="190" y="380">Responder</text>
+  </g>
+  <g fill="#5b6169" text-anchor="middle" font-size="11.5">
+    <text x="190" y="110">loads the customer and history</text>
+    <text x="190" y="182">picks one of four paths</text>
+    <text x="190" y="254">sets the goal or the plan</text>
+    <text x="190" y="326">calls tools in a loop</text>
+    <text x="190" y="398">writes the answer</text>
   </g>
   <g stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#g)">
-    <line x1="190" y1="116" x2="190" y2="138"/>
-    <line x1="190" y1="180" x2="190" y2="202"/>
-    <line x1="190" y1="244" x2="190" y2="266"/>
-    <line x1="190" y1="308" x2="190" y2="330"/>
+    <line x1="190" y1="120" x2="190" y2="142"/>
+    <line x1="190" y1="192" x2="190" y2="214"/>
+    <line x1="190" y1="264" x2="190" y2="286"/>
+    <line x1="190" y1="336" x2="190" y2="358"/>
   </g>
-  <text x="190" y="404" text-anchor="middle" font-size="11.5" fill="#5b6169">A wrong query means a wrong answer:</text>
-  <text x="190" y="420" text-anchor="middle" font-size="11.5" fill="#5b6169">there is no step that checks and retries.</text>
+  <path d="M 300 326 C 350 334 350 290 302 298" fill="none" stroke="#2f6fed" stroke-width="2" marker-end="url(#b)"/>
+  <text x="190" y="434" text-anchor="middle" font-size="11.5" fill="#5b6169">The loop stays in its step; it can't change the path.</text>
 
   <line x1="400" y1="70" x2="400" y2="430" stroke="#e1e4e8" stroke-width="1"/>
 
   <!-- Right: loop -->
-  <text x="430" y="32" font-size="15" font-weight="600" fill="#1f2328">AI Fusion 3: a loop the model drives</text>
+  <text x="430" y="32" font-size="15" font-weight="600" fill="#1f2328">AI Fusion 3: one loop runs the whole turn</text>
   <text x="430" y="52" font-size="11.5" fill="#5b6169">The runtime repeats until the task is done, or max_iterations</text>
   <circle cx="650" cy="250" r="140" fill="none" stroke="#2f6fed" stroke-width="2.5"/>
   <g fill="none" stroke="#2f6fed" stroke-width="2.5" marker-end="url(#b)">

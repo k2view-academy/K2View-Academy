@@ -84,7 +84,7 @@ When a message arrives, the runtime:
 2. Loads the agent definition from the deployed Data Product.
 3. Runs the `step_start` hook - typically loading the customer's LU instance so the `query` tool can read it. The hook may also add context for this turn to the system prompt.
 4. Builds the system prompt from the agent's `system_prompt`, the catalog of its sub-agents and skills, auto-loaded skills, planning instructions, `response_prompt` and `constraints`.
-5. Runs the reasoning loop: the LLM either answers or calls tools; tool results are returned to the LLM until it produces a final answer or reaches `max_iterations`. See [From a Pipeline to an Agent Loop](/articles/AI_fusion/02_whats_new_in_v3.md#from-a-pipeline-to-an-agent-loop).
+5. Runs the reasoning loop: the LLM either answers or calls tools; tool results are returned to the LLM until it produces a final answer or reaches `max_iterations`. See [From a Pipeline to an Agent Loop](/articles/AI_fusion/02_whats_new_in_v3.md#from-broadway-flows-to-one-agent-loop).
 6. Streams the answer and the activity to the client, runs the `step_end` hook, and records messages, tool calls and token usage.
 
 
