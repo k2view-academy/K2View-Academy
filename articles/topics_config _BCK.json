@@ -1,0 +1,645 @@
+{
+	"Branches": [
+		{
+			"display name": "Fabric 8.5",
+			"branch name": "Academy_8.5",
+			"build": true
+		},
+		{
+			"display name": "Fabric 8.0",
+			"branch name": "Academy_8.0",
+			"build": true
+		},
+		{
+			"display name": "Fabric 7.2",
+			"branch name": "Academy_7.2",
+			"build": true
+		},
+		{
+			"display name": "Fabric 6.5",
+			"branch name": "Academy_6.5",
+			"build": true
+		}
+	],
+	"Views": [
+		{
+			"view name": "studio",
+			"tooltip": "Desktop-Studio",
+			"default": false,
+			"enabled": true,
+			"icon on": "images/icon_studio_on.png",
+			"icon off": "images/icon_studio_off.png"
+		},
+		{
+			"view name": "web",
+			"tooltip": "Web-Studio",
+			"default": true,
+			"enabled": true,
+			"icon on": "images/icon_web_on.png",
+			"icon off": "images/icon_web_off.png"
+		}
+	],
+	"Groups": [
+		{
+			"group display name": "Test Data Management",
+			"group icon": "images/tdm-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "TDM Overview",
+					"value": "TDM/tdm_overview"
+				},
+				{
+					"display name": "TDM Architecture",
+					"value": "TDM/tdm_architecture"
+				},
+				{
+					"display name": "TDM Portal",
+					"value": "TDM/tdm_gui"
+				},
+				{
+					"display name": "TDM Implementation",
+					"value": "TDM/tdm_implementation"
+				},
+				{
+					"display name": "TDM Configuration",
+					"value": "TDM/tdm_configuration"
+				},
+				{
+					"display name": "TDM Agent",
+					"value": "TDM/tdm_agent"
+				}
+				
+			]
+		},
+		{
+			"group display name": "Enterprise Data Masking",
+			"group icon": "images/masking.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "Masking Solution",
+					"value": "41_masking"
+				}
+			]
+		},
+		{
+			"group display name": "Synthetic Data Management",
+			"group icon": "images/implementation-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "TDM SDG Solution",
+					"value": "TDM/sdg_overview"
+				},
+				{
+					"display name": "Dataplease Solution",
+					"value": "Dataplease"
+				},
+				{
+					"display name": "Dataplease Application",
+					"value": "Dataplease/dataplease_app"
+				},
+				{
+					"display name": "Dataplease Assistant",
+					"value": "Dataplease/dataplease_assistant"				
+				}
+			]			
+		},		
+		{
+			"group display name": "GenAI Data Fusion",
+			"group icon": "images/ai-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "GenAI Fusion Overview",
+					"value": "AI_fusion"
+				},
+				{
+					"display name": "Agent Platform",
+					"value": "AI_fusion/02_agents"
+				},
+				{
+					"display name": "AI Fusion Studio",
+					"value": "AI_fusion/03_studio"
+				},
+				{
+					"display name": "Evaluation",
+					"value": "AI_fusion/04_evaluation"
+				},
+				{
+					"display name": "Observation",
+					"value": "AI_fusion/05_observation"
+				},
+				{
+					"display name": "Release Notes and Versions",
+					"value": "AI_fusion/release_notes"
+				},
+				{
+					"display name": "AI Fusion 1.x-2.x (Legacy)",
+					"value": "AI_fusion/legacy_v1_v2"
+				}
+
+			]
+		},
+		{
+			"group display name": "Fabric Platform",
+			"group icon": "images/platform-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "Overview",
+					"value": "01_fabric_overview"
+				},
+				{
+					"display name": "Server Architecture",
+					"value": "02_fabric_architecture"
+				},
+				{
+					"display name": "Applications",
+					"sub-topics": [
+						{
+							"display name": "Web Framework",
+							"value": "30_web_framework"
+						},
+						{
+							"display name": "Data Explorer",
+							"value": "36_data_editor"
+						},
+						{
+							"display name": "Reports",
+							"value": "38_reports"
+						}
+					]
+				},
+				{
+					"display name": "Infrastructure Components",
+					"value": "45_infrastructure_components"
+				},
+				{
+					"display name": "Fabric Studio",
+					"value": "04_fabric_studio"
+				},
+				{
+					"display name": "Logical Units",
+					"sub-topics": [
+						{
+							"display name": "LU Concepts",
+							"value": "03_logical_units"
+						},
+						{
+							"display name": "LU Tables",
+							"value": "06_LU_tables"
+						},
+						{
+							"display name": "LU Tables Population",
+							"value": "07_table_population"
+						},
+						{
+							"display name": "Sync LU Instance",
+							"value": "14_sync_LU_instance"
+						},
+						{
+							"display name": "LU Storage",
+							"value": "32_LU_storage"
+						},
+						{
+							"display name": "LU Navigation",
+							"value": "12_LU_navigation"
+						},
+						{
+							"display name": "LUDB Viewer and Debug",
+							"value": "13_LUDB_viewer_and_studio_debug_capabilities"
+						}
+					]
+				},
+				{
+					"display name": "Globals",
+					"value": "08_globals"
+				},
+				{
+					"display name": "Translations and MTables",
+					"value": "09_translations"
+				},
+				{
+					"display name": "Enrichment Functions",
+					"value": "10_enrichment_function"
+				},
+				{
+					"display name": "Reference / Common DB",
+					"value": "22_reference(commonDB)_tables"
+				},
+				{
+					"display name": "Interfaces",
+					"sub-topics": [
+						{
+							"display name": "DB Interfaces",
+							"value": "05_DB_interfaces"
+						},
+						{
+							"display name": "Non-DB Interfaces",
+							"value": "24_non_DB_interfaces"
+						},
+						{
+							"display name": "Query Builder",
+							"value": "11_query_builder"
+						}
+					]
+				},
+				{
+					"display name": "Data Transformation",
+					"sub-topics": [
+						{
+							"display name": "Broadway",
+							"value": "19_Broadway"
+						},
+						{
+							"display name": "Graphit",
+							"value": "15_web_services_and_graphit/17_Graphit"
+						},
+						{
+							"display name": "Jobs and Batch Services",
+							"value": "20_jobs_and_batch_services"
+						}
+					]
+				},
+				{
+					"display name": "Environments",
+					"value": "25_environments"
+				},
+				{
+					"display name": "Deployment",
+					"value": "16_deploy_fabric"
+				},
+				{
+					"display name": "Integration",
+					"sub-topics": [
+						{
+							"display name": "Web Services",
+							"value": "15_web_services_and_graphit"
+						},
+						{
+							"display name": "MCP",
+							"value": "46_MCP"
+						},
+						{
+							"display name": "Fabric Change Data Capture",
+							"value": "18_fabric_cdc"
+						},
+						{
+							"display name": "External Resources",
+							"value": "31_external_resources"
+						},
+						{
+							"display name": "Stream Sync",
+							"value": "40_stream_sync"
+						}
+					]
+				},
+				{
+					"display name": "Advanced Topics",
+					"sub-topics": [
+						{
+							"display name": "Templates",
+							"value": "35_templates"
+						},
+						{
+							"display name": "Transactions Management",
+							"value": "23_fabric_transactions"
+						},
+						{
+							"display name": "Cassandra Loader",
+							"value": "28_cassandra_loader"
+						},
+						{
+							"display name": "Tracing",
+							"value": "29_tracing"
+						}
+					]
+				},
+				{
+					"display name": "Monitoring",
+					"value": "34_JMX_statistics"
+				},	
+				{
+					"display name": "Troubleshooting",
+					"value": "21_Fabric_troubleshooting"
+				}
+			]
+		},
+		{
+			"group display name": "Fabric Catalog",
+			"group icon": "images/catalog-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "Discovery Solution",
+					"value": "39_fabric_catalog"
+				},
+				{
+					"display name": "Catalog Application",
+					"value": "39_fabric_catalog/catalog_app"
+				},
+				{
+					"display name": "Catalog Built-in Plugins",
+					"value": "39_fabric_catalog/plugins"
+				}
+			]
+		},
+		{
+			"group display name": "Fabric Security",
+			"group icon": "images/security-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "Concepts and Methods",
+					"value": "26_fabric_security"
+				},
+				{
+					"display name": "User & Access Management",
+					"value": "26_fabric_security_iam"
+				},
+				{
+					"display name": "Secret Manager Integration",
+					"value": "26_fabric_security_sm"
+				},
+				{
+					"display name": "Master Key Management",
+					"value": "26_fabric_security_mk"
+				},
+				{
+					"display name": "Auditing",
+					"value": "27_auditing"
+				},
+				{
+					"display name": "Authorization",
+					"value": "17_fabric_credentials"
+				},
+				{
+					"display name": "Infrastructure Security",
+					"value": "99_fabric_infras"
+				}
+			]
+		},
+		{
+			"group display name": "K2cloud Service",
+			"group icon": "images/catalog-icon.png",
+			"visible in main": false,
+			"topics": [
+				{
+					"display name": "Overview",
+					"value": "80_k2cloud/01-overview"
+				},
+				{
+					"display name": "Getting Started",
+					"value": "80_k2cloud/02-getting-started"
+				},
+				{
+					"display name": "Projects",
+					"value": "80_k2cloud/03-projects"
+				},
+				{
+					"display name": "Space Profiles",
+					"value": "80_k2cloud/04-space-profiles"
+				},
+				{
+					"display name": "Sites",
+					"value": "80_k2cloud/05-sites"
+				},
+				{
+					"display name": "Spaces",
+					"value": "80_k2cloud/06-spaces"
+				},
+				{
+					"display name": "Deployments and Lifecycle",
+					"value": "80_k2cloud/07-deployments-lifecycle"
+				},
+				{
+					"display name": "Identity and Access",
+					"value": "80_k2cloud/08-identity-and-access"
+				},
+				{
+					"display name": "Common Operations",
+					"value": "80_k2cloud/09-common-operations"
+				},
+				{
+					"display name": "K2cloud SaaS",
+					"value": "80_k2cloud/10-k2cloud-saas"
+				},
+				{
+					"display name": "K2cloud Self-Hosted",
+					"value": "80_k2cloud/11-k2cloud-self-hosted"
+				},
+				{
+					"display name": "Non-K2cloud Air-Gapped",
+					"value": "80_k2cloud/12-air-gapped"
+				},
+				{
+					"display name": "Troubleshooting",
+					"value": "80_k2cloud/13-troubleshooting"
+				},
+				{
+					"display name": "Reference",
+					"value": "80_k2cloud/14-reference"
+				}
+			]
+		},
+		{
+			"group display name": "Installation and Upgrades",
+			"group icon": "images/deployment-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "Overview",
+					"value": "98_installation_and_upgrade/Hardware"
+				},
+				{
+					"display name": "System Requirements",
+					"sub-topics": [
+						{
+							"display name": "Linux Host Requirements",
+							"value": "98_installation_and_upgrade/Hardware_Linux_Docker"
+						},
+						{
+							"display name": "Kubernetes Requirements",
+							"value": "98_installation_and_upgrade/Hardware_K8s"
+						},
+						{
+							"display name": "Sizing Considerations",
+							"value": "98_installation_and_upgrade/Sizing"
+						}
+					]
+				},
+				{
+					"display name": "Networks / Firewalls",
+					"value": "98_installation_and_upgrade/Network_and_Firewall_Requirements"
+				},
+				{
+					"display name": "Installation",
+					"sub-topics": [
+						{
+							"display name": "Web Studio - Docker/Podman",
+							"value": "98_installation_and_upgrade/Install_Fabric_Web_Studio_v2-1"
+						},
+						{
+							"display name": "Fabric - Linux",
+							"value": "98_installation_and_upgrade/Install_on_Linux"
+						},
+						{
+							"display name": "Fabric - Self-hosted Kubernetes",
+							"value": "98_installation_and_upgrade/Install_on_Kubernetes"
+						},
+						{
+							"display name": "TDM",
+							"value": "98_installation_and_upgrade/Install_TDM"
+						}
+					]
+				},
+				{
+					"display name": "Upgrade",
+					"sub-topics": [
+						{
+							"display name": "Web Studio - Docker/Podman",
+							"value": "98_installation_and_upgrade/Upgrade_Web_Studio"
+						},		
+						{
+							"display name": "Fabric - Linux",
+							"value": "98_installation_and_upgrade/Upgrade_Fabric"
+						},
+						{
+							"display name": "Fabric/Studio - K2cloud",
+							"value": "98_installation_and_upgrade/Upgrade_K2cloud"
+						},
+						{
+							"display name": "Fabric/Studio - Air-Gapped Kubernetes",
+							"value": "98_installation_and_upgrade/Upgrade"
+						},
+						{
+							"display name": "TDM",
+							"value": "98_installation_and_upgrade/Upgrade_TDM"
+						}
+					]
+				},
+				{
+					"display name": "Runbooks",
+					"sub-topics": [
+						{
+							"display name": "Fabric",
+							"value": "98_installation_and_upgrade/Runbooks_Fabric"
+						},
+						{
+							"display name": "Cassandra",
+							"value": "98_installation_and_upgrade/Runbooks_Cassandra"
+						},
+						{
+							"display name": "Kafka",
+							"value": "98_installation_and_upgrade/Runbooks_Kafka"
+						}
+					]
+				},
+				{
+					"display name": "Image DSig Verification",
+					"value": "98_installation_and_upgrade/Image_DSig_Validation"
+				},				
+				{
+					"display name": "Maintenance and Support",
+					"value": "98_installation_and_upgrade/Maintenance"
+				}
+			]
+		},
+		{
+			"group display name": "Verify",
+			"group icon": "images/verify-icon.png",
+			"visible in main": true,
+			"topics": [
+				{
+					"display name": "Verify Overview",
+					"value": "k2verify"
+				},
+				{
+					"display name": "Verify Configuration",
+					"value": "k2verify/k2verify_01_configurations"
+				},
+				{
+					"display name": "Verify Advanced Customizations",
+					"value": "k2verify/k2verify_02_customized_implementation"
+				},
+				{
+					"display name": "Verify Execution & Results",
+					"value": "k2verify/k2verify_03_execution"
+				}
+			]
+		}
+	],
+	"RN": {
+		"folder": "Release_Notes"
+	},
+	"KB": [
+		{
+			"KB display name": "Product Release Notes",
+			"KB display text": "New features, enhancements, and fixed issues for each product release.",
+			"KB icon": "images/icon-release.png",
+			"link": "Academy/Release_Notes/V8.5/Fabric_Release_Notes_V8.5.0.pdf.html",
+			"visible": true
+		},
+		{
+			"KB display name": "Product Versions",
+			"KB display text": "Available versions of Fabric, TDM, ADI, and GenAI Data Fusion, with release and end-of-life dates.",
+			"KB icon": "images/product_version_icon.png",
+			"link": "Academy/articles/Product_Versions/README.html",
+			"visible": true
+		},
+		{
+			"KB display name": "Technical Notes",
+			"KB display text": "Step-by-step guides for administration, configuration, and operations tasks.",
+			"KB icon": "images/administration_icon.png",
+			"link": "Academy/articles/44_administration_and_operations/README.html",
+			"visible": true
+		},
+		{
+			"KB display name": "Best Practices",
+			"KB display text": "Recommended methods, tools, and examples for working with K2view products.",
+			"KB icon": "images/icon-best.png",
+			"link": "Academy/articles/COE/README.html",
+			"visible": true
+		}
+	],
+	"Community": [
+		{
+			"comm display name": "Webinars",
+			"comm display text": "Registration for K2view webinars and seminars, including the recording and past webinars materials.",
+			"comm icon": "../community/webinars/images/webinar_icon.png",
+			"visible": true,
+			"path": "../community/webinars",
+			"view all link": "../community/webinars/README.html",
+			"view all text": "Click to view all"
+		},
+		{
+			"comm display name": "Mountaineer",
+			"comm display text": "The Mountaineer Champion program for advanced developers (Coming soon...).",
+			"comm icon": "../community/mountaineer/images/mountaineer.png",
+			"visible": false,
+			"path": "../community/mountaineer",
+			"view all link": "../community/mountaineer/README.html",
+			"view all text": "Click to view all"
+		},
+		{
+			"comm display name": "Alpinist",
+			"comm display text": "K2alpinist Champion Academy offers comprehensive technical training materials and best practices.",
+			"comm icon": "../community/alpinist/images/Alpinist.png",
+			"visible": true,
+			"path": "../community/alpinist",
+			"view all link": "../community/alpinist/README.html",
+			"view all text": "Click to view all"
+		},
+		{
+			"comm display name": "Q&A",
+			"comm display text": "Ask questions on Fabric’s implementation. Check our forum for advice and know-how to help you at any phase of your project’s lifecycle.",
+			"comm icon": "../community/q_a/images/q_a_icon.png",
+			"visible": true,
+			"path": "../community/q_a",
+			"view all link": "https://github.com/k2view-academy/K2View-Academy/issues?q=is%3Aissue+is%3Aclosed",
+			"view all text": "Click to view all"
+		}
+	]
+}
