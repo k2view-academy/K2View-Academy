@@ -13,7 +13,7 @@ The result is an intuitive, self-service flow: a user points Dataplease at an in
 
 Dataplease supports these interface types:
 
-* Relational databases that have a JDBC driver, for example Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server.
+* Relational databases that have a JDBC driver, e.g. Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server.
 * Google BigQuery. Dataplease uses the Fabric connector for BigQuery to connect to this data source.
 
 ### Data Privacy: What Is Sent to the LLM
