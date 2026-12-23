@@ -9,8 +9,8 @@ We are excited to announce the release of **Dataplease**, a K2view application t
 
 **Supported interfaces in V1.0** — relational databases, such as Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server, and Google BigQuery.
 
-Dataplease runs on AI Fusion V3.1, the K2view agentic platform. It is available as an extension on K2exchange. Minimum Fabric version is 8.5.5 or later.
+The Dataplease extension is available on K2exchange. It runs on AI Fusion V3.1, the K2view agentic platform, and uses the Catalog Agent extension. The minimum Fabric version is 8.5.5. Refer to the extension README for the setup steps.
 
-Refer to the [Dataplease articles](https://support.k2view.com/Academy/articles/Dataplease/01_dataplease_overview.html) for more information.
+Refer to the [Dataplease articles](https://support.k2view.com/Academy/articles/Dataplease/01_dataplease_overview.html) for more details about Dataplease capabilities.
 
 <img src="images/img.png" alt="image" style="zoom: 70%;" />
