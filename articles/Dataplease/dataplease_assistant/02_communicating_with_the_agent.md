@@ -6,9 +6,9 @@ After the [Dataplease AI Agent](/articles/Dataplease/dataplease_assistant/01_dat
 
 The agent handles these types of requests:
 
+* **Data generation** – Requests to generate synthetic data for the selected datasets.
 * **Catalog questions** – Questions about the structure and metadata of the Catalog, for example about schemas, datasets, columns, data types, PII, classifications and relationships.
 * **Catalog operations** – Requests to do actions in the Catalog, for example to run discovery, to create a Discovery pipeline rule or to do manual overrides.
-* **Data generation** – Requests to generate synthetic data for the selected datasets.
 
 The Catalog Agent, a sub-agent of the Dataplease AI Agent, handles the Catalog questions and the Catalog operations.
 
@@ -16,9 +16,17 @@ The Dataplease Assistant also shows quick-pick options, for example **Summarize 
 
 During the generation, the panel shows the user request and the response of the agent. The response includes the reasoning steps of the agent and a summary of the data story. Refer to [Generating Synthetic Data](/articles/Dataplease/dataplease_app/05_data_generation.md).
 
+### The Data Story
+
+The data story describes the business scenario and the guideline for the data generation. The agent creates the data story from the user prompt and the Catalog metadata of the selected datasets - to complete the details that are missing from the request (data types, DB constraints, PII, classifications and descriptions).
+
+The request can describe the necessary data, for example the business scenario, such as the number of records, the ID ranges, required dates range, etc.
+
 ### Catalog Questions
 
-The Catalog Agent answers questions about the structure and metadata of the Catalog. The agent gets the answers from the Catalog graph in Neo4j. The user can ask about:
+Catalog-related questions are delegated from the Dataplease AI Agent to the Catalog Agent.
+
+The Catalog Agent can answer questions about the structure and metadata of the Catalog. The agent gets the answers from the Catalog graph in Neo4j. The user can ask about:
 
 * Data platforms, schemas and datasets.
 * Columns, their data types and properties such as PII and classifications.
@@ -35,7 +43,9 @@ Examples of Catalog questions:
 
 ### Catalog Operations
 
-The Catalog Agent can also do actions in the Catalog. These actions change the Catalog or its settings, as when the user does them in the Catalog application.
+Catalog-related operations are delegated from the Dataplease AI Agent to the Catalog Agent.
+
+The Catalog Agent can do various actions in the Catalog that change the Catalog, its properties or artifacts.
 
 #### Running Discovery
 
@@ -84,14 +94,4 @@ The agent can build Catalog artifacts for the full Catalog or for a selected dat
 * *"Override the Baseline rule and set LLM Domain to active."*
 * *"Validate the regular expressions in the Catalog settings."*
 
-### The Data Story
 
-The data story describes the business scenario that the generated data represents. The agent creates the data story from the user request and the Catalog metadata of the selected datasets. The user request is the base of the data story. The agent uses the Catalog metadata to add the details that are missing from the request.
-
-If the request is a data generation request, the agent starts the generation. The request can describe the necessary data, for example the business scenario, the number of records, the languages or the ID ranges.
-
-The agent creates the data story in the **Building story** stage of the generation. Refer to [Generating Synthetic Data](/articles/Dataplease/dataplease_app/05_data_generation.md).
-
-In one session, the agent uses the same data story again while the dataset selection and the Catalog metadata do not change. Thus, the data of different requests stays consistent.
-
-By default, each generation request adds new rows to the existing rows of the selected datasets. To delete the existing rows before the generation, the user can ask the agent to replace the data. Refer to [Reviewing the Generated Data](/articles/Dataplease/dataplease_app/06_data_preview.md).

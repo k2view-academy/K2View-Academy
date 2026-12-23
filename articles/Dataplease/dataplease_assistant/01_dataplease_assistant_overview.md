@@ -20,7 +20,7 @@ The Dataplease Assistant panel is present during the full flow, described in the
 
 * In the first steps of the flow (interface and schema selection, scanning, and selecting the datasets), the panel is only a **guiding script**. It shows the current step, confirms the completed actions and explains the next action. In these steps, the panel does not accept free-text conversation.
 
-  <img src="../images/dataplease_schema_list.jpg" alt="Assistant panel as a guiding script" style="zoom:75%;" />
+  <img src="../images/chat_guided_script_only.jpg" alt="Assistant panel as a guiding script" style="zoom:75%;" />
 
 * When the user selects the datasets and clicks **Continue** (or **Save & Continue**) in [Choosing the Datasets for Generation](/articles/Dataplease/dataplease_app/04_selecting_the_datasets.md), Dataplease starts the Dataplease AI Agent. The panel then becomes an interactive chat, and the user can communicate freely with the agent.
 
