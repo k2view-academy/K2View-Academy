@@ -5,8 +5,9 @@ Release notes of the **Dataplease** extension, versions 1.x. The newest version 
 For compatibility with Fabric and with the other extensions, see [Dataplease Versions](/articles/Product_Versions/Dataplease_versions.md).
 
 <ul>
-<li><a href="#v1.0.0">1.0.0</a> — December 2026</li>
+<li><a href="#v1.0.0">1.0.0</a> released on Dec 2026</li>
 </ul>
+
 
 
 
