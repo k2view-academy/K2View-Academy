@@ -23,11 +23,29 @@ Install at least one LLM connector extension, such as **Anthropic** or **OpenAI*
 
 Create at least one LLM interface. Dataplease picks an LLM interface by its `Tag` property:
 
-| Tag                    | Used for                                                     |
-| ---------------------- | ------------------------------------------------------------ |
-| `dataplease-assistant` | The Dataplease AI Agent chat and data story building         |
-| `dataplease-sdg`       | Synthetic data generation                                    |
-| `default`              | Fallback for any purpose that has no dedicated interface (having an interface with this tag is mandatory) |
+<table>
+    <thead>
+        <tr>
+            <th align="left" width="300px">Tag</th>
+            <th align="left" width="600px">Used for</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td align="left"><code>dataplease-assistant</code></td>
+            <td align="left">The Dataplease AI Agent chat and data story building</td>
+        </tr>
+        <tr>
+            <td align="left"><code>dataplease-sdg</code></td>
+            <td align="left">Synthetic data generation</td>
+        </tr>
+        <tr>
+            <td align="left"><code>default</code></td>
+            <td align="left">Fallback for any purpose that has no dedicated interface (having an interface with this tag is mandatory)</td>
+        </tr>
+    </tbody>
+</table>
+
 
 Generation produces long streamed responses, so configure the `dataplease-sdg` interface with:
 

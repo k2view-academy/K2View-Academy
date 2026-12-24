@@ -7,10 +7,10 @@ We are excited to announce the release of **Dataplease**, a K2view application t
 * **Chat history** — enables the user to return to a previous chat and use its generated data again.
 * **Data privacy** — generates data from metadata only, without sending source table rows to the LLM.
 
-**Supported interfaces in V1.0** — relational databases, such as Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server, and Google BigQuery.
+**Supported interfaces in Dataplease 1.0** — relational databases, such as Oracle, PostgreSQL, IBM Db2 and Microsoft SQL Server, and Google BigQuery.
 
 The Dataplease extension is available on K2exchange. It runs on AI Fusion V3.1, the K2view agentic platform, and uses the Catalog Agent extension. The minimum Fabric version is 8.5.5. Refer to the extension README for the setup steps.
 
-Refer to the [Dataplease articles](https://support.k2view.com/Academy/articles/Dataplease/01_dataplease_overview.html) for more details about Dataplease capabilities.
+Refer to the [Dataplease articles](https://support.k2view.com/Academy/articles/Dataplease/01_dataplease_overview.html) and [Dataplease Release Notes](https://support.k2view.com/Academy/articles/Dataplease/release_notes/dataplease_1.html) for more details.
 
 <img src="images/img.png" alt="image" style="zoom: 70%;" />
