@@ -47,7 +47,7 @@ From V8.5.2, the Studio **Welcome** page includes a **Get started with AI** walk
 
 1. **AI support in K2view Web Studio** - what the AI features do, and a link to this documentation.
 2. **Turn on the AI features** - enables AI.
-3. **Connect a language model** - enter an API key for a hosted provider (OpenAI, Anthropic, Google), or use **Fabric as a proxy**: install the LLM connector for your provider from the K2 Exchange and define an interface for it in the project. Ollama, llamafile and other OpenAI-compatible endpoints are set up in the **Providers & Models** page of AI Configuration.
+3. **Connect a language model** - enter an API key for a hosted provider (OpenAI, Anthropic, Google), or use **Fabric as a proxy**: install the LLM connector for your provider from the K2 Exchange and define an interface for it in the project. Ollama, llamafile and other OpenAI-compatible endpoints are set up in the **Providers & Models** page of AI Configuration. To use a GitHub Copilot subscription, see [Using GitHub Copilot with Studio AI](18_github_copilot.md).
 4. **Ask your first question** - opens the AI Chat.
 5. **Add the Studio AI core skills** - installs the Studio AI Core Artifacts extension in one click. The step is marked done once the extension is installed.
 6. **Stay in control of what agents do** - links to the **Tools** page of AI Configuration, where you set which tools need your confirmation. See [Security and Privacy](13_security_and_privacy.md#tool-confirmations) for the Studio defaults.

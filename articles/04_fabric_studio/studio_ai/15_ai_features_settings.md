@@ -75,7 +75,7 @@ The models chosen in AI Configuration are stored in `ai-features.modelSettings.f
     <tr><td>Llamafile</td><td>Configured Llamafile executables.</td></tr>
     <tr><td>Claude Code</td><td>API key and executable path for the bundled <code>@anthropic-ai/claude-agent-sdk</code>, used by the <code>@ClaudeCode</code> agent (disabled by default).</td></tr>
     <tr><td>Codex</td><td>API key for OpenAI Codex.</td></tr>
-    <tr><td>GitHub Copilot</td><td>Enable/disable (off by default in the Studio), enterprise URL, and model overrides. From V8.5.2, Copilot signs in through the official GitHub Copilot CLI.</td></tr>
+    <tr><td>GitHub Copilot</td><td>Enable/disable (off by default in the Studio), enterprise URL, model overrides, and the path of the Copilot CLI. From V8.5.2, Copilot signs in through the official GitHub Copilot CLI. The CLI must be installed separately. See <a href="18_github_copilot.md">Using GitHub Copilot with Studio AI</a>.</td></tr>
     <tr><td>Fabric (via Open AI Custom Models)</td><td>Fabric as the LLM provider: the predefined custom model entry <code>fabric-openai-compatible-llm</code>, whose URL is the Fabric <code>/api/v1</code> base URL and which authenticates with the user's Fabric session token (<code>Authorization: Bearer ${fabric:jwt}</code> header). The provider credentials sit in the Fabric <a href="/articles/24_non_DB_interfaces/15_LLM_interface.md">AI LLM interface</a>. See <a href="16_custom_llm_providers.md#fabric-as-a-provider">Custom LLM Providers</a>.</td></tr>
   </tbody>
 </table>

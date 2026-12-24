@@ -17,5 +17,6 @@
     <web><li><a href="/articles/04_fabric_studio/studio_ai/04_ai_code_editing_and_changesets.md">Code Editing with @Coder (Legacy)</a></li></web>
     <web><li><a href="/articles/04_fabric_studio/studio_ai/12_mcp_servers.md">MCP Servers</a></li></web>
     <web><li><a href="/articles/04_fabric_studio/studio_ai/16_custom_llm_providers.md">Custom LLM Providers</a></li></web>
+    <web><li><a href="/articles/04_fabric_studio/studio_ai/18_github_copilot.md">Using GitHub Copilot with Studio AI</a></li></web>
     <web><li><a href="/articles/04_fabric_studio/studio_ai/13_security_and_privacy.md">Security and Privacy</a></li></web>
 </ul>
