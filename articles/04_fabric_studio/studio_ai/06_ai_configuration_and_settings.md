@@ -28,7 +28,8 @@ The discovered list can be replaced with a fixed one using the `modelOverrides` 
 
 The **Agents** category lists every agent available in Studio AI. Some agents are disabled by default - see [Other Studio AI Agents](14_other_studio_ai_agents.md#agents-disabled-by-default). For each agent you can:
 
-- **Enable or disable** the agent using the toggle. A disabled agent does not appear in the chat and cannot be addressed.
+- **Enable or disable** the agent using the **Enable Agent** toggle. A disabled agent does not appear in the chat and cannot be used at all, including by other agents.
+- **Show or hide the agent in the chat** using the **Show in Chat** toggle. A hidden agent does not appear in the chat's `@` list, but it is still enabled, and other agents can delegate tasks to it. For example, k2-worker is enabled but hidden by default.
 - **Set the language model**: choose which model (or model alias) the agent uses by default. If your organization has configured multiple LLMs, you can assign different models to different agents. For example, a faster model for @Universal and a more capable model for @Coder.
 - **Configure completion notifications**: toggle whether the agent sends a notification when it completes a task. This is particularly useful for long-running Agent Mode sessions.
 
@@ -67,9 +68,9 @@ For the full history of individual requests and responses, use the **AI Agent Hi
 
 ## Prompt Snippets
 
-The **Prompt Snippets** category lists reusable prompt snippet files (`.prompttemplate` files) that can be referenced across multiple agent prompt templates. Creating a fragment here makes it available to any agent prompt that imports it.
+The **Prompt Snippets** category lists reusable prompt snippet files (`.prompttemplate` files) that can be referenced across multiple agent prompt templates. You can edit and remove snippets here. To add one, create a `.prompttemplate` file in the project's `.prompts` folder. Reference it from an agent prompt with `{{prompt:<id>}}`, where the ID is the file name without the extension.
 
-For details on writing and using prompt fragments, see [Customizing Agent Prompts](07_ai_configuration_and_prompts.md).
+For details on writing and using prompt fragments, see [Customizing Agent Prompts](07_ai_configuration_and_prompts.md#prompt-fragments).
 
 ## Tools
 

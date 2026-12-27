@@ -71,13 +71,15 @@ Anything the user attaches via `#file:`, `#_f`, `#selectedText`, `#imageContext`
 
 ### 2. The agent calls a tool
 
-Most agents have access to tools that can read files, list directories, query workspace metadata, or run commands. When an agent calls a tool, the tool's output is appended to the conversation and becomes part of subsequent requests. For example, if @Coder calls a `readFile` tool to inspect a Java file, the file content becomes part of the request to the next model turn.
+Most agents have access to tools that can read files, list directories, query workspace metadata, or run commands. When an agent calls a tool, the tool's output is appended to the conversation and becomes part of subsequent requests. For example, if @Coder calls the `getFileContent` tool to inspect a Java file, the file content becomes part of the request to the next model turn.
 
 Tool availability per agent is visible in the **Tools** category of AI Configuration. See [AI Configuration: Managing Agents and Settings](06_ai_configuration_and_settings.md#tools).
 
 ### 3. The agent's prompt template auto-injects content
 
-Prompt templates support `~{readFile('...')}`, `~{fragment('...')}`, and other function references that pull content into the prompt every time the agent runs. See [Agents Prompt Customization](07_ai_configuration_and_prompts.md#function-tool-references-functionname). This is how some K2View agents (for example, @Data-Product-Explorer or @Interfaces) include project metadata by default.
+Prompt templates can contain `{{variable}}` references, whose values are inserted into the prompt every time the agent runs. For example, `{{currentFileContent}}` inserts the content of the open file, and `{{prompt:<id>}}` inserts a prompt fragment. See [Agents Prompt Customization](07_ai_configuration_and_prompts.md#variable-references-variablename).
+
+A `~{functionName}` reference does not insert content. It makes a tool available to the agent, whose output is sent only when the agent calls it, as described above. This is how K2View agents such as @Data-Product-Explorer and @Interfaces get project metadata.
 
 ### 4. A capability is enabled
 
@@ -225,7 +227,7 @@ In the **Agents** category of AI Configuration, you can disable any built-in age
 
 ### Customize agent prompts
 
-Edit an agent's prompt template to remove or change any auto-injected content you do not want sent. For example, you can remove a `~{readFile(...)}` reference from the template to stop a specific file from being included on every request. See [Agents Prompt Customization](07_ai_configuration_and_prompts.md).
+Edit an agent's prompt template to remove or change any auto-injected content you do not want sent. For example, remove a `{{variable}}` reference to stop its value from being included in every request, or remove a `~{functionName}` reference so that the prompt no longer gives the agent that tool. See [Agents Prompt Customization](07_ai_configuration_and_prompts.md).
 
 ### Capabilities and MCP are opt-in
 
