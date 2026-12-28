@@ -5,7 +5,7 @@ In the Overview we saw the main Broadway concepts that make it a unique solution
 [Stages](19_broadway_flow_stages.md) as way to model work flow, [Actors](03_broadway_actor.md) to model data flow and [data inspection](27_broadway_data_inspection.md) to
 discover and manipulate complex data types.
 
-## Actor Input/Output Arguments
+## Actor Arguments
 
 ### Inputs 
 

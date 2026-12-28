@@ -4,72 +4,51 @@
 
 The **Actor's Properties** window is displayed when adding a new Actor to a flow or when clicking an Actor object in the Flow window. The Actor window holds the following sections:
 
-<table style="width: 900px;">
-<tbody>
-<tr>
-<td style="width: 590.8px;" valign="top">
-<p><strong>Object Name</strong></p>
-<p>Displays the Actor name in the following format:</p>
-<ul>
-<li>[Object Name] : [Actor Type]</li>
-</ul>
-<p>By default, when adding an Actor, Broadway concatenates a sequential number to the Actor Type name. For example: when adding <strong>DateAdd</strong> Actors to the flow, the object names of these Actors are DateAdd1, DateAdd2 etc.</p>
-<p>It is recommended to give the Actors meaningful names according to their function in the flow.</p>
-</td>
-</tr>
-<tr>
-<td style="width: 590.8px;" valign="top">
-<p><strong>Parameters Filter</strong></p>
-<p>Filters the input and output fields in the Actor window using the following options:</p>
-<ul>
-<li>All Fields (default), displays a list of all the Actor's fields and the fields of their ancestor.</li>
-<li>Actor name, displays a list of input and output parameters of the current Actor object.</li>
-<li>Ancestor Actor name, displays the list of input and output parameters of the Actor's ancestor.</li>
-</ul>
-<p>For example:</p>
-<ul>
-<li><strong>FixedColumnParser</strong> Actor inherits from <strong>LinesParser</strong> Actor.</li>
-<li>Select <strong>All Fields</strong> to display a full list of input and output parameters of the <strong>FixedColumnParser</strong> Actor.</li>
-<li>Select an Actor Type (FixedColumnParser or LinesParser) to filter the input and output parameters accordingly.</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td style="width: 590.8px;">
-<p><strong>INPUTS</strong></p>
-<p>Displays the input parameters in the following format:</p>
-<ul>
-<li>[Parameter Name] : [Parameter Type]</li>
-</ul>
-<p>Click <img src="images/99_19_dots.PNG" alt=" " /> to update an input parameter.</p>
-<p>Click <strong>Add Input</strong> to add more parameters. The button is applicable for selected Actor types only.</p>
-</td>
-</tr>
-<tr>
-<td style="width: 590.8px;">
-<p><strong>OUTPUTS</strong></p>
-<p>Displays the output parameters in the following format:</p>
-<ul>
-<li>[Parameter Name] : [Parameter Type]</li>
-</ul>
-<p>Click <img src="images/99_19_dots.PNG" alt=" " /> to update an output parameter.</p>
-<p>Click <strong>Add Output</strong> to add more parameters. The button applicable for selected Actor types only.</p>
-</td>
-</tr>
-</tbody>
-</table>
+**Object Name**
 
+Displays the Actor name in the following format: `[Object Name] : [Actor Type]`
 
+By default, when adding an Actor, Broadway concatenates a sequential number to the Actor Type name. For example: when adding **DateAdd** Actors to the flow, the object names of these Actors are DateAdd1, DateAdd2 etc.
+
+It is recommended to give the Actors meaningful names according to their function in the flow.
+
+**Parameters Filter**
+
+Filters the input and output fields in the Actor window using the following options:
+
+- All Fields (default), displays a list of all the Actor's fields and the fields of their ancestor.
+- Actor name, displays a list of input and output parameters of the current Actor object.
+- Ancestor Actor name, displays the list of input and output parameters of the Actor's ancestor.
+
+For example:
+
+- **FixedColumnParser** Actor inherits from **LinesParser** Actor.
+- Select **All Fields** to display a full list of input and output parameters of the **FixedColumnParser** Actor.
+- Select an Actor Type (FixedColumnParser or LinesParser) to filter the input and output parameters accordingly.
+
+**INPUTS**
+
+Displays the input parameters in the following format: `[Parameter Name] : [Parameter Type]`
+
+Click ![image](images/99_19_dots.PNG) to update an input parameter.
+
+Click **Add Input** to add more parameters. The button is applicable for selected Actor types only.
+
+**OUTPUTS**
+
+Displays the output parameters in the following format: `[Parameter Name] : [Parameter Type]`
+
+Click ![image](images/99_19_dots.PNG) to update an output parameter.
+
+Click **Add Output** to add more parameters. The button applicable for selected Actor types only.
 
 ## Actor's Inputs and Outputs
 
 ### Input Parameter Properties
 
-The Actor's input parameters are displayed in the Actor's Properties window in the following format:
-- [Parameter Name] : [Parameter Type]
+The Actor's input parameters are displayed in the Actor's Properties window in the following format `[Parameter Name] : [Parameter Type]`
 
-For example:
-- interface : string
+For example: `interface : string`
 
 [Click for more information about Broadway data types](05_data_types.md#data-types-in-broadway).
 
@@ -94,17 +73,17 @@ The actions on the input parameters are:
 
 **Syntax**:
 
-```
+```bash
 LIST BF LU_NAME=<'LU Name'> FLOW=<'BF FLOW'>;
 ```
 
 **Example**:
 
-~~~
+~~~bash
 fabric>list bf lu_name='Customer' flow='broadwayOverview';
 ~~~
 
-```
+```bash
 |param|name  |type|schema|mandatory|isDefault|
 +-----+------+----+------+---------+---------+
 |input|params|any |{}    |false    |false    |
@@ -132,9 +111,7 @@ Note that the input parameters of the ancestor Actor cannot be deleted.
 
 <img src="images/99_03_outputs.PNG" alt="Sql_input"  />
 
-The Actor's output parameters are displayed in the Actor's Properties window in the following format:
-
-- [Parameter Name] : [Parameter Type]
+The Actor's output parameters are displayed in the Actor's Properties window in the following format `[Parameter Name] : [Parameter Type]`
 
 The actions in the output parameters are:
 - Set External, click to expose the output parameter to the external process that executes the Broadway flow. When selected, the **External Name** field opens under the parameter.

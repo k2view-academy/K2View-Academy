@@ -11,7 +11,7 @@ The following displays a simple flow that has three Stages and four Actors. The 
 
 <img src="images/99_16_01_flow1.PNG" alt="image" style="zoom:80%;" />
 
-### Flow with 2 Stages on the Same Level
+### Flow with Split 
 Each Stage can be split into two stages (and so on) whereby there are several stages on the same dependency level in the flow. Their execution order is top-down. In the following example, the execution order remains: **A1 -> B1 -> B2 -> C1**.
 
 <img src="images/99_16_01_flow2.PNG" alt="image" style="zoom:80%;" />
