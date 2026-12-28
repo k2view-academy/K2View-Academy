@@ -9,17 +9,17 @@ Custom agents are useful when you have a repeated workflow that none of the buil
 1. Open the **AI Configuration** panel: click **More Actions...** ("…") in the AI Chat panel toolbar, then **Open AI Configuration**. See [Using the AI Chat](03_using_the_ai_chat.md#the-ai-chat-toolbar).
 2. Select the **Agents** category.
 3. Hover over the **Agents** row and click **+** (**Add Custom Agent**).
-4. Enter an ID for the agent and press Enter. Studio creates the file `.agents/agents/<id>/agent.md` with default content, and opens it in the editor.
-5. In `agent.md`, edit the fields at the top of the file, between the `---` lines, and write the agent's prompt below them. See [Agent Definition Fields](#agent-definition-fields).
+4. Enter an ID for the agent and press Enter. Studio creates the file <code>.agents/agents/&lt;id&gt;/agent.<span>md</span></code> with default content, and opens it in the editor.
+5. In <code>agent.<span>md</span></code>, edit the fields at the top of the file, between the `---` lines, and write the agent's prompt below them. See [Agent Definition Fields](#agent-definition-fields).
 6. Save the file (Ctrl+S).
 
-> **Important:** Enter an ID that is not already used by another custom agent. If the ID exists, its `agent.md` is overwritten with the default content, without a warning.
+> **Important:** Enter an ID that is not already used by another custom agent. If the ID exists, its <code>agent.<span>md</span></code> is overwritten with the default content, without a warning.
 
 The new agent is immediately available in the AI Chat.
 
 ## Agent Definition Fields
 
-The ID is the name of the agent's folder. All other fields are set in the agent's `agent.md` file.
+The ID is the name of the agent's folder. All other fields are set in the agent's <code>agent.<span>md</span></code> file.
 
 <table>
   <thead>
@@ -67,8 +67,8 @@ The ID is the name of the agent's folder. All other fields are set in the agent'
 
 Custom agents are stored as files in the project workspace:
 
-- `.agents/agents/<id>/agent.md` - the default location for new agents.
-- `.prompts/agents/<id>/agent.md` - an older location, still read for backward compatibility. Older projects may also define agents in a `.prompts/customAgents.yml` file.
+- <code>.agents/agents/&lt;id&gt;/agent.<span>md</span></code> - the default location for new agents.
+- <code>.prompts/agents/&lt;id&gt;/agent.<span>md</span></code> - an older location, still read for backward compatibility. Older projects may also define agents in a `.prompts/customAgents.yml` file.
 
 Because these files are part of the project, an agent is available to everyone working on the project, and can be versioned in Git with the rest of the project.
 
@@ -153,9 +153,9 @@ and ask the user to confirm before proceeding.
 
 ## Editing and Deleting Custom Agents
 
-To edit a custom agent, open its `.agents/agents/<id>/agent.md` file from the Project Tree, change it, and save.
+To edit a custom agent, open its <code>.agents/agents/&lt;id&gt;/agent.<span>md</span></code> file from the Project Tree, change it, and save.
 
-You can also click the pencil icon next to the prompt on the agent's page in AI Configuration. This saves your version of the prompt in a separate `prompt.prompttemplate` file in the agent's folder, which is used instead of the prompt in `agent.md`.
+You can also click the pencil icon next to the prompt on the agent's page in AI Configuration. This saves your version of the prompt in a separate `prompt.prompttemplate` file in the agent's folder, which is used instead of the prompt in <code>agent.<span>md</span></code>.
 
 To delete a custom agent, delete its folder, `.agents/agents/<id>`, from the Project Tree. AI Configuration has no delete option for agents.
 
