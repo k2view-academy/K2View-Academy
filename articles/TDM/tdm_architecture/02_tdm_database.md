@@ -129,7 +129,8 @@ The following table lists the TDM tables and their description.
 </tr>
 <tr>
 <td valign="top" width="200pxl"><h4>tasks_exe_process</td>
-<td valign="top" width="400pxl">List of <a href="/articles/TDM/tdm_gui/21_task_pre_and_post_execution_processes.md">pre and post execution processes</a> of each task.</td>
+<td valign="top" width="400pxl"><p>List of <a href="/articles/TDM/tdm_gui/21_task_pre_and_post_execution_processes.md">pre and post execution processes</a> of each task.</p>
+<p>From TDM 10.2 onwards, the <strong>fail_task_on_error</strong> column holds the <a href="/articles/TDM/tdm_gui/21_task_pre_and_post_execution_processes.md#on-error-setting">On error</a> setting of each process: Continue (false) or Stop &amp; fail (true).</p></td>
 <td valign="top" width="300pxl">Task</td>
 </tr>
 <tr>
@@ -149,14 +150,15 @@ The following table lists the TDM tables and their description.
 </tr>      
 <tr>
 <td valign="top" width="200pxl"><h4>task_exe_error_detailed</td>
-<td valign="top" width="400pxl">TDM Execution detailed error table.</td>
+<td valign="top" width="400pxl"><p>TDM Execution detailed error table.</p>
+<p>From TDM 10.2 onwards, the table-level errors are compact: one record is created for each distinct error per table partition. The <strong>error_count</strong> column holds the number of occurrences of the error, and the <strong>sample_keys</strong> column holds sample keys of the failed records. Click for more information about <a href="/articles/TDM/tdm_implementation/12_tdm_error_handling_and_statistics.md#table-level-errors">table-level errors</a>.</p></td>
 <td valign="top" width="300pxl">Task Execution</td>
 </tr>
 <tr>
 <td valign="top" width="200pxl"><h4>task_execution_entities</td>
   <td valign="top" width="400pxl"><p>Detailed list of entities and the execution status of each task's execution.</p>
     <p>This table is used for generating the <a href="03a_task_execution_building_entity_list_on_tasks_LUs.md">entity list of the children LU of a task execution</a>.</p>
-    <p>This table is also copied and stored in the <a href="/articles/TDM/tdm_implementation/04_fabric_tdm_library.md#tdm-lu">TDM LU</a> to display the <a href="/articles/TDM/tdm_gui/27_task_execution_history.md#task-execution---detailed-statistics">list of copied and failed entities and Reference tables </a> of the task execution.</p></td>
+    <p>This table is also copied and stored in the <a href="/articles/TDM/tdm_implementation/04_fabric_tdm_library.md#tdm-lu">TDM LU</a> to display the <a href="/articles/TDM/tdm_gui/28_task_execution_dashboard.md">list of copied and failed entities and Reference tables </a> of the task execution.</p></td>
 <td valign="top" width="300pxl">Task Execution</td>
 </tr>
 <tr>
@@ -219,13 +221,24 @@ The following table lists the TDM tables and their description.
 </tr>
 <tr>
 <td valign="top" width="200pxl"><h4>tdm_general_parameters</td>
-<td valign="top" width="400pxl"><a href="/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md">TDM general parameters.</a></td>
+<td valign="top" width="400pxl"><p><a href="/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md">TDM general parameters.</a></p>
+<p>From TDM 10.2 onwards, this table also holds the metadata of each parameter (display name, category, description, editable indicator, valid values and type), which is displayed in the <a href="/articles/TDM/tdm_gui/13b_general_parameters_window.md">General Parameters window</a>.</p></td>
 <td valign="top" width="300pxl">General TDM Parameters</td>
 </tr>
 <tr>
     <td valign="top" width="200pxl"><h4>tdm_agent_info</h4></td> 
     <td valign="top" width="400pxl"><a href="/articles/TDM/tdm_agent/01_tdm_agent_overview.md">TDM Agent</a> table. Contains information about TDM tasks and is used by the TDM Agent to identify the relevant task based on the user's prompt. A separate record is created for each TDM task. </td>
 <td valign="top" width="300pxl">TDM Agent - AI Helper</td>    
+</tr>
+<tr>
+<td valign="top" width="200pxl"><h4>tdm_upgrade_runs</td>
+<td valign="top" width="400pxl">Added in TDM 10.2. A record is created for each run of the TDM upgrade, with its versions and status.</td>
+<td valign="top" width="300pxl">TDM Upgrade</td>
+</tr>
+<tr>
+<td valign="top" width="200pxl"><h4>tdm_upgrade_events</td>
+<td valign="top" width="400pxl">Added in TDM 10.2. The steps of each TDM upgrade run and their status. If a step fails, the next upgrade run continues from the failed step.</td>
+<td valign="top" width="300pxl">TDM Upgrade</td>
 </tr>
 </tbody>
 </table>

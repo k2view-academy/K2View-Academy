@@ -14,6 +14,7 @@ The K2view TDM has the following components:
 Once installed, the TDM web application is integrated as a [bundled application](/articles/30_web_framework/02_preintegrated_apps_overview.md), and offers a self-service implementation of the following activities:
 - TDM definitions, setting TDM Business Entities, environments, roles, and permissions. 
 - Creation and execution of TDM tasks that provide a selected subset of entities or tables to the selected environment. 
+- Administration of the TDM setup: editing the [TDM general parameters](/articles/TDM/tdm_gui/13b_general_parameters_window.md), and [exporting and importing the TDM setup](/articles/TDM/tdm_gui/13a_tdm_setup_export_import.md) between environments.
 
 ### TDM DB
 

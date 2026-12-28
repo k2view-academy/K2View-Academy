@@ -121,7 +121,7 @@ The **maximum number of workers** allocated per Fabric node for batch process ex
 Starting with **TDM 9.5**, you can define a **different default number of workers** for TDM task execution. The effective value is determined based on the following configuration levels (listed from lowest to highest priority):
 
 - **TDM DB – General Parameters**
-   A new parameter, **`MAX_NO_OF_WORKERS_FOR_EXECUTION`**, has been added to the **`TDM_GENERAL_PARAMETERS`** table.
+   A new parameter, **`MAX_NO_OF_WORKERS_FOR_EXECUTION`**, has been added to the **`TDM_GENERAL_PARAMETERS`** table. This parameter is displayed as **Default workers per execution** in the [General Parameters window](/articles/TDM/tdm_gui/13b_general_parameters_window.md) of the TDM App.
   - When set to **-1**, the parameter is ignored.
   - When set to a value **greater than 0**, it is used as the default number of workers for TDM task executions.
 - **Environment** - You can configure the **maximum number of workers per system** in the [Environment](/articles/TDM/tdm_gui/11_environment_products_tab.md).

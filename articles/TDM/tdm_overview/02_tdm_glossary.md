@@ -25,7 +25,7 @@
 <h4>Fabric</h4>
 </td>
 <td valign="top" width="600pxl">
-<p>K2view,ד Fabric is a data management platform that provides access to data where and when you need it. Acting as a new data layer above existing data sources, Fabric controls data using a patented business driven entity approach offering multiple and diverse built-in integrated data management capabilities for an end-to-end management of the data life cycle. For more details, read <a href="/articles/01_fabric_overview/01_what%20is%20fabric.md">Fabric Overview</a>.</p>
+<p>K2view Fabric is a data management platform that provides access to data where and when you need it. Acting as a new data layer above existing data sources, Fabric controls data using a patented business driven entity approach offering multiple and diverse built-in integrated data management capabilities for an end-to-end management of the data life cycle. For more details, read <a href="/articles/01_fabric_overview/01_what%20is%20fabric.md">Fabric Overview</a>.</p>
 </td>
 </tr>
 <tr>
@@ -38,7 +38,7 @@
 </tr>
 <tr>
 <td valign="top" width="300pxl">
-<h4>TDM Portal</h4>
+<h4>TDM Portal / TDM App</h4>
 </td>
 <td valign="top" width="600pxl">
 <p>TDM self-service web application. It is used in TDM setup and in TDM tasks’ creation, execution and monitoring.</p>
@@ -136,8 +136,18 @@
 <p>For more information, read <a href="/articles/TDM/tdm_architecture/08_entity_reservation.md">Entity Reservation</a>.</p>
 </td>
 </tr>
+<tr>
+<td>
+<h4>TDM Setup Export and Import</h4>
+</td>
+<td>
+<p>Added in TDM 10.2. Enables a TDM admin user to export the TDM setup, such as Business Entities, systems, environments, tasks, permission groups and general parameters, from one TDM environment into a file, and to import the file into another TDM environment. The import validates the whole file before it changes anything.</p>
+<p>For more information, read <a href="/articles/TDM/tdm_gui/13a_tdm_setup_export_import.md">TDM Setup Export and Import</a>.</p>
+</td>
+</tr>
 </tbody>
 </table>
+
 
 
 

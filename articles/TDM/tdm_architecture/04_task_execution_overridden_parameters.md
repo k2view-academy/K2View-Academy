@@ -31,6 +31,8 @@ The task execution process sets the values on the Globals on a [session level](/
 
 Note: Task-level variables have a higher priority than TDM environment-level variables. That is, if a variable (Global) is set on both - the task and the related environment levels - the task's Global value gets the higher priority.
 
+Note: From TDM 10.2 onwards, several former Fabric Globals are [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals), for example, TDM_BATCH_LIMIT and MASKING_REPORT_FLAG. These parameters cannot be overridden at the environment or task level: the environment and task web services reject them, and the task execution process does not set them on the session.
+
 ### Overriding the Sync Mode on the Task Execution 
 
 When executing a TDM task, set the Sync mode according to the following table:

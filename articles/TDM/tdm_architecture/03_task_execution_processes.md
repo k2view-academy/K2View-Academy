@@ -30,9 +30,20 @@ Each task execution gets a unique **task_execution_id** identifier. A task execu
 
 The **execution order** of the related task's components is as follows:
 
+1. Running of the pre-execution processes. Pre-execution processes are executed according to their execution order as defined in the task's BE. The LUs start running after all the pre-execution processes end.
+
 1. Running of the LUs (from parent to child). Processing of all related entities on each LU before moving to the child LU's execution. Click for more information about the [execution order of the hierarchical LUs](/articles/TDM/tdm_overview/03_business_entity_overview.md#task-execution-of-hierarchical-business-entities).
 
 2. Running of the post-execution processes after the execution of the LUs ends. Post-execution processes are executed according to their [execution order](/articles/TDM/tdm_gui/04_tdm_gui_business_entity_window.md#post-execution-processes-tab) as defined in the task's BE.
+
+### Error Handling of Pre-Execution and Post-Execution Processes
+
+From TDM 10.2 onwards, each pre-execution and post-execution process of a task has an **On error** setting, saved in the **fail_task_on_error** column of the [tasks_exe_process](02_tdm_database.md) TDM DB table:
+
+- **Continue** (default) — the failure of the process does not stop the task execution. The execution continues to the next steps.
+- **Stop & fail** — the failure of the process stops the task execution and sets its status to **failed**. The LUs, tables and processes that have not started yet are set to failed.
+
+Click for more information about [setting the pre-execution and post-execution processes in the task](/articles/TDM/tdm_gui/21_task_pre_and_post_execution_processes.md).
 
 The following diagram describes the main **TDM task execution process on Business Entities with and referential tables**:
 
@@ -77,14 +88,26 @@ When the process has been completed, the following TDM DB tables are updated by 
 - [task_execution_entities](02_tdm_database.md#task_execution_entities), populates each entity or table and its status. Sets the **id_type** to **ENTITY** or **REFERENCE** according to the entity or to the table data type.
 - [task_exe_error_detailed](02_tdm_database.md#task_exe_error_detailed), populates the execution errors in Extract tasks. Note that the execution errors of Load tasks are reported to this table by the **PopulateTableErrors** Actor.
 
-A new Global has been added in TDM 8.1: **TDM_BATCH_LIMIT**. This Global enables limiting the number of entities to be populated into the TDM execution tables per task execution. From Fabric 7.2 onwards, it is possible to populate the **LIMIT** parameter of the [batch_details command](/articles/20_jobs_and_batch_services/12_batch_sync_commands.md#batch_details-batch_id-statusstatus-entitiesentity-1entity-2-affinityaffinity-limitlimit-sort_by_process_timetruefalse) with -1 to get all batch's entities without a limit. Therefore, the TDM_BATCH_LIMIT Global is set to -1 by default, allowing to get all the batch's entities and populate them into the TDM DB during the task execution.
+A new parameter has been added in TDM 8.1: **TDM_BATCH_LIMIT**. From TDM 10.2 onwards, it is a [TDM general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) (before TDM 10.2 it was a Fabric Global). This parameter enables limiting the number of entities to be populated into the TDM execution tables per task execution. From Fabric 7.2 onwards, it is possible to populate the **LIMIT** parameter of the [batch_details command](/articles/20_jobs_and_batch_services/12_batch_sync_commands.md#batch_details-batch_id-statusstatus-entitiesentity-1entity-2-affinityaffinity-limitlimit-sort_by_process_timetruefalse) with -1 to get all batch's entities without a limit. Therefore, the TDM_BATCH_LIMIT parameter is set to -1 by default, allowing to get all the batch's entities and populate them into the TDM DB during the task execution.
 
 ### Handling Task Executions that have been Completed
 
 A task execution is considered *complete* when it no longer has pending or running executions. The **checkMigrateAndUpdateTDMDB** job handles task executions that have been completed - as follows:
 
-1. It updates the execution summary in the TDM DB tables.
-2. It synchronizes the task execution details to Fabric: Each task execution is stored as an LUI in the TDM LU. 
+1. It sets the execution status of the task execution.
+2. It updates the execution summary in the TDM DB tables.
+3. It synchronizes the task execution details to Fabric: Each task execution is stored as an LUI in the TDM LU. 
+
+#### Setting the Execution Status
+
+The execution status of a completed task execution is set as follows:
+
+- **failed** — the task execution failed, for example, when a pre-execution or post-execution process with the **Stop & fail** setting failed.
+- **completed with errors** — the task execution ended, but some of its entities, tables or processes failed. This status is set only when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to **true** (default).
+- **completed** — the task execution ended without errors.
+- **stopped** — the task execution was stopped by the user.
+
+Each LU record in the task_execution_list can also get the **completed with errors** status. A child LU starts running when its parent LU is **completed** or **completed with errors**.
 
 #### Updating the Task Executions Summary Table
 
