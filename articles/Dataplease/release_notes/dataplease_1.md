@@ -83,7 +83,7 @@ If this step is skipped, the default Discovery Pipeline settings apply.
 Initial release of **Dataplease**, a K2view application that generates realistic synthetic test data, with no implementation effort. The release highlights are:
 
 - **Guided flow** — guides the user through all the steps: scanning the schema, selecting the datasets, describing the data, previewing the results and provisioning them into the target DB.
-- **Dataplease AI Agent** — turns a natural language request into a data story and generates consistent data across related datasets. The agent can also perform Catalog operations, such as updating the Catalog properties or building artifacts.
+- **Dataplease AI Agent** — turns a natural language request into a data story and generates consistent data across related datasets. The agent can also perform Catalog operations, such as updating the Catalog properties.
 - **Chat history** — enables the user to return to a previous chat and use its generated data again.
 - **Data privacy** — generates data from metadata only, without sending source table rows to the LLM.
 
