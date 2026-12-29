@@ -97,7 +97,7 @@ The **Skill Directories** setting, at the top of the Skills & Slash Commands cat
 
 - Enter the full path of the folder that contains the skill folders. A path can start with `~`, which stands for the user's home folder.
 - The setting is saved in your user settings, not in the project. Each team member has to add the folder.
-- The Studio AI Core Artifacts extension adds the project's `.agents/skills` folder to this setting. The folder is loaded in any case, so this has no effect on the current project.
+- The Studio AI Core Artifacts extension adds the project's `.agents/skills` folder to this setting. Studio already looks for skills in this folder, but adding it makes Studio find the imported skills right after the first installation. Keep this entry in the list.
 
 ## Skills Available in This Project
 
