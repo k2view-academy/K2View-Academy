@@ -89,7 +89,19 @@
 			"visible in main": true,
 			"topics": [
 				{
-					"display name": "SDG Solution",
+					"display name": "Dataplease Solution",
+					"value": "Dataplease"
+				},
+				{
+					"display name": "Dataplease Application",
+					"value": "Dataplease/dataplease_app"
+				},
+				{
+					"display name": "Dataplease Assistant",
+					"value": "Dataplease/dataplease_assistant"				
+				},
+				{
+					"display name": "TDM SDG Solution",
 					"value": "TDM/sdg_overview"
 				}
 			]			
