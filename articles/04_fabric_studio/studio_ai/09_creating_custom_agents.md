@@ -70,7 +70,9 @@ Custom agents are stored as files in the project workspace:
 - <code>.agents/agents/&lt;id&gt;/agent.<span>md</span></code> - the default location for new agents.
 - <code>.prompts/agents/&lt;id&gt;/agent.<span>md</span></code> - an older location, still read for backward compatibility. Older projects may also define agents in a `.prompts/customAgents.yml` file.
 
-Because these files are part of the project, an agent is available to everyone working on the project, and can be versioned in Git with the rest of the project.
+If the same ID exists in both folders, the agent in `.agents/agents/` is used.
+
+> **Important:** The Studio AI Core Artifacts extension adds `.agents/` to the project's `.gitignore` file, and the line stays there after you uninstall the extension. In such a project, new agents under `.agents/agents/` are not committed to Git, so other team members do not get them. The extension does not add `.prompts/` to `.gitignore`, so agents under `.prompts/agents/` can be committed with the project.
 
 Studio AI does not load custom agents from the user's home folder: there is no user-level (`~/.agents/agents/`) agent location that spans workspaces. This differs from skills, which are also read from `~/.agents/skills` (see [AI Features Settings](15_ai_features_settings.md#prompt-templates-and-skills)). To reuse an agent in another project, copy its folder into that project's `.agents/agents/`.
 
@@ -153,10 +155,10 @@ and ask the user to confirm before proceeding.
 
 ## Editing and Deleting Custom Agents
 
-To edit a custom agent, open its <code>.agents/agents/&lt;id&gt;/agent.<span>md</span></code> file from the Project Tree, change it, and save.
+To edit a custom agent, open its <code>agent.<span>md</span></code> file from the Project Tree (see [Where Custom Agents Are Stored](#where-custom-agents-are-stored)), change it, and save.
 
 You can also click the pencil icon next to the prompt on the agent's page in AI Configuration. This saves your version of the prompt in a separate `prompt.prompttemplate` file in the agent's folder, which is used instead of the prompt in <code>agent.<span>md</span></code>.
 
-To delete a custom agent, delete its folder, `.agents/agents/<id>`, from the Project Tree. AI Configuration has no delete option for agents.
+To delete a custom agent, delete its folder, for example `.agents/agents/<id>`, from the Project Tree. AI Configuration has no delete option for agents.
 
 To stop using an agent without deleting it, turn off **Enable Agent** on its page in AI Configuration. To only remove it from the chat's `@` list, turn off **Show in Chat**: other agents can still delegate tasks to it. Built-in agents cannot be deleted, only disabled or hidden.

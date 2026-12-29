@@ -78,7 +78,13 @@ The **Tools** category shows all the function tools registered with Studio AI: t
 
 ## Skills and Slash Commands
 
-The **Skills & Slash Commands** category shows the **Skill Directories** setting, lists every skill installed in the project with its name and description, and lists the slash commands. Open a skill to edit its `SKILL.md` (under `.agents/skills/<name>/`), or open a slash command to edit its template. For how skills are structured and invoked, see [Skills and Slash Commands](11_skills_and_slash_commands.md).
+The **Skills & Slash Commands** category shows the **Skill Directories** setting, lists every skill that Studio loaded with its name and description, and lists the slash commands.
+
+- **Skill Directories** - additional folders in which Studio looks for skills. The setting is saved in your user settings, not in the project. See [Skill Directories](11_skills_and_slash_commands.md#skill-directories).
+- **Skills** - expand a skill to see the location of its file and its **Allowed tools**, or open it to edit its <code>SKILL.<span>md</span></code>. Allowed tools are the tools that the skill's author listed in the file. The list is informative only: Studio does not limit the agent to these tools.
+- **Slash Commands** - expand a command to see which agents offer it, or open it to edit its template.
+
+For how skills are structured and invoked, see [Skills and Slash Commands](11_skills_and_slash_commands.md).
 
 ## Model Aliases
 
