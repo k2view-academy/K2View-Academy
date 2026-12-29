@@ -175,7 +175,7 @@ From AI Fusion Studio 1.0.5 (with AI Fusion 3.0.12), the header also shows the a
 
 ### The Trace Tree
 
-The trace is a tree, grouped by conversation turn. From AI Fusion Studio 1.0.5, each turn is a **Step N** card that shows how many LLM and tool calls the step made, and its tokens and time. The card's header stays pinned to the top of the drawer while you scroll through the step, and its arrow collapses the step. Under each step:
+The trace is a tree, grouped by conversation turn. From AI Fusion Studio 1.0.5, each turn is a **Step N** card that shows how many LLM and tool calls the step made, and its tokens and time. The card's header stays pinned to the top of the drawer while you scroll through the step, and its arrow collapses the step. From version 3.1.1 (with AI Fusion 3.1.1), the header also shows the step's time to first token, for example `first token 850ms`; a step whose answer was not streamed shows none. Under each step:
 
 - **Execution** nodes are agent runs — the agent itself and each sub-agent it called.
 - **System (goals, instructions & context)** is the prompt sent to the model.
@@ -225,10 +225,14 @@ When a conversation shows the behavior you want to protect, click **Save as test
 <td><strong>Save with Snap</strong></td>
 <td>Also saves a snapshot of the entity's data, so the case replays against a fixed data baseline.</td>
 </tr>
+<tr>
+<td><strong>Evaluation mode</strong></td>
+<td><strong>Conversation</strong> (the default) judges the whole conversation against criteria; <strong>Step</strong> scores each answer against the saved one. AI Fusion Studio 3.1.1.</td>
+</tr>
 </tbody>
 </table>
 
-Click **Save** (or **Dismiss**). The case is written with the conversation transcript (the agent's final replies only, without intermediate narration), the chat's input values, and the dimensions and thresholds from the agent's evaluation defaults (**Evaluation defaults** setting). The case is set to be evaluated at the **conversation level** and has no criteria yet — open it and add the conversation criteria (or let **Ask AI** propose them) before you run it. A notification confirms the save; click **Go to test case** to select the case in the AI Explorer and open it in the Eval Editor.
+Click **Save** (or **Dismiss**). The case is written with the conversation transcript (the agent's final replies only, without intermediate narration), the chat's input values, and the dimensions and thresholds from the agent's evaluation defaults (**Evaluation defaults** setting). In **Conversation** mode the case has no criteria yet, and Studio writes its [simulation script](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#the-simulated-user) in the background — open the case and add the conversation criteria (or let **Ask AI** propose them) before you run it. A notification confirms the save; click **Go to test case** to select the case in the AI Explorer and open it in the Eval Editor.
 
 ![Save as test case dialog for a banking chat](images/s03_save_as_test_case.png)
 

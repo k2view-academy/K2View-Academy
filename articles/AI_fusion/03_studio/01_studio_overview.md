@@ -17,9 +17,9 @@ The tooling is delivered by the **AI Fusion - Studio** extension. It provides:
 
 ## Installing the Extension
 
-The extension is published on K2exchange as **AI Fusion - Studio** (version 3.1.0 at the time of writing) and requires Fabric 8.5.5 or later. From 3.1.0, its version numbers follow AI Fusion: Studio 3.1.x works with AI Fusion 3.1.x. Install it from the Extensions view of Web Studio, as described in [K2exchange](/articles/04_fabric_studio/28_web_k2exchange.md). The extension contributes no settings of its own — it talks to the Fabric server that hosts your Studio session.
+The extension is published on K2exchange as **AI Fusion - Studio** (version 3.1.1 at the time of writing) and requires Fabric 8.5.5 or later. From 3.1.0, its version numbers follow AI Fusion: Studio 3.1.x works with AI Fusion 3.1.x. Install it from the Extensions view of Web Studio, as described in [K2exchange](/articles/04_fabric_studio/28_web_k2exchange.md). The extension contributes no settings of its own — it talks to the Fabric server that hosts your Studio session.
 
-Installing the extension also adds two Studio AI skills to your project, under `.agents/skills/`: `agent-builder` and `researcher`. They power the AI-assisted features described in [AI-Assisted Agent Development](/articles/AI_fusion/03_studio/04_ai_assisted_development.md). Commit them to Git together with the rest of the extension's files.
+Installing the extension also adds three Studio AI skills to your project, under `.agents/skills/`: `agent-builder`, `chat-widget-builder` (from 3.1.1) and `researcher`. They power the AI-assisted features described in [AI-Assisted Agent Development](/articles/AI_fusion/03_studio/04_ai_assisted_development.md). Commit them to Git together with the rest of the extension's files.
 
 For the full list of AI Fusion prerequisites (the runtime extension, the LLM interface and the insights database), see [Installation and Setup](/articles/AI_fusion/04_installation_and_setup.md).
 

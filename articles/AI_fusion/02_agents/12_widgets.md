@@ -45,6 +45,8 @@ Each name is a widget skill, `widget-<name>.md`. A name is looked up in the agen
 
 When the agent has widgets, AI Fusion adds the widget tools and lists the widgets in the agent's prompt, under **Available Widgets**, with one line per widget. Do not add the widget tools to `tools:`.
 
+From AI Fusion 3.1.1, `widgets_enabled: false` turns the agent's widgets off without removing the list, so you can turn them back on as they were. The agent then shows no widgets, and is told not to draw charts as text.
+
 A sub-agent has its own `widget:` list; it does not inherit its parent's. Its widgets are shown to the user directly, so a sub-agent with widgets also follows the turn's `constraints`.
 
 

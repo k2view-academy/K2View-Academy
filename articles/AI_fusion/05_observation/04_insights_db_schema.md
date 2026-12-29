@@ -118,6 +118,11 @@ The central monitoring table: one row per conversation session.
 <td>Average turn duration, in seconds. Written by the analysis.</td>
 </tr>
 <tr>
+<td><code>avg_time_to_first_token</code></td>
+<td>INTEGER</td>
+<td>Average time to first token of the session's turns, in <strong>milliseconds</strong>. Turns whose answer was not streamed are left out. Written by the analysis; NULL on sessions analyzed before this column was added. Added in AI Fusion 3.1.1.</td>
+</tr>
+<tr>
 <td><code>feedback</code></td>
 <td>TEXT</td>
 <td>Feedback indicator written by the analysis. For reporting, use the feedback counters in <code>INSIGHTS</code>.</td>

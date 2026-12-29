@@ -20,6 +20,8 @@ Choose **Shared: all agents** to put the skill in Shared Objects, for every Data
 
 A widget name can have its JS file in one Data Product only, so Studio refuses a name that another Data Product already uses.
 
+From AI Fusion Studio 3.1.1, you can also ask Studio AI to create, change or restyle a widget, with the `chat-widget-builder` skill. See [AI-Assisted Agent Development](/articles/AI_fusion/03_studio/04_ai_assisted_development.md).
+
 
 
 ## Widget Preview

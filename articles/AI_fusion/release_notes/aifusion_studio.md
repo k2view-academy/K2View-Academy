@@ -5,6 +5,7 @@ Release notes of the **aifusion-studio** extension (AI Fusion - Studio). The new
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v3.1.1">3.1.1</a> — December 28, 2026</li>
 <li><a href="#v3.1.0">3.1.0</a> — December 20, 2026</li>
 <li><a href="#v1.0.5">1.0.5</a> — December 16, 2026</li>
 <li><a href="#v1.0.4">1.0.4</a> — November 30, 2026</li>
@@ -14,6 +15,35 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v1.0.0">1.0.0</a> — September 28, 2026 (GA)</li>
 <li><a href="#preview">0.0.x</a> — June–September 2026 (preview)</li>
 </ul>
+
+
+
+<a id="v3.1.1"></a>
+## Version 3.1.1
+
+**Released:** December 28, 2026 · **Minimum Fabric version:** 8.5.5 · **Requires:** aifusion 3.1.1
+
+### Evaluation
+
+- **One level per test case.** A case is evaluated at step level or at conversation level. Switching one on switches the other off. Cases that used both levels are now step-level cases. See [Choosing the Evaluation Level](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#choosing-the-evaluation-level).
+- **Choose the level when you save a chat.** The **Save as test case** dialog has a **Step** / **Conversation** switch. Conversation is the default.
+- **Simulated user.** Studio writes a simulation script for each conversation-level case, and a simulated user follows it when the case runs. The script is written when you save the chat, or before the run if the case has none. See [The Simulated User](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#the-simulated-user).
+- **Cost & latency evaluation** has its own on/off section and its own box in the results, for both levels. See [Performance Dimensions](/articles/AI_fusion/04_evaluation/02_quality_criteria.md#performance-dimensions).
+- **Stop** also cancels a run that is still being prepared.
+
+### Trace and Observation
+
+- **Time to first token** is shown on each step of the trace, for example `first token 850ms`.
+- A new agent's Observation dashboard has an **Avg. Time to First Token** box.
+
+### Widgets and Client Designer
+
+- **Build widgets with Studio AI.** The new `chat-widget-builder` skill creates, changes or restyles a chat widget and adds it to the agent. See [AI-Assisted Agent Development](/articles/AI_fusion/03_studio/04_ai_assisted_development.md).
+- **Show widgets** switch in the Agent Editor: turn an agent's widgets off and keep its widget list.
+- With **Show widgets** off for a client, the Client Designer preview shows the greeting instead of a widget example.
+- A client's own version of a built-in widget is listed under its Data Product.
+- Fixed: the Client Designer's Settings tab lost the widget picked for the preview.
+- Fixed: **Show widgets** in the Client Designer did not follow the client's settings file.
 
 
 

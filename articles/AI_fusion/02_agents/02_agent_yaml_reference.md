@@ -86,6 +86,11 @@ This article lists every key of an agent definition. The same schema is used for
 <td>The widgets the agent may show, for example <code>[table, bar, kpi]</code>. Adds the <code>show_widget</code> and <code>load_widget_data</code> tools. <code>true</code> is deprecated. AI Fusion 3.1.0. See <a href="/articles/AI_fusion/02_agents/12_widgets.md">Widgets</a>.</td>
 </tr>
 <tr>
+<td><code>widgets_enabled</code></td>
+<td>boolean<br>default: <code>true</code></td>
+<td><code>false</code> turns the agent's widgets off and keeps the <code>widget</code> list in the file. AI Fusion 3.1.1.</td>
+</tr>
+<tr>
 <td><code>followups</code></td>
 <td>boolean or map<br>default: off</td>
 <td>Two to four suggested next questions as chips after every answer (top-level agents only). Map form: <code>{skill, interface}</code>. AI Fusion 3.1.0. See <a href="/articles/AI_fusion/02_agents/12_widgets.md#follow-up-questions-after-every-answer">Follow-up Questions</a>.</td>

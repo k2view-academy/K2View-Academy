@@ -1,11 +1,11 @@
 # Quality Criteria and Thresholds
 
-A test case is judged on one or both evaluation levels (see [Choosing the Evaluation Levels](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#choosing-the-evaluation-levels)):
+A test case is judged on one of two evaluation levels (see [Choosing the Evaluation Level](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#choosing-the-evaluation-level)):
 
 - At **step level**, the case is measured on a set of **dimensions**, and every dimension has one or more **thresholds**. The step level passes only when all of its thresholds are met.
 - At **conversation level**, the case is measured against a list of **criteria**. The conversation level passes only when every criterion is met.
 
-A case passes when every level it uses passes and none of its run hooks failed. This article explains the two kinds of dimensions, how thresholds are evaluated, where the defaults come from, how the LLM judge scores answers, and how conversation criteria are judged.
+At either level, the case can also be checked for **cost and latency**. A case passes when its level passes, its cost and latency thresholds are met and none of its run hooks failed. This article explains the two kinds of dimensions, how thresholds are evaluated, where the defaults come from, how the LLM judge scores answers, and how conversation criteria are judged.
 
 
 
@@ -125,7 +125,7 @@ A custom dimension is defined by its name and a **description for the evaluator*
 
 ## Performance Dimensions
 
-Performance dimensions catch regressions in cost and speed, which quality scores do not show. Both compare the new run with the **baseline session** the case was saved from. They belong to the step level: a case that is evaluated at conversation level only has no token or response-time checks.
+Performance dimensions catch regressions in cost and speed, which quality scores do not show. Both compare the new run with the **baseline session** the case was saved from. From AI Fusion 3.1.1 they work at both levels and have their own section in the Eval Editor, **Cost & latency evaluation**. In earlier versions they belonged to the step level only.
 
 <table>
 <tbody>
@@ -147,12 +147,16 @@ Performance dimensions catch regressions in cost and speed, which quality scores
 </tbody>
 </table>
 
-Each is reported as a percent deviation from the baseline (positive means more tokens or slower than the baseline):
+Each is reported as a percent deviation from the baseline (positive means more tokens or slower than the baseline).
+
+At **step level**, a threshold has a direction:
 
 - **MAX** — the worst single answer: the highest per-turn deviation in the conversation. Use it to catch one turn that suddenly became expensive or slow.
 - **AVERAGE** — the whole conversation: total of the run compared with total of the baseline.
 
-A threshold of 20 means "fail if the deviation is more than +20%", for both MAX and AVERAGE. When there is no baseline data to compare with, the deviation is reported as 0 and the check passes.
+At **conversation level**, there is one threshold without a direction: the total of the whole conversation, compared with the total of the baseline. Single answers are not compared, because the simulated conversation can have a different number of turns.
+
+A threshold of 20 means "fail if the deviation is more than +20%", in all these cases. When there is no baseline data to compare with, the deviation is reported as 0 and the check passes.
 
 > **Note:** Before AI Fusion 3.0.9, an AVERAGE threshold on a performance dimension was checked in the wrong direction (as a minimum). If you use AVERAGE for Token Consumption or Response Time, upgrade to 3.0.9 or later.
 
@@ -186,7 +190,9 @@ In the Eval Editor, open the **Definition** tab and expand the **Step level eval
 - **Dimensions** — the dimensions the judge rates for this case. Click **+ Add** to add **Accuracy**, **Relevance**, **Clarity**, **Politeness** or a **Custom dimension…**. Click the trash icon to remove one.
 - **Customize** — turn it on for a dimension to give it its own threshold. For a quality dimension you can also edit its **Name** and **Description for evaluator**. Use **Add Threshold** to add a second threshold (for example, both Minimum and Average).
 
-Threshold directions are shown as **Minimum**, **Average** and **Maximum**. Quality thresholds are set on a 0–5 slider; performance thresholds on a 0–100% slider. A quality dimension whose **Customize** toggle is off is still rated, and is checked against the Default Threshold. Performance dimensions are always checked against their own thresholds: with **Customize** off they use the default thresholds, and turning **Customize** off again restores those defaults. From AI Fusion Studio 1.0.2, a customized performance dimension keeps its **Customize** toggle on after the suite is saved and reopened.
+Threshold directions are shown as **Minimum**, **Average** and **Maximum**. Quality thresholds are set on a 0–5 slider; performance thresholds on a 0–100% slider. A quality dimension whose **Customize** toggle is off is still rated, and is checked against the Default Threshold.
+
+**Token Consumption** and **Response Time** are set in the **Cost & latency evaluation** section, which can be on at either level. Turn the section off to skip both checks. While it is on, they are always checked against their own thresholds: with **Customize** off they use the default thresholds, and turning **Customize** off again restores those defaults. From AI Fusion Studio 1.0.2, a customized performance dimension keeps its **Customize** toggle on after the suite is saved and reopened.
 
 
 
@@ -251,7 +257,7 @@ You add criteria in the **Conversation level evaluation** section of the Eval Ed
 
 ### How the Conversation Judge Works
 
-After the conversation is replayed, the judge receives the whole replayed conversation — every turn, numbered from 1, with the user message and the agent's answer — and the numbered list of criteria. It judges the conversation as a whole and gives each criterion one verdict:
+After the conversation with the [simulated user](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#the-simulated-user) ends, the judge receives the whole conversation — every turn, numbered from 1, with the user message and the agent's answer — and the numbered list of criteria. It judges the conversation as a whole and gives each criterion one verdict:
 
 <table>
 <tbody>
@@ -283,7 +289,7 @@ For each criterion the judge also writes a one-sentence note and cites the turns
 
 **Pass rule:** the conversation level passes only when the case has at least one criterion and **every** criterion is met. A single partial or missed criterion fails it.
 
-If the case has no criteria, the judge is not called and the conversation level fails with the note "No conversation criteria defined for this case. Add at least one criterion." If the judge's reply cannot be read, the conversation level fails with the note "judge reply is missing or not valid JSON".
+If the case has no criteria, the case fails with an evaluation error before the agent is called. If the judge's reply cannot be read, the conversation level fails with the note "judge reply is missing or not valid JSON".
 
 The conversation judge uses the same LLM interface as the step-level judge, and is called once per run.
 

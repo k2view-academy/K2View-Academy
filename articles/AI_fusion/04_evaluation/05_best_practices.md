@@ -40,8 +40,8 @@ Follow-ups with pronouns ("which one", "the second one") are where agents most o
 ### Choose the Right Evaluation Level
 
 - **Conversation level** when what matters is the outcome: the user got the information or the action they needed, whatever path the agent took. It tolerates a clarifying question, a different order of turns or a different split of the answer across turns.
-- **Step level** when each answer must contain specific content, and whenever you want to watch token consumption and response time — they are checked only at step level.
-- **Both** for your most important journeys: the conversation level confirms the goal, the step level catches a degraded answer along the way.
+- **Step level** when each answer must contain specific content, and when you want token consumption and response time checked per answer. At conversation level they are checked for the whole conversation.
+- **Two cases** for your most important journeys, one per level: the conversation-level case confirms the goal, the step-level case catches a degraded answer along the way.
 
 ### Write Observable Criteria
 
