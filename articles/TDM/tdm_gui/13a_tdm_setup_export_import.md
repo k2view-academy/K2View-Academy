@@ -144,10 +144,11 @@ TDM objects can be related to each other. When you change the selection, the win
 - Each related object is highlighted in the tree with the reason, for example *Related to Customer*. Click **Add** to select it, or **Ignore** to hide the suggestion. An ignored object stays ignored until you select it.
 - When a group or an object is collapsed, it shows how many related items it holds, for example *2 related items inside*.
 
-Examples:
+Example:
 
-- When a system is selected, the environments that include the system are suggested. Only the selected system is suggested under the environment's systems, not the whole environment.
-- When only some of the BE · LU links of a BE or system are selected, only the tasks of these links are suggested.
+![related object](images/export_import_related_objects.png)
+
+
 
 In the **Export** window, related objects are checked in the TDM database. In the **Import** window, they are checked only in the uploaded file, so an object that is not in the file cannot be added.
 
