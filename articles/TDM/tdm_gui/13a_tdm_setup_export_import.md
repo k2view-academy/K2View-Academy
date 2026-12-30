@@ -125,7 +125,7 @@ The result is displayed in a banner at the top of the window and inline next to 
 - The file and your selection are kept. Fix the errors (or change the selection) and click **Import** again.
 - Errors and warnings that apply to the whole export, rather than to a specific object, are listed in the banner.
 
-**Downloading the errors and warnings**
+**Downloading the errors and warnings** 
 
 When errors or warnings are found, click **Download errors**, **Download warnings** or **Download errors and warnings** in the banner. A CSV file named `tdm_import_issues_<yyyyMMdd_HHmmss>.csv` is downloaded. It contains:
 
