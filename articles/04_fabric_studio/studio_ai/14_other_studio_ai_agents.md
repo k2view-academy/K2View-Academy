@@ -120,6 +120,17 @@ These agents don't work on your project directly; they help you build and manage
 
 @CreateSkill helps you create well-structured skills (reusable instructions and domain knowledge for AI agents) in either the `.agents/skills` or `.prompts/skills` directory, with proper YAML frontmatter and markdown content. See [Skills and Slash Commands](11_skills_and_slash_commands.md) for the skill file format.
 
+@CreateSkill has two modes, selected in the chat input:
+
+- **Default Mode** - proposes the files as changes that you review, and then apply or reject.
+- **Agent Mode** - writes the files directly, without this review step.
+
+Note the following when you work with @CreateSkill:
+
+- **It can replace an existing skill.** If a skill with the same name exists in the target folder, its <code>SKILL.<span>md</span></code> is overwritten without a warning. Use Default Mode to review the change before you apply it: in the list of proposed changes, a new file is shown in green, and an existing file that will be changed in orange.
+- **It may not find skills under `.agents/`.** Its file search skips files that are listed in `.gitignore`, and the Studio AI Core Artifacts extension adds `.agents/` to that file. To edit such a skill, give its full path, for example <code>.agents/skills/my-skill/SKILL.<span>md</span></code>.
+- **It only knows the two folders above.** It may report that a skill in one of your [Skill Directories](11_skills_and_slash_commands.md#skill-directories) will not be discovered. To check, look for the skill in the **Skills & Slash Commands** category of AI Configuration.
+
 ### @Explore
 
 **Focus:** Codebase exploration.

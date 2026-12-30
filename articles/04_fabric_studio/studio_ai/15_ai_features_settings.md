@@ -208,11 +208,11 @@ These settings back the file-location behavior described in [Customizing Agent P
     <tr><td><code>taskContextStorageDirectory</code></td><td>Workspace-relative path for persisted task-context descriptions; confirmed as <code>.prompts/task-contexts</code> here. Empty means in-memory only. This is where @k2-assistant saves the plans it writes in Plan mode (see <a href="05_plan_first_development.md#plan-mode">Ask, Plan and Act Modes</a>).</td></tr>
     <tr><td><code>WorkspaceTemplateDirectories</code> / <code>WorkspaceTemplateFiles</code></td><td>Additional folders/files scanned for workspace-specific prompt templates, resolved by priority when IDs collide.</td></tr>
     <tr><td><code>TemplateExtensions</code></td><td>File extensions treated as prompt templates.</td></tr>
-    <tr><td><code>skills.skillDirectories</code></td><td>Confirmed: <code>.prompts/skills</code> and <code>.agents/skills</code> in the workspace, plus <code>.agents/skills</code> in the user's home directory, and the product's own skills folder, are <strong>always</strong> included. This setting adds further directories on top. Live value in this project: <code>&lt;workspace root&gt;/.agents/skills</code>.</td></tr>
+    <tr><td><code>skills.skillDirectories</code></td><td>Confirmed: <code>.prompts/skills</code> and <code>.agents/skills</code> in the workspace, plus <code>.agents/skills</code> in the user's home directory, and the product's own skills folder, are <strong>always</strong> included. This setting adds further directories on top; it is saved in the user settings, not in the project. The Studio AI Core Artifacts extension adds the project's <code>.agents/skills</code> to it. Live value in this project: <code>&lt;workspace root&gt;/.agents/skills</code>.</td></tr>
   </tbody>
 </table>
 
-Skills therefore resolve from both a workspace-level `.agents/skills` folder and a user-home-level `~/.agents/skills` folder, with workspace taking precedence. Custom agents do not follow this convention: they are read from the workspace only - see [Creating Custom Agents](09_creating_custom_agents.md#where-custom-agents-are-stored).
+Skills therefore resolve from both a workspace-level `.agents/skills` folder and a user-home-level `~/.agents/skills` folder, with workspace taking precedence. For the full order, see [Where Skills Are Stored](11_skills_and_slash_commands.md#where-skills-are-stored). Custom agents do not follow this convention: they are read from the workspace only - see [Creating Custom Agents](09_creating_custom_agents.md#where-custom-agents-are-stored).
 
 ## MCP, Notifications, Reasoning, Orchestrator
 

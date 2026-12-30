@@ -59,7 +59,7 @@ description: A Coder variant tuned for our Java coding standards
 
 The `name` and `description` fields appear in the AI Configuration panel and in the agent selector. They do not affect the agent's behavior; they are for identification only.
 
-The `agent.md` file of a custom agent has its own fields. See [Creating Custom Agents](09_creating_custom_agents.md#agent-definition-fields).
+The <code>agent.<span>md</span></code> file of a custom agent has its own fields. See [Creating Custom Agents](09_creating_custom_agents.md#agent-definition-fields).
 
 ## Prompt Fragments
 

@@ -94,7 +94,11 @@ To install it, either use the **Add the Studio AI core skills** step of the [wal
 
 1. Open the **Extensions** view (left activity bar) and search for **Studio AI Core Artifacts** under **K2 Exchange**.
 2. Click **Install**.
-3. This creates a `.agents/` folder in your workspace, with skills under `.agents/skills/` (each skill is a self-contained folder with a `SKILL.md` entry point).
+3. This creates a `.agents/` folder in your workspace, with skills under `.agents/skills/` (each skill is a self-contained folder with a <code>SKILL.<span>md</span></code> entry point).
+
+The extension also installs the **Studio AI Fabric Wiki** extension, which adds the Fabric reference material that the skills read, under `.fabric-wiki/`. Studio AI Core Artifacts does not require a specific version of it. Uninstalling Studio AI Core Artifacts does not uninstall Studio AI Fabric Wiki; uninstall it separately if you no longer need it.
+
+> The extensions add `.agents/` and `.fabric-wiki/` to the project's `.gitignore` file, so these folders are not committed to Git, and each team member needs to install the extension. The lines stay in `.gitignore` after you uninstall the extensions. This also affects skills and agents of your own that you create under `.agents/` - see [Skills and Git](11_skills_and_slash_commands.md#skills-and-git).
 
 > The extension provides an **Init Claude Skills** command, which imports the same skills for use with Claude Code instead of (or alongside) the Studio AI.
 
