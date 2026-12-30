@@ -156,7 +156,13 @@ When the verdict is not `passed`, the run's failure message lists what failed: t
 
 When a run completes, the Eval Editor switches to the **Evaluation** tab. The tab is available once the case has at least one run.
 
+*A case evaluated at step level:*
+
 ![Evaluation tab of a step-level case](images/eval_results_step_level.png)
+
+*A case evaluated at conversation level, with one criterion expanded:*
+
+![Evaluation tab of a conversation-level case](images/eval_results_conversation_level.png)
 
 At the top:
 

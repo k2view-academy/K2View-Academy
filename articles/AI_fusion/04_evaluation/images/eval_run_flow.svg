@@ -21,20 +21,20 @@
   <text x="612" y="184" font-size="11.5" fill="#5b6169">Not evaluated; after</text>
   <text x="612" y="200" font-size="11.5" fill="#5b6169">hooks still run</text>
   <rect x="200" y="224" width="380" height="56" rx="8" fill="none" stroke="#9aa0a6" stroke-width="1.25"/>
-  <text x="212" y="246" font-weight="600" fill="#1f2328">Replay the conversation</text>
-  <text x="212" y="264" font-size="11.5" fill="#5b6169">Each user turn runs through the agent on snapshot data</text>
+  <text x="212" y="246" font-weight="600" fill="#1f2328">Hold the conversation (on snapshot data, if saved)</text>
+  <text x="212" y="264" font-size="11.5" fill="#5b6169">Step: recorded user turns. Conversation: simulated user.</text>
   <rect x="24" y="320" width="360" height="92" rx="8" fill="none" stroke="#9aa0a6" stroke-width="1.25"/>
   <text x="36" y="342" font-weight="600" fill="#1f2328">Step level</text>
-  <text x="36" y="360" font-size="11.5" fill="#5b6169">LLM judge scores each answer 0-5 against the gold</text>
+  <text x="36" y="360" font-size="11.5" fill="#5b6169">LLM judge scores each answer 0-5 against the expected</text>
   <text x="36" y="376" font-size="11.5" fill="#5b6169">answer: Accuracy, Relevance, Clarity, Politeness, custom</text>
-  <text x="36" y="392" font-size="11.5" fill="#5b6169">+ Token Consumption, Response Time vs. baseline</text>
+  <text x="36" y="392" font-size="11.5" fill="#5b6169">Cost &amp; latency (optional): per answer vs. baseline</text>
   <text x="36" y="408" font-size="11.5" fill="#5b6169">Thresholds: Minimum, Average, Maximum</text>
   <rect x="400" y="320" width="356" height="92" rx="8" fill="none" stroke="#9aa0a6" stroke-width="1.25"/>
   <text x="412" y="342" font-weight="600" fill="#1f2328">Conversation level</text>
   <text x="412" y="360" font-size="11.5" fill="#5b6169">LLM judge checks each criterion against</text>
   <text x="412" y="376" font-size="11.5" fill="#5b6169">the whole conversation:</text>
-  <text x="412" y="392" font-size="11.5" fill="#5b6169">met / partial / missed, with cited turns</text>
-  <text x="412" y="408" font-size="11.5" fill="#5b6169">Passes only when every criterion is met</text>
+  <text x="412" y="392" font-size="11.5" fill="#5b6169">met / partial / missed. Passes only when all are met</text>
+  <text x="412" y="408" font-size="11.5" fill="#5b6169">Cost &amp; latency (optional): total vs. baseline</text>
   <rect x="200" y="444" width="380" height="48" rx="8" fill="#e8eefb" stroke="#2f6fdf" stroke-width="1.75"/>
   <text x="212" y="466" font-weight="600" fill="#1f2328">After hooks (always run)</text>
   <text x="212" y="484" font-size="11.5" fill="#5b6169">Check side effects, clean up. A failure fails the case.</text>
