@@ -32,9 +32,10 @@ The window displays the parameters in the following tabs:
 </tr>
 <tr>
 <td><strong>Data Generation &amp; Masking</strong></td>
-<td>AI-based and rule-based synthetic data generation parameters, and masking parameters.</td>
+<td>Synthetic data generation parameters, and masking parameters.</td>
 </tr>
 </table>
+
 
 Each parameter is displayed by its display name. Hover over the parameter's name to see its parameter name, and click the information icon to see its description.
 

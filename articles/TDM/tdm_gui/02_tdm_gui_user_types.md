@@ -24,7 +24,7 @@ Admins usually also define the [TDM implementation in Fabric](/articles/TDM/tdm_
 - Define [permission sets](10_environment_roles_tab.md) in each environment and define permissions per permission set.
 - View and download the [TDM reports](TDM_Dashboard_User_Guide.md).
 - Edit the [TDM general parameters](/articles/TDM/tdm_gui/13b_general_parameters_window.md) in the General Parameters window.
-- [Export and import the TDM setup](13a_tdm_setup_export_import.md). These activities are available to Admin users only.
+- [Export and import the TDM setup](13a_tdm_setup_export_import.md). 
 
 ## Owner 
 

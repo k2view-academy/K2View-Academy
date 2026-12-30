@@ -5,16 +5,16 @@
 A TDM implementation consists of two parts (see [TDM Implementation Flow](/articles/TDM/tdm_implementation/02_tdm_implementation_flow.md)):
 
 1. **Fabric implementation.** The LUs, flows and other Fabric objects. The Fabric implementation is done in Fabric Studio, is stored in Git, and must be deployed to Fabric before it can be used.
-2. **TDM setup.** The TDM definitions, such as business entities, systems, environments and tasks. The TDM setup is done in the TDM App and is stored in the TDM DB (PostgreSQL).
+2. **TDM setup.** The TDM definitions, such as business entities, systems, environments, general parameters and tasks. The TDM setup is done in the TDM App and is stored in the TDM database (PostgreSQL).
 
-TDM Export and Import handle the **TDM setup** only: the data stored in the TDM DB. The Fabric implementation is not exported or imported, and it must be deployed to Fabric in the target installation before the TDM setup is imported.
+TDM Export and Import handle the **TDM setup** only: the data stored in the TDM database. The Fabric implementation is not exported or imported, and it must be deployed to Fabric in the target installation before the TDM setup is imported.
 
-Starting with TDM 10.2, admin users can move the TDM setup from one TDM installation to another instead of re-creating it by hand in each TDM DB. The TDM setup is exported from the source TDM DB into a YAML file, and the file is then imported into any other TDM installation.
+Starting with TDM 10.2, admin users can move the TDM setup from one TDM installation to another instead of re-creating it by hand in each TDM database. The TDM setup is exported from the source TDM database into a YAML file, and the file is then imported into any other TDM installation.
 
-Two new windows are added to the TDM App under **Settings**:
+Two new windows are added to the TDM App under **Settings** and are available for Admin users:
 
 - **Settings > Export**: select TDM objects and export them to a file.
-- **Settings > Import**: upload an export file, review how each object compares with the target TDM DB, and import the selected objects.
+- **Settings > Import**: upload an export file, review how each object compares with the target TDM database, and import the selected objects.
 
 Typical uses:
 
@@ -33,8 +33,8 @@ The Export and Import windows show the TDM objects in a tree with six groups. Yo
     <tr><th>Group</th><th>Selectable parts</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Business Entities</strong></td><td>General data · Logical units (shown in the LU hierarchy; select specific LUs)</td></tr>
-    <tr><td><strong>Systems</strong></td><td>General data · Related BEs &amp; LUs (select specific BE · LU pairs)</td></tr>
+    <tr><td><strong>Business Entities</strong></td><td>General properties · Logical units (shown in the LU hierarchy; select specific LUs)</td></tr>
+    <tr><td><strong>Systems</strong></td><td>General properties · Related BEs &amp; LUs (select specific BE · LU pairs)</td></tr>
     <tr><td><strong>Environments</strong></td><td>General data · Permission sets · Environment owners · Environment Systems · Environment variables</td></tr>
     <tr><td><strong>Tasks</strong></td><td>Displayed in two lists: <strong>Task Groups</strong> (each with its tasks) and <strong>Tasks</strong> (tasks that do not belong to any task group). Tasks are exported with all their attributes and execution users.</td></tr>
     <tr><td><strong>Permission group mapping</strong></td><td>The mapping of Fabric roles to the Admin, Owner and Tester permission groups (a single object)</td></tr>
@@ -42,19 +42,20 @@ The Export and Import windows show the TDM objects in a tree with six groups. Yo
   </tbody>
 </table>
 
+
 Notes:
 
-- **General data is always required.** Selecting any part of an object automatically selects its General data, which is marked **Required** and cannot be cleared while other parts of the object are selected.
+- **General properties is always required for a selected object.** Selecting any part of an object automatically selects its General data, which is marked **Required** and cannot be cleared while other parts of the object are selected.
 - **A task that belongs to more than one task group** is displayed under each of its groups. Selecting it in one place selects it everywhere.
 - **BE LUs and system links are linked.** The *Customer › CRM* LU of a BE and the *Customer · CRM* link of a system are stored as the same record, so selecting one also includes the other. The tree shows this with an **Included with <object>** note.
 - **Only active objects are exported.** Inactive objects, such as deleted tasks, are not displayed in the Export window.
 - **The built-in Synthetic and AI environments are not exported.** These environments are created in each TDM installation.
-- **Some tasks are never exported.** Tasks that depend on data stored in the source installation's Fabric cannot be exported: tasks that load a selected entity version, use a stored subset, load a reference version, or have a table loaded from a stored version.
+- **Some tasks are never exported.** Tasks that depend on data stored in the source installation's Fabric cannot be exported: tasks that load a selected entity version, use a stored subset, or have a table loaded from a stored version.
 - **Objects are matched by name, not by ID.** Source IDs are not exported. Each record carries the names of its parent objects (for example, the BE name, environment name or task title), so the import matches existing records by name.
 
 ## Exporting the TDM Setup
 
-1. Go to **Settings > Export**. The window loads all the objects of the current TDM DB into the object tree.
+1. Go to **Settings > Export**. The window loads all the objects of the current TDM database into the object tree.
 2. In the **Name** field, keep the default export name or enter a new one (up to 200 characters). The default name is `tdm_export_<TDM version>`. In the file name, characters other than letters, digits, `_`, `.` and `-` are replaced with `_`.
 3. Optionally, enter a **Comment**. The comment is saved in the export file and displayed when the file is uploaded in the Import window.
 4. Select the objects to export:
@@ -72,11 +73,11 @@ Notes:
 ## Importing the TDM Setup
 
 1. Go to **Settings > Import**.
-2. Next to **Import file**, click **Browse…** and select an export file (`*.yaml`). The file is uploaded and compared with the TDM DB of the current installation.
 
-   The file is rejected, and an error is shown in the file area, when it is empty, when it is not a TDM setup export file, or when its TDM version does not match the current installation.
-   <!-- TODO: confirm the supported TDM versions of an imported file. The release notes say an export can be imported into the same or a later TDM version. -->
+2. Next to **Import file**, click **Browse…** and select an export file (`*.yaml`). The file is uploaded and compared with the TDM database of the current installation.
+
 3. Review the file summary displayed under the file name. It lists the objects in the file (for example, *2 BEs, 3 systems, permission group mapping*), the creation date, the user who created the export, the TDM version and the export comment.
+
 4. Review the comparison status of each object and sub-object:
 
    <table>
@@ -84,21 +85,27 @@ Notes:
        <tr><th>Status</th><th>Meaning</th></tr>
      </thead>
      <tbody>
-       <tr><td><strong>New</strong></td><td>The object does not exist in the TDM DB. It will be added.</td></tr>
-       <tr><td><strong>Differs</strong></td><td>The object exists in the TDM DB with different data. It will be overridden by the data in the file.</td></tr>
-       <tr><td><strong>Identical</strong></td><td>The object exists in the TDM DB with the same data. No change.</td></tr>
+       <tr><td><strong>New</strong></td><td>The object does not exist in the TDM database. It will be added.</td></tr>
+       <tr><td><strong>Different</strong></td><td>The object exists in the TDM database with different data. It will be overridden by the data in the file.</td></tr>
+       <tr><td><strong>Identical</strong></td><td>The object exists in the TDM database with the same data. No change.</td></tr>
      </tbody>
    </table>
 
+
    The status legend above the tree also shows how many objects have each status.
+
 5. Select the objects to import. Nothing is selected after a file is uploaded. You can:
    - Check objects, sub-objects or groups in the tree, or check **Select all**.
-   - Check **New** or **Differs** in the status legend to select all the objects with that status at once.
+   - Check **New** or **Different** in the status legend to select all the objects with that status at once.
    - Review the related objects (see [Related Objects](#related-objects)). In the Import window, related objects are checked only inside the uploaded file.
-6. Check the impact summary in the footer, for example *2 to add · 1 to override · 3 identical*. Objects that already exist in the TDM DB are overridden with the data in the file.
-7. Click **Import**. TDM validates the selected objects and then writes them to the TDM DB.
 
-> **Important:** Import adds new records and updates existing ones. It never deletes records from the TDM DB, even when they are missing from the file.
+6. Check the impact summary in the footer, for example *2 to add · 1 to override · 3 identical*. Objects that already exist in the TDM database are overridden with the data in the file:
+
+   ![import](images/import_window_example.png)
+
+7. Click **Import**. TDM validates the selected objects and then writes them to the TDM database.
+
+> **Important:** Import adds new records and updates existing ones. It never deletes records from the TDM database, even when they are missing from the file.
 
 ### Import Results
 
@@ -112,7 +119,7 @@ The result is displayed in a banner at the top of the window and inline next to 
 
 **Failure**
 
-- If any validation fails, or any record fails to be written, the whole import is rolled back and **nothing** is written to the TDM DB.
+- If any validation fails, or any record fails to be written, the whole import is rolled back and **nothing** is written to the TDM database.
 - The banner shows *Import failed with errors* and how many of the selected objects failed, for example *1 of 5 objects failed*.
 - Each failing object or sub-object is marked **Failed** and its error is shown next to it. Parent rows show a roll-up, for example *2 sub-objects failed. See below*, so you can find the errors in a collapsed tree.
 - Selected objects that did not fail are marked **Not imported**.
@@ -128,7 +135,7 @@ When errors or warnings are found, click **Download errors**, **Download warning
 
 ### Import Validations
 
-Before any data is written, the import validates that the imported data is aligned with the current data in the TDM DB and with the TDM implementation deployed to Fabric. If any validation fails, nothing is imported and the errors are shown in the window.
+Before any data is written, the import validates that the imported data is aligned with the current data in the TDM database and with the TDM implementation deployed to Fabric. If any validation fails, nothing is imported and the errors are shown in the window.
 
 ## Related Objects
 
@@ -143,19 +150,25 @@ Examples:
 - When a system is selected, the environments that include the system are suggested. Only the selected system is suggested under the environment's systems, not the whole environment.
 - When only some of the BE · LU links of a BE or system are selected, only the tasks of these links are suggested.
 
-In the **Export** window, related objects are checked in the TDM DB. In the **Import** window, they are checked only in the uploaded file, so an object that is not in the file cannot be added.
+In the **Export** window, related objects are checked in the TDM database. In the **Import** window, they are checked only in the uploaded file, so an object that is not in the file cannot be added.
 
 ## Logging
 
-Export and import activities are logged in the TDM DB with the TDM version and the list of included objects. Each export is stored as an instance of the [TDM_SetupExport LU](/articles/TDM/tdm_implementation/04_fabric_tdm_library.md#tdm_setupexport-lu), together with its metadata: the export name, file name, creation date, exported objects, user and comment. An uploaded import file is also stored as an instance of this LU, and the instance is kept when the import fails.
+Export and import activities are logged in the TDM database with the TDM version and the list of included objects. Each export is stored as an instance of the [TDM_SetupExport LU](/articles/TDM/tdm_implementation/04_fabric_tdm_library.md#tdm_setupexport-lu), together with its metadata: the export name, file name, creation date, exported objects, user and comment. An uploaded import file is also stored as an instance of this LU, and the instance is kept when the import fails.
 
 ## Limitations
 
 - Only admin users can export and import the TDM setup.
+
 - Only `.yaml` export files can be imported.
-- Import does not delete records that exist in the TDM DB but are missing from the file.
-- A file whose TDM version does not match the current installation is rejected when it is uploaded.
+
+- Import does not delete records that exist in the TDM database but are missing from the file.
+
+- A file whose TDM version is later than the target TDM, cannot be imported into the target TDM installation. 
+
 - Tasks that depend on data stored in Fabric (a selected entity version, a stored subset, a reference version, or a table loaded from a stored version) are not exported.
+
+  
 
 
 [![Previous](/articles/images/Previous.png)](13_reserved_entities_window.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](13b_general_parameters_window.md)
