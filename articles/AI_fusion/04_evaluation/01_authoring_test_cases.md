@@ -1,6 +1,6 @@
 # Authoring Test Cases
 
-A test case is a recorded conversation with your agent that you want to keep answering correctly. Every AI Fusion test case starts from a **real run of the agent**: you hold the conversation (or let Studio AI hold it), check the answers, adjust any answer that is not what you expect, and save it. This article describes where test cases are stored, the four ways to create them in AI Fusion Studio, how to choose the evaluation levels of a case, and how to attach run hooks to it.
+A test case is a recorded conversation with your agent that you want to keep answering correctly. Every AI Fusion test case starts from a **real run of the agent**: you hold the conversation (or let Studio AI hold it), check the answers, adjust any answer that is not what you expect, and save it. This article describes where test cases are stored, the four ways to create them in AI Fusion Studio, how to choose the evaluation level of a case, and how to attach run hooks to it.
 
 
 
@@ -66,7 +66,7 @@ Each row of the file is one test case. You normally never edit these files by ha
 </tr>
 <tr>
 <td><code>eval_mode</code></td>
-<td>The evaluation levels of the case: <code>step</code>, <code>conversation</code> or <code>both</code>. An empty cell (suites written before AI Fusion 3.0.9) means <code>step</code>. Studio always writes the value explicitly, so older files gain <code>step</code> cells the next time Studio saves them.</td>
+<td>The evaluation level of the case: <code>step</code> or <code>conversation</code>. From AI Fusion 3.1.1, <code>both</code>, which earlier versions allowed, is treated as <code>step</code>. An empty cell (suites written before AI Fusion 3.0.9) means <code>step</code>. Studio always writes the value explicitly, so older files gain <code>step</code> cells the next time Studio saves them.</td>
 </tr>
 <tr>
 <td><code>conv_criteria</code></td>
@@ -80,12 +80,16 @@ Each row of the file is one test case. You normally never edit these files by ha
 <td><code>after_hooks</code></td>
 <td>JSON array of the Broadway flows to run after the evaluation, in run order. Empty when there are none.</td>
 </tr>
+<tr>
+<td><code>conv_goal</code></td>
+<td>JSON object with the case's simulation script, written by Studio. Used at conversation level only. See <a href="#the-simulated-user">The Simulated User</a>.</td>
+</tr>
 </tbody>
 </table>
 
-The last four columns require AI Fusion 3.0.9 and AI Fusion Studio 1.0.2. Older suite files, without these columns, still open and run as step-level cases without hooks.
+The `eval_mode`, `conv_criteria`, `before_hooks` and `after_hooks` columns require AI Fusion 3.0.9 and AI Fusion Studio 1.0.2, and `conv_goal` requires version 3.1.1 of both. Older suite files, without these columns, still open and run as step-level cases without hooks.
 
-A case can be **single-turn** (one question, one answer) or **multi-turn**. In a multi-turn case, every `user` message is replayed in order within the same conversation, so the case also tests whether the agent keeps context across turns.
+A case can be **single-turn** (one question, one answer) or **multi-turn**. In a multi-turn case, the turns run in order within the same conversation, so the case also tests whether the agent keeps context across turns.
 
 > **Suites are read from the deployed LU.** The evaluation runtime reads the copy of the suites that was deployed with the LU, not the files in your workspace. Studio takes care of this: it soft-deploys the agent's LU after every change it makes to a suite and before every run. If you change a CSV outside Studio (for example, by pulling from Git), deploy the LU before running.
 
@@ -97,7 +101,7 @@ A case can be **single-turn** (one question, one answer) or **multi-turn**. In a
 
 In the **AI Explorer**, expand an agent and its **Evals** folder. Each suite is shown as a node, and its test cases are listed under it.
 
-To create a suite, right-click the agent (or its **Evals** folder) and select **New Eval Suite...**. Enter a name; Studio creates the CSV with one test case named "New test" and opens it in the Eval Editor. Like every case created in Studio, it starts at conversation level with no criteria — see [Choosing the Evaluation Levels](#choosing-the-evaluation-levels).
+To create a suite, right-click the agent (or its **Evals** folder) and select **New Eval Suite...**. Enter a name; Studio creates the CSV with one test case named "New test" and opens it in the Eval Editor. Like every case created in Studio, it starts at conversation level with no criteria — see [Choosing the Evaluation Level](#choosing-the-evaluation-level).
 
 Right-click a **suite** to:
 
@@ -182,7 +186,7 @@ Use this method when you want to design a specific scenario from scratch.
 ![Properties panel with the General section expanded](images/eval_properties_general.png)
 
 5. In the same section, select **Save with Snap** if the agent reads business data and you want every run to replay on the data as it is now. This choice is only available before the first upload. See [Data Snapshots and Production Import](/articles/AI_fusion/04_evaluation/04_snapshots_and_production_import.md).
-6. Choose the evaluation levels and configure them: add criteria under **Conversation level evaluation** and, if you also want each answer scored against its expected answer, turn on **Step level evaluation** and adjust its dimensions and thresholds or keep the defaults. See [Choosing the Evaluation Levels](#choosing-the-evaluation-levels) and [Quality Criteria and Thresholds](/articles/AI_fusion/04_evaluation/02_quality_criteria.md).
+6. Choose the evaluation level and configure it: add criteria under **Conversation level evaluation** or, if you want each answer scored against its expected answer, turn on **Step level evaluation** and adjust its dimensions and thresholds or keep the defaults. See [Choosing the Evaluation Level](#choosing-the-evaluation-level) and [Quality Criteria and Thresholds](/articles/AI_fusion/04_evaluation/02_quality_criteria.md).
 7. Optionally, add flows under **Run hooks**. See [Run Hooks](#run-hooks).
 8. Click **Upload Artifacts**. This stores the conversation's session as the case's baseline and, with **Save with Snap**, captures the data snapshot. **Edit** and **Run Evaluation** become available only after the first upload.
 
@@ -198,9 +202,10 @@ Use this method when you find an interesting conversation while testing the agen
 2. Click **Save as test case**.
 3. In the dialog, enter a **Test case name**, choose an existing **Suite** or type a new suite name (a new suite file is created), and optionally add a **Description**.
 4. Select **Save with Snap** to capture the business data the conversation used.
-5. Click **Save**. The case is added with the default dimensions and thresholds of the agent, and the agent's answers are stored as the expected answers.
+5. Under **Evaluation mode**, choose **Conversation** (the default) or **Step** (AI Fusion Studio 3.1.1).
+6. Click **Save**. The case is added with the default dimensions and thresholds of the agent, and the agent's answers are stored as the expected answers.
 
-The new case starts at **conversation level only, with no criteria**. Until you add criteria, its conversation level fails with the note "No conversation criteria defined for this case. Add at least one criterion." Open the case from the AI Explorer, add criteria (or click **Ask AI**), and turn on **Step level evaluation** if you also want the stored answers used as expected answers. See [Choosing the Evaluation Levels](#choosing-the-evaluation-levels).
+A case saved in **Conversation** mode has **no criteria** yet, and fails until you add them. Open the case from the AI Explorer and add criteria (or click **Ask AI**). Studio writes the case's simulation script in the background; see [The Simulated User](#the-simulated-user). A case saved in **Step** mode uses the stored answers as the expected answers. See [Choosing the Evaluation Level](#choosing-the-evaluation-level).
 
 
 
@@ -217,7 +222,7 @@ The Agent Builder in Studio AI can build a suite for you from a list of business
 - It asks you for the business questions (or proposes them from the agent's domains) and for the customer IDs (or other instance IDs) to use. It never invents IDs.
 - It groups cases into one suite per business domain and gives each case a unique name.
 - It can build **multi-turn** cases. Studio AI plays the customer, decides each follow-up from the agent's actual answer, and stops when the goal is met or a turn limit is reached (10 user/agent pairs by default). You can ask for a specific persona (for example, an impatient customer) to set the tone of the questions.
-- Every generated case is saved with a snapshot and with the agent's default dimensions and thresholds, at **step level**: the captured answers are the expected answers. You can add conversation criteria to a generated case afterwards. If the agent asks a clarifying question, Studio AI answers it and continues the conversation rather than saving the question as an answer.
+- Every generated case is saved with a snapshot and with the agent's default dimensions and thresholds, at **step level**: the captured answers are the expected answers. You can switch a generated case to conversation level and add criteria afterwards. If the agent asks a clarifying question, Studio AI answers it and continues the conversation rather than saving the question as an answer.
 
 For an entity-scoped agent, the agent needs a working `step_start` hook that loads the entity with the `GetWithSnap` actor; otherwise the agent has no customer data and the snapshots are empty. The Agent Builder checks this and offers to fix the hook first.
 
@@ -229,7 +234,7 @@ Review generated cases like any other: an answer captured from the agent is a ba
 
 ## Editing Expected Answers
 
-At step level, the assistant answers in a case's transcript are what the judge compares new answers with. They are not used at conversation level. When a recorded answer is wrong or incomplete, correct it so the case describes what the agent *should* say.
+At step level, the assistant answers in a case's transcript are what the judge compares new answers with. They are not scored at conversation level. When a recorded answer is wrong or incomplete, correct it so the case describes what the agent *should* say.
 
 ![Eval Editor in edit mode](images/eval_edit_mode.png)
 
@@ -241,13 +246,13 @@ At step level, the assistant answers in a case's transcript are what the judge c
 4. Click **Upload Artifacts** to store the edited case. Studio gives the edited case a new session ID with its own copy of the snapshots.
 5. Save the suite.
 
-Editing the user questions changes what is replayed; editing the assistant answers changes what is expected. Write expected answers that describe the required content, not exact wording — see [Evaluation Best Practices](/articles/AI_fusion/04_evaluation/05_best_practices.md).
+Editing the user questions changes what is replayed; editing the assistant answers changes what is expected. At conversation level, any change to the transcript makes Studio write a new simulation script before the next run. Write expected answers that describe the required content, not exact wording — see [Evaluation Best Practices](/articles/AI_fusion/04_evaluation/05_best_practices.md).
 
 
 
-## Choosing the Evaluation Levels
+## Choosing the Evaluation Level
 
-A case can be judged on two levels. Each level has its own section in the **Properties** panel, with an on/off toggle in the section header:
+A case is judged on one of two levels. Each level has its own section in the **Properties** panel, with an on/off toggle in the section header. A third section, **Cost & latency evaluation**, can be used with either level:
 
 <table>
 <tbody>
@@ -259,21 +264,26 @@ A case can be judged on two levels. Each level has its own section in the **Prop
 <tr>
 <td><strong>Step level evaluation</strong></td>
 <td>Each answer, against the expected answer of its turn ("Each step is scored against its gold answer").</td>
-<td><strong>Default Threshold</strong>, <strong>Dimensions</strong> and their thresholds, including Token Consumption and Response Time. See <a href="/articles/AI_fusion/04_evaluation/02_quality_criteria.md">Quality Criteria and Thresholds</a>.</td>
+<td><strong>Default Threshold</strong>, <strong>Dimensions</strong> and their thresholds. See <a href="/articles/AI_fusion/04_evaluation/02_quality_criteria.md">Quality Criteria and Thresholds</a>.</td>
 </tr>
 <tr>
 <td><strong>Conversation level evaluation</strong></td>
 <td>The whole conversation, against criteria ("Each criterion is checked against the whole conversation: met, partial or missed").</td>
 <td>The <strong>Criteria</strong> list. See <a href="/articles/AI_fusion/04_evaluation/02_quality_criteria.md#conversation-criteria">Conversation Criteria</a>.</td>
 </tr>
+<tr>
+<td><strong>Cost &amp; latency evaluation</strong></td>
+<td>Tokens and time compared with the baseline: per answer at step level, or for the whole conversation at conversation level.</td>
+<td>Thresholds for <strong>Token Consumption</strong> and <strong>Response Time</strong>. See <a href="/articles/AI_fusion/04_evaluation/02_quality_criteria.md#performance-dimensions">Performance Dimensions</a>.</td>
+</tr>
 </tbody>
 </table>
 
-Turn on one level or both. At least one level must stay on: if you try to switch off the only level that is on, Studio shows "At least one evaluation level must stay on. Turn the other level on first to switch this one off." A section that is off is faded and shows **Off** as its summary. When the conversation level is on, its summary shows the number of criteria, for example **3 criteria**.
+Exactly one level is on. Switching one level on, or the active one off, switches to the other, opens its section and collapses the previous one. A section that is off is faded and shows **Off** as its summary. When the conversation level is on, its summary shows the number of criteria, for example **3 criteria**.
 
-![Properties panel: the notice shown when switching off the only evaluation level that is on](images/eval_level_toggle_locked.png)
+> **Upgrading to 3.1.1:** earlier versions could evaluate a case on both levels. Such cases now run at step level only. Their criteria are kept in the suite file, but they are not checked. To check both, duplicate the case and use one copy per level.
 
-Which level a case starts with depends on how it was created:
+The level a case starts with depends on how it was created:
 
 <table>
 <tbody>
@@ -282,23 +292,40 @@ Which level a case starts with depends on how it was created:
 <td><strong>Starts at</strong></td>
 </tr>
 <tr>
-<td><strong>New Eval Suite...</strong>, <strong>New Test...</strong>, or <strong>Save as test case</strong> in Preview (including imported conversations)</td>
-<td>Conversation level only, with no criteria.</td>
+<td><strong>New Eval Suite...</strong>, <strong>New Test...</strong></td>
+<td>Conversation level, with no criteria.</td>
+</tr>
+<tr>
+<td><strong>Save as test case</strong> in Preview (including imported conversations)</td>
+<td>The level chosen in the dialog. The default is conversation level, with no criteria.</td>
 </tr>
 <tr>
 <td>Studio AI test generation</td>
-<td>Step level only.</td>
+<td>Step level.</td>
 </tr>
 <tr>
 <td>A suite written before AI Fusion 3.0.9 (empty <code>eval_mode</code>)</td>
-<td>Step level only.</td>
+<td>Step level.</td>
 </tr>
 </tbody>
 </table>
 
-There are no default criteria. While the conversation level is on and the case has no criteria, the criteria list shows the error "Add at least one criterion to evaluate at conversation level." The case can still be saved and run, but its conversation level fails.
+There are no default criteria. While the conversation level is on and the case has no criteria, the criteria list shows the error "Add at least one criterion to evaluate at conversation level." The case can still be saved, but running it fails with an evaluation error, without calling the agent.
 
-Use both levels when you can. The conversation level checks that the conversation reached its goal, whatever path the agent took; the step level checks each answer in detail, and it is the only level that checks token consumption and response time.
+Use the conversation level to check that the conversation reached its goal, whatever path the agent took, and the step level to check each answer in detail. See [Choose the Right Evaluation Level](/articles/AI_fusion/04_evaluation/05_best_practices.md#choose-the-right-evaluation-level).
+
+### The Simulated User
+
+From AI Fusion 3.1.1, a conversation-level case is not a replay of the recorded questions. The first message is the recorded one; after it, an LLM plays the user. It reads the agent's actual answers, answers the agent's clarifying questions, and follows up until its goals are reached.
+
+What the simulated user wants comes from the case's **simulation script**: the user's context and goals, taken from the recorded conversation. Studio writes it for you:
+
+- in the background, when you save a chat as a conversation-level case;
+- before a run, for each conversation-level case that has no script, for example after you edited its transcript.
+
+The conversation ends when no goal is left to pursue. To keep it from going on forever, the simulated user sends at most the recorded number of user messages plus 20%, rounded up. For each goal, it sends at most one message more than the recorded conversation needed (and at least two).
+
+A case without a script fails when it runs. Runs started outside Studio don't write scripts, so before you run a conversation-level case [from CI/CD](/articles/AI_fusion/04_evaluation/03_running_and_results.md#optional-running-from-cicd-or-another-job), make sure it has a script: run it once in Studio, save and deploy the suite.
 
 ### Adding Criteria
 

@@ -5,6 +5,7 @@ Release notes of the **aifusion** extension, versions 3.x. The newest version is
 For compatibility with Fabric and with the other AI Fusion extensions, see [AI Versions](/articles/Product_Versions/AI_versions.md).
 
 <ul>
+<li><a href="#v3.1.1">3.1.1</a> — December 28, 2026</li>
 <li><a href="#v3.1.0">3.1.0</a> — December 20, 2026</li>
 <li><a href="#v3.0.12">3.0.12</a> — December 16, 2026</li>
 <li><a href="#v3.0.11">3.0.11</a> — November 29, 2026</li>
@@ -16,6 +17,52 @@ For compatibility with Fabric and with the other AI Fusion extensions, see [AI V
 <li><a href="#v3.0.4">3.0.4</a> — August 18, 2026</li>
 <li><a href="#v3.0.0">3.0.0</a> — August 2026</li>
 </ul>
+
+
+
+<a id="v3.1.1"></a>
+## Version 3.1.1
+
+**Released:** December 28, 2026 · **Minimum Fabric version:** 8.5.5
+
+### Upgrading
+
+1. Install AI Fusion 3.1.1.
+2. Redeploy the `aifusion` Data Product and its web files, and `k2_ws`. The deploy adds the average time to first token to the insights database.
+3. Agent developers: install [AI Fusion Studio 3.1.1](/articles/AI_fusion/release_notes/aifusion_studio.md#v3.1.1).
+4. Remove `?persistSession=off` from chat URLs (see Breaking Changes).
+5. Review test cases that were evaluated on both levels (see Breaking Changes).
+6. To show the new **Avg. Time to First Token** box for an existing agent, add it to the agent's `Observation/widgets.yaml`. See [Agent Scope](/articles/AI_fusion/05_observation/01_observation_dashboard.md#agent-scope).
+
+### Chat Sessions
+
+- **The chat survives reloads and follows the user across tabs.** A conversation is kept in the browser for 8 hours. Reopening the page, or switching back to the same customer, brings it back with its widgets and feedback, and tabs open on the same chat stay in step. On by default; each chat client can turn it off.
+- **New conversation button** in the chat's top corner, for chats embedded without a header. Off by default.
+- **Add context the user didn't type**, such as the current page, product or language, to every message. The user still sees only what they typed.
+- **Fixed:** a chat opened for one customer could continue another customer's conversation.
+- **Fixed:** a failed history load no longer blanks the chat, and messages sent from two tabs at once no longer get mixed up.
+
+See [Keeping the Conversation](/articles/AI_fusion/02_agents/13_chat_clients.md#keeping-the-conversation) and [Adding Context to Every Message](/articles/AI_fusion/02_agents/13_chat_clients.md#adding-context-to-every-message).
+
+### Evaluation
+
+- **Simulated user.** A conversation-level test case now runs against a simulated user that pursues the goals of the recorded conversation and reacts to what the agent actually answers, instead of repeating the recorded questions. See [The Simulated User](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#the-simulated-user).
+- **Cost and latency of the whole conversation.** Conversation-level cases can now also check total tokens and time against the recorded conversation. See [Performance Dimensions](/articles/AI_fusion/04_evaluation/02_quality_criteria.md#performance-dimensions).
+
+### Trace and Observation
+
+- **Time to first token** shows how quickly the agent starts to answer: per step in the trace, as an **Avg. Time to First Token** box in the Observation dashboard, and as a sortable **Avg First Token** column in the conversations table. Chats analyzed before this version have no value. See [Observation Dashboard](/articles/AI_fusion/05_observation/01_observation_dashboard.md).
+
+### Widgets and Chat
+
+- **Turn an agent's widgets off and keep the list**, with `widgets_enabled: false` in `agent.yaml`. See [Giving an Agent Widgets](/articles/AI_fusion/02_agents/12_widgets.md#giving-an-agent-widgets).
+- **Hidden requests don't name the chat.** A message the user didn't type, such as an opening request, is never used as the chat's name.
+- **Fixed:** an embedded chat whose client has no text for a label now shows the chat's own text.
+
+### Breaking Changes
+
+- **The `?persistSession=off` URL parameter is removed.** To not keep conversations, set `features.persistSession: false` in the client's `ui.jsonc`.
+- **A test case is evaluated on one level**, step or conversation. A case that was set to both levels now runs at step level only. To keep checking its conversation criteria, switch it to conversation level, or duplicate it and use one copy per level.
 
 
 

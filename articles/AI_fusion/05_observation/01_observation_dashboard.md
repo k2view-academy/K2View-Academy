@@ -119,6 +119,11 @@ With **All Agents** selected, the dashboard shows the overall widgets defined in
 <td>Mean response time per turn, in seconds</td>
 </tr>
 <tr>
+<td><strong>Avg. Time to First Token</strong></td>
+<td>box</td>
+<td>How long the agent takes, on average, to start streaming its answer, in seconds. AI Fusion 3.1.1 and later</td>
+</tr>
+<tr>
 <td><strong>User Sentiment</strong></td>
 <td>pie</td>
 <td>Sentiment tags grouped into Positive, Neutral and Negative</td>
@@ -162,7 +167,24 @@ When you select an agent, the dashboard shows **only** the widgets defined in th
 
 Agent widgets read the agent's sessions only. A widget whose query reads neither the agent's sessions placeholder nor the `ACTVSESSION` table (for example, a query over `INSIGHTS` alone) cannot be limited to the agent: its card is marked **Not filtered to this agent** and shows data for all agents. See [Configuring Observation](/articles/AI_fusion/05_observation/03_configuring_observation.md#agent-dashboard-widgets-widgetsyaml) for how to write agent widgets.
 
-A new agent created in AI Fusion Studio comes with a starter `widgets.yaml` that includes the header summary, four number cards (**Avg. Resolution Rate**, **Avg. Tokens/Conversation**, **Avg. Steps/Conversation**, **Avg. Response Time**), **Top Conversation Topics**, **Token Consumption** and an **Escalation Rate** card. The banking sample agent (`customer_bank/AI/Agents/banking`) shows the header summary (adding **Follow-ups** and **At Risk**), the four number cards, **Top Conversation Topics**, **Conversation Volume Over Time**, **Urgency Level**, **Upsell Opportunity**, **Resolution Pathway** and **Token Consumption**.
+A new agent created in AI Fusion Studio comes with a starter `widgets.yaml` that includes the header summary, five number cards (**Avg. Resolution Rate**, **Avg. Tokens/Conversation**, **Avg. Steps/Conversation**, **Avg. Response Time** and, from 3.1.1, **Avg. Time to First Token**), **Top Conversation Topics**, **Token Consumption** and an **Escalation Rate** card. The banking sample agent (`customer_bank/AI/Agents/banking`) shows the header summary (adding **Follow-ups** and **At Risk**), the same number cards, **Top Conversation Topics**, **Conversation Volume Over Time**, **Urgency Level**, **Upsell Opportunity**, **Resolution Pathway** and **Token Consumption**.
+
+To add the **Avg. Time to First Token** box to an agent created before 3.1.1, add this widget to its `Observation/widgets.yaml` and deploy the Data Product:
+
+```yaml
+  - id: avgTimeToFirstToken
+    title: Avg. Time to First Token
+    type: box
+    x_key: date
+    series:
+      - { name: "Avg. Time to First Token", dataKey: avg_time_to_first_token }
+    display: true
+    sql:
+      sqlite: |
+        SELECT ROUND(AVG(AVG_TIME_TO_FIRST_TOKEN) / 1000.0, 2) || ' sec' AS avg_time_to_first_token FROM ${sessions} ACTVSESSION WHERE AVG_TIME_TO_FIRST_TOKEN IS NOT NULL AND LAST_MODIFIED_DATE >= DATE('now', '-${days} days');
+      postgres: |
+        SELECT ROUND((AVG(AVG_TIME_TO_FIRST_TOKEN) / 1000.0)::numeric, 2)::text || ' sec' AS avg_time_to_first_token FROM ${sessions} ACTVSESSION WHERE AVG_TIME_TO_FIRST_TOKEN IS NOT NULL AND LAST_MODIFIED_DATE >= (now() - INTERVAL '${days} days')::date;
+```
 
 ![Dashboard scoped to banking](images/observation_dashboard_banking.png)
 
@@ -210,6 +232,10 @@ The **Conversation Details** table lists the sessions created in the selected pe
 <td>Mean response time per turn in this session, in seconds</td>
 </tr>
 <tr>
+<td><strong>Avg First Token</strong></td>
+<td>Mean time to first token per turn in this session. Turns whose answer was not streamed are left out, and sessions analyzed before AI Fusion 3.1.1 have no value. AI Fusion 3.1.1 and later</td>
+</tr>
+<tr>
 <td><strong>Submitted By</strong></td>
 <td>The user who ran the session</td>
 </tr>
@@ -228,7 +254,7 @@ The **Conversation Details** table lists the sessions created in the selected pe
 </tbody>
 </table>
 
-Topics, Resolution, Risk, Avg Response, Feedback and Summary are filled in by the analysis process. Feedback counters reflect the feedback that existed when the session was last analyzed.
+Topics, Resolution, Risk, Avg Response, Avg First Token, Feedback and Summary are filled in by the analysis process. Feedback counters reflect the feedback that existed when the session was last analyzed.
 
 ### Filters
 

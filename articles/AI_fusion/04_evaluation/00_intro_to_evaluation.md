@@ -1,6 +1,6 @@
 # Introduction to Evaluation
 
-AI Fusion Evaluation lets you test an agent the way a customer uses it: you replay realistic conversations against the agent, and an LLM judge checks the result — answer by answer against the answers you expect, over the whole conversation against criteria you write, or both. The results are checked against pass/fail rules, and optional Broadway flows can run before and after each test to prepare data, verify what the agent did and clean up. Run the same tests after every prompt, model, tool or data change and you know immediately whether quality went up or down.
+AI Fusion Evaluation lets you test an agent the way a customer uses it: you replay realistic conversations against the agent, and an LLM judge checks the result — answer by answer against the answers you expect, or over the whole conversation against criteria you write. The results are checked against pass/fail rules, and optional Broadway flows can run before and after each test to prepare data, verify what the agent did and clean up. Run the same tests after every prompt, model, tool or data change and you know immediately whether quality went up or down.
 
 > **Note:** The examples and screenshots in this section use the banking demo (`customer_bank` › `banking`). See [About the Examples](/articles/AI_fusion/01_overview.md#about-the-examples-in-this-documentation).
 
@@ -38,11 +38,11 @@ AI Fusion Evaluation addresses this by judging **meaning and quality**, not word
 
 ![AI Explorer and the Eval Editor](images/eval_overview_explorer_editor.png)
 
-1. **Author test cases.** A test case is a conversation with the agent: the user's questions, the agent inputs (for example, the customer ID) and what makes the conversation correct — the answers you expect for each turn (the ground truth, used at step level), the criteria the whole conversation must meet (used at conversation level), or both. A case can also list Broadway flows to run before and after it. You create cases by chatting with the agent in Studio, by saving a Preview conversation, by importing a production conversation, or by asking Studio AI to generate them.
+1. **Author test cases.** A test case is a conversation with the agent: the user's questions, the agent inputs (for example, the customer ID) and what makes the conversation correct — the answers you expect for each turn (the ground truth, used at step level) or the criteria the whole conversation must meet (used at conversation level). A case can also list Broadway flows to run before and after it. You create cases by chatting with the agent in Studio, by saving a Preview conversation, by importing a production conversation, or by asking Studio AI to generate them.
 2. **Capture the data.** When a case is saved, AI Fusion records the agent session as a baseline and, optionally, a snapshot of the business data the agent read. Every later run replays the conversation on that same data.
-3. **Run.** The case's before hooks run first (if any). Then the run replays each user turn of the case through the current version of the agent.
-4. **Judge.** At **step level**, an LLM judge compares each new answer with the expected answer and scores it on every quality dimension (for example, Accuracy and Clarity), with a one-sentence explanation per score; token consumption and response time are compared with the baseline session. At **conversation level**, an LLM judge reads the whole conversation and marks each criterion **met**, **partial** or **missed**, citing the turns it relied on.
-5. **Decide pass/fail.** The case's after hooks run (always), and the verdict is computed. A case passes only when every enabled level passes — every step threshold is met and every conversation criterion is met — and no hook failed. If a before hook fails, the conversation is not run and the case is **not evaluated**.
+3. **Run.** The case's before hooks run first (if any). Then the case runs through the current version of the agent: at step level each user turn is replayed, and at conversation level a simulated user holds the conversation (AI Fusion 3.1.1).
+4. **Judge.** At **step level**, an LLM judge compares each new answer with the expected answer and scores it on every quality dimension (for example, Accuracy and Clarity), with a one-sentence explanation per score. At **conversation level**, an LLM judge reads the whole conversation and marks each criterion **met**, **partial** or **missed**, citing the turns it relied on. At either level, token consumption and response time can be compared with the baseline session.
+5. **Decide pass/fail.** The case's after hooks run (always), and the verdict is computed. A case passes only when its evaluation level passes (every step threshold, or every conversation criterion, is met), its cost and latency thresholds are met, and no hook failed. If a before hook fails, the conversation is not run and the case is **not evaluated**.
 6. **Review and improve.** You read the per-answer scores and explanations, fix the agent (or the test), and run again.
 
 
@@ -57,7 +57,7 @@ AI Fusion Evaluation addresses this by judging **meaning and quality**, not word
 </tr>
 <tr>
 <td><strong>Test case</strong></td>
-<td>One conversation scenario: one or more user turns, the agent inputs, the expected answer for each turn and/or the conversation criteria, the step-level dimensions and thresholds, and optional run hooks.</td>
+<td>One conversation scenario: one or more user turns, the agent inputs, the expected answer for each turn or the conversation criteria, the step-level dimensions and thresholds, and optional run hooks.</td>
 </tr>
 <tr>
 <td><strong>Eval suite</strong></td>
@@ -69,7 +69,7 @@ AI Fusion Evaluation addresses this by judging **meaning and quality**, not word
 </tr>
 <tr>
 <td><strong>Evaluation level</strong></td>
-<td>How a case is judged: <strong>step level</strong> (each answer against its expected answer), <strong>conversation level</strong> (the whole conversation against criteria), or both. Each level has its own toggle in the Eval Editor.</td>
+<td>How a case is judged: <strong>step level</strong> (each answer against its expected answer) or <strong>conversation level</strong> (the whole conversation against criteria). A case uses one level. Before AI Fusion 3.1.1, a case could use both.</td>
 </tr>
 <tr>
 <td><strong>Conversation criterion</strong></td>

@@ -253,6 +253,8 @@ See [References and Planning](/articles/AI_fusion/02_agents/05_references_and_pl
 
 The widgets the agent may show: charts, tables and cards. Click to add a widget from the built-in widgets, the Data Product's widgets and the agent's own; each entry shows where it comes from, for example **Data Product** or **agent**. YAML key: `widget`. See [Widgets](/articles/AI_fusion/02_agents/12_widgets.md).
 
+Turn **Show widgets** off to stop the agent from showing widgets and keep its list (AI Fusion Studio 3.1.1). YAML key: `widgets_enabled`.
+
 An agent with the deprecated `widget: true` shows the eight widgets it stands for. A widget that can't be found in the project is marked **not found**.
 
 To create a new widget, right-click the agent in the AI Explorer and select **New Widget...**. See [Widgets and Client Designer](/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md).

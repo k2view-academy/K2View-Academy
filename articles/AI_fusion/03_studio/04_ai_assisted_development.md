@@ -1,6 +1,6 @@
 # AI-Assisted Agent Development
 
-Studio AI — the AI assistant built into K2view Web Studio — can do much of the agent development work for you. The AI Fusion - Studio extension adds two Studio AI skills for this:
+Studio AI — the AI assistant built into K2view Web Studio — can do much of the agent development work for you. The AI Fusion - Studio extension adds three Studio AI skills for this:
 
 <table>
 <tbody>
@@ -15,6 +15,11 @@ Studio AI — the AI assistant built into K2view Web Studio — can do much of t
 <td>Ask Studio AI in the AI Chat, for example "Build an agent over the Customer LU", or type <code>/agent-builder</code>.</td>
 </tr>
 <tr>
+<td><code>chat-widget-builder</code></td>
+<td>Creates, changes or restyles a chat widget: writes its skill and JS file, decides whether it is shared, belongs to a Data Product or to one agent, or only changes one client's look, and adds it to the agent's widget list. AI Fusion Studio 3.1.1. See <a href="/articles/AI_fusion/03_studio/05_widgets_and_client_designer.md">Widgets and Client Designer</a>.</td>
+<td>Ask Studio AI in the AI Chat, for example "Create a loan offer widget for the banking agent", or type <code>/chat-widget-builder</code>.</td>
+</tr>
+<tr>
 <td><code>researcher</code></td>
 <td>Diagnoses why an agent gave a bad answer and, with your approval, fixes it, verifies the fix and saves a regression test.</td>
 <td>Click <strong>Analyze</strong> in the Preview or the Eval Editor, or ask Studio AI to "analyze this bad answer".</td>
@@ -22,14 +27,14 @@ Studio AI — the AI assistant built into K2view Web Studio — can do much of t
 </tbody>
 </table>
 
-Both skills follow the same principles: they read your actual project files and the actual run data rather than guessing, they never invent schema, and they stop for your approval before side-effecting steps.
+`agent-builder` and `researcher` follow the same principles: they read your actual project files and the actual run data rather than guessing, they never invent schema, and they stop for your approval before side-effecting steps.
 
 For general Studio AI usage — the AI Chat, agents, modes and skills — see [Getting Started with Studio AI](/articles/04_fabric_studio/studio_ai/01_getting_started_with_studio_ai.md) and [Skills and Slash Commands](/articles/04_fabric_studio/studio_ai/11_skills_and_slash_commands.md).
 
 
 ## Getting the Skills
 
-Installing the **AI Fusion - Studio** extension from K2exchange adds both skills to your project under `.agents/skills/agent-builder/` and `.agents/skills/researcher/`, together with the extension's other files. Commit them to Git so every Studio space created from the project has them. If the skills are missing from the project (for example, they were deleted), run the **Import Artifacts** command of the extension (Command Palette, category **Fabric-aifusion-studio**) to bring them back.
+Installing the **AI Fusion - Studio** extension from K2exchange adds the skills to your project under `.agents/skills/`, each in a folder with its name, together with the extension's other files. Commit them to Git so every Studio space created from the project has them. If the skills are missing from the project (for example, they were deleted), run the **Import Artifacts** command of the extension (Command Palette, category **Fabric-aifusion-studio**) to bring them back.
 
 Once installed, the skills are listed in the **Skills & Slash Commands** category of Studio AI's configuration.
 
@@ -137,7 +142,7 @@ In the Eval Editor, the **Conversation level** section of a test case has an **A
 
 ## Approvals and Side Effects
 
-Both skills stop for you at the points that change your project or your environment:
+`agent-builder` and `researcher` stop for you at the points that change your project or your environment:
 
 - Agent Builder confirms the agent name before scaffolding, asks for the business questions and test entity IDs, and asks before deploying.
 - The researcher never edits a file without showing the change first, and never creates a test case without your approval. Deploying and re-running to verify an approved fix need no separate approval.

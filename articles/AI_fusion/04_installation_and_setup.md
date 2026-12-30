@@ -6,7 +6,7 @@ AI Fusion 3 is delivered as a set of K2exchange extensions that you install into
 
 ## Prerequisites
 
-- **K2view Fabric and Web Studio 8.5.5 or later.** AI Fusion 3.1.0 and AI Fusion Studio 3.1.0 require **Fabric 8.5.5**. Earlier versions: AI Fusion Studio 1.0.2 – 1.0.5 require 8.5.2, the `aifusion` extension 3.0.9 – 3.0.11 requires 8.5.0, and 3.0.12 requires 8.5.1. The minimum versions of the other extensions are listed in the table below.
+- **K2view Fabric and Web Studio 8.5.5 or later.** AI Fusion 3.1.x and AI Fusion Studio 3.1.x require **Fabric 8.5.5**. Earlier versions: AI Fusion Studio 1.0.2 – 1.0.5 require 8.5.2, the `aifusion` extension 3.0.9 – 3.0.11 requires 8.5.0, and 3.0.12 requires 8.5.1. The minimum versions of the other extensions are listed in the table below.
 - **An LLM provider account** — Anthropic (or Claude on Microsoft Foundry), AWS Bedrock, OpenAI (or Azure OpenAI, or another OpenAI-compatible endpoint), Google Vertex AI, or Ollama — and the credentials your organization approved for it.
 - **A database for insights** — SQLite (default, suitable for development) or PostgreSQL for shared and production environments.
 
@@ -26,13 +26,13 @@ AI Fusion 3 is delivered as a set of K2exchange extensions that you install into
 <td><strong>aifusion</strong></td>
 <td>Yes</td>
 <td>The core platform: the <code>aifusion</code> Data Product (agent runtime, session tables, observation and evaluation flows, Observation web application), the AI Fusion web services in <code>k2_ws</code>, shared actors such as <code>AgentInvoke</code>, <code>LLMInvoke</code> and <code>Embed</code>, the <code>Vectors</code> LU and SQLite vector library, and the <code>assurance</code>, <code>evaluation_storage</code> and <code>snapshot_storage</code> interfaces.</td>
-<td>3.1.0 · 8.5.5</td>
+<td>3.1.1 · 8.5.5</td>
 </tr>
 <tr>
 <td><strong>aifusion-studio</strong> (AI Fusion - Studio)</td>
 <td>Yes</td>
 <td>The Studio development experience: AI Explorer, Agent Editor, Preview chat and Trace, Eval Editor, Client Designer and Widget Preview, and the Studio AI skills for building agents and diagnosing answers.</td>
-<td>3.1.0 · 8.5.5</td>
+<td>3.1.1 · 8.5.5</td>
 </tr>
 <tr>
 <td><strong>pipeline</strong></td>
@@ -83,6 +83,8 @@ After the deploy, open the AI Explorer in Studio to confirm that the installatio
 ### Upgrading
 
 After you upgrade the `aifusion` extension, redeploy the `aifusion` Data Product (a full deploy) and `k2_ws`.
+
+**Upgrading to 3.1.1.** Follow this order: (1) install AI Fusion 3.1.1 on Fabric 8.5.5 or later; (2) redeploy the `aifusion` Data Product and its web files, and `k2_ws`; (3) agent developers install AI Fusion Studio 3.1.1; (4) remove `?persistSession=off` from chat URLs, and review test cases that were evaluated on both levels. When you upgrade from a version before 3.1.0, also follow the 3.1.0 steps below. See the [3.1.1 release notes](/articles/AI_fusion/release_notes/aifusion_3.md#v3.1.1).
 
 **Upgrading to 3.1.0.** Follow this order: (1) install AI Fusion 3.1.0 on Fabric 8.5.5 or later; (2) redeploy the `aifusion` Data Product and its web files, and every Data Product that has widgets or chat clients; (3) agent developers install AI Fusion Studio 3.1.0; (4) replace `widget: true` in your agents with a list of widgets, and move chat clients off `widgets.json`. See the [3.1.0 release notes](/articles/AI_fusion/release_notes/aifusion_3.md#v3.1.0).
 

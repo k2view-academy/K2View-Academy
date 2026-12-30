@@ -29,8 +29,8 @@ Latest Release and Released Date are the versions published on K2exchange. Click
     <tbody>
         <tr>
             <td align="left">AI Fusion 3</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_3.md#v3.1.0">3.1.0</a></td>
-            <td>Dec 20, 2026</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_3.md#v3.1.1">3.1.1</a></td>
+            <td>Dec 28, 2026</td>
             <td>8.5.5</td>
             <td>Current</td>
         </tr>
@@ -75,10 +75,10 @@ Extensions that are used together with AI Fusion. From AI Fusion 3.0.8 they are 
         <tr>
             <td align="left">AI Fusion Studio</td>
             <td>aifusion-studio</td>
-            <td><a href="/articles/AI_fusion/release_notes/aifusion_studio.md#v3.1.0">3.1.0</a></td>
-            <td>Dec 20, 2026</td>
+            <td><a href="/articles/AI_fusion/release_notes/aifusion_studio.md#v3.1.1">3.1.1</a></td>
+            <td>Dec 28, 2026</td>
             <td>8.5.5</td>
-            <td>3.1.0</td>
+            <td>3.1.1</td>
             <td>Studio extension that provides the UI for managing AI Fusion agents: AI Explorer, Agent Editor, Preview and Trace, Eval Editor, Client Designer, Widget Preview, AI-assisted agent building.</td>
         </tr>
         <tr>

@@ -66,7 +66,26 @@ For example:
 https://<fabric-host>/static/chat/index.html?client=libi&agent=banking&lu=customer_bank&in.customerId=42947
 ```
 
-**Opening with the agent's answer.** With `opening` in `ui.jsonc`, the chat sends a request the user doesn't see when a conversation starts, for example `"Show the profile card of {{customerId}}."`, and the agent's answer, text or a widget, replaces the greeting.
+**Opening with the agent's answer.** With `opening` in `ui.jsonc`, the chat sends a request the user doesn't see when a conversation starts, for example `"Show the profile card of {{customerId}}."`, and the agent's answer, text or a widget, replaces the greeting. A message the user doesn't see is never used as the chat's name.
+
+
+
+## Keeping the Conversation
+
+From AI Fusion 3.1.1, the chat keeps each customer's conversation with an agent in the browser for 8 hours after its last use:
+
+- Reopening the page, or switching back to the same customer, brings the conversation back with its widgets and feedback.
+- Tabs open on the same chat stay in step: an answer in one tab appears in the others, and when a new conversation is started in one, the others follow it.
+
+This is on by default. To turn it off, for example for shared computers, set it in the client's `ui.jsonc`:
+
+```json
+"features": { "persistSession": false }
+```
+
+Only `ui.jsonc` decides this. The `?persistSession=off` URL parameter of earlier versions is removed.
+
+**New conversation button.** Set `features.newConversationButton` to `true` to show a small **+** button in the chat's top corner that starts a new conversation with the same customer. Use it when the chat is embedded without its header. It is off by default.
 
 
 
@@ -95,12 +114,49 @@ The host page can control the chat:
 <tr><td><code>setContext(context)</code></td><td>Sets the agent's inputs (<code>initParams</code>) and other context values. A changed input starts a new chat.</td></tr>
 <tr><td><code>sendMessage(text, options)</code></td><td>Sends a message. With <code>{ hidden: true }</code>, the user sees only the answer.</td></tr>
 <tr><td><code>injectWidget(frame, options)</code></td><td>Shows a widget, at the end of the chat, under a reply, or pinned under the header.</td></tr>
+<tr><td><code>setMessageHook(fn)</code></td><td>Adds context to each message before it is sent (same origin only). See <a href="#adding-context-to-every-message">Adding Context to Every Message</a>. AI Fusion 3.1.1.</td></tr>
 <tr><td><code>setSuggestions(items)</code></td><td>Shows suggestion chips.</td></tr>
 <tr><td><code>updateConfig(config)</code>, <code>reset()</code>, <code>getState()</code></td><td>Changes the configuration, starts over, or reads the chat's state.</td></tr>
 </tbody>
 </table>
 
 The chat sends events to the host page, such as `ready`, `message:done`, `widget:rendered`, `action` and `error`. With `links.target: "host_event"` in `ui.jsonc`, a click on a widget link is not opened; the host page gets an `action` event with the link instead. The header's handoff button (`handoff` in `ui.jsonc`) also sends an `action` event, for the host page to route the user to a person.
+
+### Adding Context to Every Message
+
+From AI Fusion 3.1.1, the chat can add text the user didn't type to every message, such as the page they are on, the product they are looking at or their language. The agent gets the added text; the user sees only what they typed.
+
+<table>
+<tbody>
+<tr>
+<td width="260pxl"><strong>To add</strong></td>
+<td><strong>Use</strong></td>
+</tr>
+<tr>
+<td>The same text for one client</td>
+<td><code>"message": { "prefix": "...", "suffix": "..." }</code> in the client's <code>ui.jsonc</code></td>
+</tr>
+<tr>
+<td>Text that changes as the user moves around the host page</td>
+<td><code>updateConfig({ message: { prefix: "[User is on page: /accounts]" } })</code>, directly or through <code>postMessage</code></td>
+</tr>
+<tr>
+<td>Text worked out for each message (same origin only)</td>
+<td><code>AIChat.setMessageHook(fn)</code>, where <code>fn</code> returns <code>{ prefix, suffix }</code></td>
+</tr>
+</tbody>
+</table>
+
+For example:
+
+```js
+iframe.contentWindow.AIChat.setMessageHook(({ text, hidden }) =>
+  hidden ? null : { prefix: `[User is on page: ${location.pathname}]` });
+```
+
+If the function fails or takes more than 5 seconds, the message is sent without its text.
+
+The added text is part of the message on the server: it appears in the trace and counts toward tokens. It is set in the browser, where a user can change it, so never use it for anything that must be trusted, such as identity or permissions.
 
 **Client Preview.** The Client Preview page of the AI Data Fusion app shows the chat as a customer's site embeds it. Pick the agent, its client and the panel's width, fill in the agent's inputs, and use **Copy embed URL** for the iframe's `src`.
 

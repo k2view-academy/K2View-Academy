@@ -1,6 +1,6 @@
 # Running Evaluations and Reading Results
 
-An evaluation run replays test cases through the current version of the agent, has the judge score the new answers and check the conversation against its criteria, runs the case's hooks, and decides the verdict. You run cases and suites from AI Fusion Studio and read the results in the Eval Editor. Optionally, the same runs can be started from automation through the evaluation web service.
+An evaluation run takes test cases through the current version of the agent, has the judge score the new answers or check the conversation against its criteria, runs the case's hooks, and decides the verdict. You run cases and suites from AI Fusion Studio and read the results in the Eval Editor. Optionally, the same runs can be started from automation through the evaluation web service.
 
 
 
@@ -9,7 +9,7 @@ An evaluation run replays test cases through the current version of the agent, h
 - The **Pipeline extension** is installed and deployed. It runs the evaluation in the background (the `aifusion.AgentEvaluator` pipeline); you work only in Studio. See [Installation and Setup](/articles/AI_fusion/04_installation_and_setup.md).
 - The agent's LU, including its `Evals` folder, is deployed. Studio deploys it automatically before each run; in other environments, deploy the LU as part of your release.
 - Each case to run has been uploaded (it has a baseline session) and is enabled.
-- For conversation-level evaluation and run hooks: AI Fusion 3.0.9 or later and AI Fusion Studio 1.0.2 or later, and the `aifusion` Data Product redeployed after the upgrade (the redeploy adds the columns that store conversation-level results and hook results).
+- For conversation-level evaluation and run hooks: AI Fusion 3.0.9 or later and AI Fusion Studio 1.0.2 or later, and the `aifusion` Data Product redeployed after the upgrade (the redeploy adds the columns that store conversation-level results and hook results). The simulated user and conversation-level cost and latency checks require version 3.1.1 of both.
 
 
 
@@ -50,7 +50,7 @@ While a run is in progress, the case's bullet in the AI Explorer spins and the e
 </tr>
 <tr>
 <td>Green</td>
-<td>Passed — every enabled level passed and no hook failed.</td>
+<td>Passed — the evaluation level and the cost and latency checks passed, and no hook failed.</td>
 </tr>
 <tr>
 <td>Orange</td>
@@ -73,7 +73,7 @@ While a run is in progress, the case's bullet in the AI Explorer spins and the e
 
 ![AI Explorer with a suite expanded, showing test case bullets in each state](images/eval_tree_bullets.png)
 
-To stop a run, right-click the running case or suite in the AI Explorer and select **Stop Evaluation** (AI Fusion Studio 1.0.4). This works even while the run is still queued. If the run has already ended, the case simply shows its result. While a case or suite is running, **Run Evaluation**, **Rename**, **Move to Suite** and **Enable / Disable** are disabled in its menu.
+To stop a run, right-click the running case or suite in the AI Explorer and select **Stop Evaluation** (AI Fusion Studio 1.0.4). This works even while the run is still queued and, from AI Fusion Studio 3.1.1, while Studio is still writing simulation scripts or deploying. If the run has already ended, the case simply shows its result. While a case or suite is running, **Run Evaluation**, **Rename**, **Move to Suite** and **Enable / Disable** are disabled in its menu.
 
 Studio stops waiting for a case after about five minutes without a result and marks it failed. The time the case's hooks take counts toward this limit.
 
@@ -85,12 +85,12 @@ Studio stops waiting for a case after about five minutes without a result and ma
 
 1. **Prepare.** The case is read from the deployed suite. AI Fusion creates a new evaluation session and an isolated copy of the case's snapshots, so the run cannot change the baseline.
 2. **Before hooks.** The case's before hooks run in order. If one fails, the rest are skipped, steps 3–6 are skipped, and the case is **not evaluated**. See [Run Hooks](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#run-hooks).
-3. **Replay.** Each `user` turn of the transcript is sent to the agent, in order and in the same conversation, with the case's initialization parameters. If the case was saved with a snapshot, the agent reads the snapshot data instead of live data. If the case pins the date with `now`, the agent's `current_datetime` tool returns that date.
-4. **Step-level judge** (when the step level is on). The judge compares each new answer with the expected answer and scores every quality dimension, with an explanation. AI Fusion then computes the minimum and average score of each quality dimension and the token and time deviations from the baseline session, and checks them against the case's thresholds. The step level passes only if no threshold is breached. See [Quality Criteria and Thresholds](/articles/AI_fusion/04_evaluation/02_quality_criteria.md).
-5. **Conversation-level judge** (when the conversation level is on). The judge reads the whole replayed conversation and marks each criterion met, partial or missed. The conversation level passes only if every criterion is met. See [Conversation Criteria](/articles/AI_fusion/04_evaluation/02_quality_criteria.md#conversation-criteria).
+3. **Hold the conversation.** At step level, each `user` turn of the transcript is sent to the agent, in order and in the same conversation. At conversation level, a [simulated user](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#the-simulated-user) starts with the first recorded message and continues according to the agent's answers. Both use the case's initialization parameters. If the case was saved with a snapshot, the agent reads the snapshot data instead of live data. If the case pins the date with `now`, the agent's `current_datetime` tool returns that date.
+4. **Judge.** At step level, the judge compares each new answer with the expected answer and scores every quality dimension, with an explanation. The minimum and average score of each dimension are checked against the case's thresholds. At conversation level, the judge reads the whole conversation and marks each criterion met, partial or missed, and every criterion must be met. See [Quality Criteria and Thresholds](/articles/AI_fusion/04_evaluation/02_quality_criteria.md).
+5. **Cost and latency** (when the section is on). The token and time deviations from the baseline session are computed, per answer at step level or for the whole conversation at conversation level, and checked against their thresholds. See [Performance Dimensions](/articles/AI_fusion/04_evaluation/02_quality_criteria.md#performance-dimensions).
 6. **Evaluation errors.** If the agent or a judge fails with an error during steps 3–5, the run still continues to the after hooks, and the case fails with that error.
 7. **After hooks.** The case's after hooks run in order — always, whatever happened before.
-8. **Verdict.** The results of the levels and the hooks are combined into the case's verdict (see the table below).
+8. **Verdict.** The results of the evaluation level, the cost and latency checks and the hooks are combined into the case's verdict (see the table below).
 9. **Store.** The run's conversation, ratings, conversation-level verdicts and hook results are stored in the insights DB (`evaluation_chat`, `evaluation_details`), and the run status and verdict are recorded by the pipeline (`case_execution`).
 
 ### How the Verdict Is Decided
@@ -100,8 +100,8 @@ Studio stops waiting for a case after about five minutes without a result and ma
 <tr>
 <td><strong>A before hook failed</strong></td>
 <td><strong>An after hook failed</strong></td>
-<td><strong>Step level</strong></td>
-<td><strong>Conversation level</strong></td>
+<td><strong>Evaluation level (step or conversation)</strong></td>
+<td><strong>Cost &amp; latency</strong></td>
 <td><strong>Verdict</strong></td>
 </tr>
 <tr>
@@ -122,21 +122,7 @@ Studio stops waiting for a case after about five minutes without a result and ma
 <td>No</td>
 <td>No</td>
 <td>Passed</td>
-<td>Passed</td>
-<td><code>passed</code></td>
-</tr>
-<tr>
-<td>No</td>
-<td>No</td>
-<td>Passed</td>
-<td>Off</td>
-<td><code>passed</code></td>
-</tr>
-<tr>
-<td>No</td>
-<td>No</td>
-<td>Off</td>
-<td>Passed</td>
+<td>Passed or off</td>
 <td><code>passed</code></td>
 </tr>
 <tr>
@@ -176,25 +162,24 @@ At the top:
 
 - **Chips** — the case's initialization parameters and the run's own session ID (different from the case's baseline session).
 - **Run stepper** — the run date and time, with **Previous run** and **Next run** arrows to browse the case's earlier and later runs.
-- **Verdict line** — shown only when the run did not pass: a red **Failed** pill followed by what failed, for example "Step level criteria not met · Conversation level criteria not met". The possible notes are "Before-evaluation hook failed: the conversation was not evaluated.", "Evaluation error: …" (hover it for the full error), "Step level criteria not met", "Conversation level criteria not met" and "After-evaluation hook failed."
+- **Verdict line** — shown only when the run did not pass: a red **Failed** pill followed by what failed, for example "Conversation level criteria not met". The possible notes are "Before-evaluation hook failed: the conversation was not evaluated.", "Evaluation error: …" (hover it for the full error), "Step level criteria not met", "Conversation level criteria not met" and "After-evaluation hook failed."
 
-Below them, one box per evaluation level the run used (side by side when both were used):
+Below them, a box for the evaluation level the run used and, when cost and latency were checked, a **Cost & latency** box:
 
 - **Step level** box:
   - **Overall score** — the average of all quality scores in the run. It is green when it is at least the case's Default Threshold (4 when no Default Threshold is set), and amber otherwise.
-  - **Threshold chips** — one per dimension, with the aggregate value for each configured direction, for example **Accuracy MIN: 4.00 AVERAGE: 4.50** or **Token Consumption MAX: +12%**. Green means better than the threshold, amber exactly at the threshold, red a breach.
+  - **Threshold chips** — one per dimension, with the aggregate value for each configured direction, for example **Accuracy MIN: 4.00 AVERAGE: 4.50**. Green means better than the threshold, amber exactly at the threshold, red a breach.
 - **Conversation level** box:
-  - **Met count** — for example **2/3 met**, green when the conversation level passed and red when it failed. A judge error, such as a case with no criteria, is shown under the box title.
+  - **Met count** — for example **2/3 met**, green when the conversation level passed and red when it failed. A judge error is shown under the box title.
   - **Criteria** — one row per criterion, with a green check (met), an amber dot (partial) or a red cross (missed). Click a row to expand it and see the judge's note and the **Evidence** turns; click a turn chip (for example **turn 2**) to scroll to that turn in the conversation and highlight it.
+- **Cost & latency** box (its own box from AI Fusion Studio 3.1.1) — the token and time deviation from the baseline, with the same colors, for example **Token Consumption MAX: +12%** at step level or **Token Consumption total: +12%** at conversation level.
 
-![Evaluation tab of a case evaluated on both levels](images/eval_results_both_levels.png)
-
-Then the **conversation** — the replayed conversation with the agent's *new* answers. When the step level was used, each answer shows:
+Then the **conversation** — the conversation of this run, with the agent's *new* answers. When the step level was used, each answer shows:
 
 - A **score chip** per quality dimension. Click a chip to see the **Expected answer** and the judge's **Verdict** (the explanation for the score).
 - **Performance badges** — the token and time deviation of that answer from the baseline. Hover a badge to see the actual and baseline values and the limit.
 
-A run evaluated at conversation level only shows no score chips or performance badges.
+A run evaluated at conversation level shows no score chips or performance badges on the answers.
 
 ### Run Hooks in the Results
 
@@ -234,7 +219,7 @@ If a before hook failed, the conversation was not run: the level boxes are graye
 </tr>
 <tr>
 <td>The threshold is unrealistic</td>
-<td>Adjust it in the <strong>Step level evaluation</strong> section.</td>
+<td>Adjust it in the <strong>Step level evaluation</strong> or <strong>Cost &amp; latency evaluation</strong> section.</td>
 </tr>
 <tr>
 <td>A criterion is vague, combines several requirements, or cannot be seen in the transcript</td>

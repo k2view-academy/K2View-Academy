@@ -114,10 +114,10 @@ The conversations real users have with your deployed agent show the questions, p
 2. **Export it.** Click the export button, select **Export with snap** to include snapshots of the LU instances the conversation used, and click **Export**. A ZIP file is downloaded.
 3. **Import it in Studio.** Open the agent's Preview chat and click **Import**. Select the ZIP file. The conversation opens as a new chat titled "Imported chat", and its snapshots are stored under a new session.
 4. **Review it.** Read the conversation. Check that the initialization parameters of the imported chat are the ones the agent expects.
-5. **Save it as a test case.** Click **Save as test case**, choose the suite, and save. The case is saved at conversation level with no criteria; open it in the Eval Editor and add criteria that describe what the conversation should have achieved, or turn on the step level to judge it against corrected expected answers (next step). See [Choosing the Evaluation Levels](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#choosing-the-evaluation-levels).
+5. **Save it as a test case.** Click **Save as test case**, choose the suite and the evaluation mode, and save. In **Conversation** mode, open the case in the Eval Editor and add criteria that describe what the conversation should have achieved. Choose **Step** to judge it against corrected expected answers (next step). See [Choosing the Evaluation Level](/articles/AI_fusion/04_evaluation/01_authoring_test_cases.md#choosing-the-evaluation-level).
 
 ![Preview Save as test case dialog](images/preview_save_as_test_case.png)
-6. **Correct the expected answers** (step level). Open the case in the Eval Editor, turn on **Step level evaluation**, click **Edit**, and change any answer that was wrong in production to the answer the agent *should* have given. Click **Upload Artifacts** and save the suite.
+6. **Correct the expected answers** (step level). Open the case in the Eval Editor, make sure **Step level evaluation** is on, click **Edit**, and change any answer that was wrong in production to the answer the agent *should* have given. Click **Upload Artifacts** and save the suite.
 
 The case now fails until the agent is fixed — and protects the fix afterwards.
 

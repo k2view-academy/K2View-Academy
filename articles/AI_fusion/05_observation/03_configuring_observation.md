@@ -550,7 +550,7 @@ For each session, the `LLMChatAnalyze` flow:
 2. Classifies the conversation against the core signals and the agent's signals, three signals per LLM call.
 3. Counts the session's feedback.
 4. Replaces the session's rows in `INSIGHTS` with the new tags and counters.
-5. Updates the session's `ACTVSESSION` row — summary, token totals, number of turns (`conversation_pairs`), average response time in seconds — and sets its status to `CLOSED`.
+5. Updates the session's `ACTVSESSION` row — summary, token totals, number of turns (`conversation_pairs`), average response time in seconds, average time to first token in milliseconds (AI Fusion 3.1.1) — and sets its status to `CLOSED`.
 
 ### On demand: RunAnalyze
 
