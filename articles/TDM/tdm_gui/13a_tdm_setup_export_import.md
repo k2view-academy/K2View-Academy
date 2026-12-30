@@ -47,9 +47,8 @@ Notes:
 
 - **General properties is always required for a selected object.** Selecting any part of an object automatically selects its General data, which is marked **Required** and cannot be cleared while other parts of the object are selected.
 - **A task that belongs to more than one task group** is displayed under each of its groups. Selecting it in one place selects it everywhere.
-- **BE LUs and system links are linked.** The *Customer › CRM* LU of a BE and the *Customer · CRM* link of a system are stored as the same record, so selecting one also includes the other. The tree shows this with an **Included with <object>** note.
 - **Only active objects are exported.** Inactive objects, such as deleted tasks, are not displayed in the Export window.
-- **The built-in Synthetic and AI environments are not exported.** These environments are created in each TDM installation.
+- **The built-in synthetic environments are not exported.** These environments are created in each TDM installation.
 - **Some tasks are never exported.** Tasks that depend on data stored in the source installation's Fabric cannot be exported: tasks that load a selected entity version, use a stored subset, or have a table loaded from a stored version.
 - **Objects are matched by name, not by ID.** Source IDs are not exported. Each record carries the names of its parent objects (for example, the BE name, environment name or task title), so the import matches existing records by name.
 
