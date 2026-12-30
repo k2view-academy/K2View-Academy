@@ -14,13 +14,13 @@ When the provisioning of a dataset is successful, the dataset shows the **Done**
 
 ### Handling Failures
 
-If the provisioning of a dataset fails, the dataset shows the **Failed** status and the number of loaded rows. Dataplease expands the row automatically to show the **Error Messages**, with the error **Code** and **Message**. The summary panel then shows the **Provisioned with errors** link.
+If the provisioning of a dataset fails, the dataset shows the **Failed** or **Patial** status and the number of loaded rows. 
 
-<img src="../images/dataplease_provisioning_completed.jpg" style="zoom:75%;" />
+Dataplease expands the row automatically to show the **Error Messages**, with the error **Code** and **Message**. The summary panel then shows the **Provisioned with errors** link.
 
-<img src="../images/dataplease_provisioning_partial.jpg" style="zoom:75%;" />
+<img src="../images/dataplease_provisioning_completed.jpg" style="zoom:100%;" />
 
-For example, the **Insert** load mode fails with a primary key constraint error when the target table already has a row with the same key. To prevent this error, use the **Upsert** or **Truncate & Insert** load mode.
+For example, the **Insert** load mode fails with a primary key constraint error when the target table already has a row with the same key. To prevent this error, go to the previous step and use the **Upsert** or **Truncate & Insert** load mode.
 
 **Notes:**
 

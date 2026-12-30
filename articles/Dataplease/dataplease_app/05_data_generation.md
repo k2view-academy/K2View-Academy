@@ -2,7 +2,7 @@
 
 ### Overview
 
-In this step, the [Dataplease AI Agent](../dataplease_assistant/01_dataplease_assistant_overview.md) generates the data and saves it in the staging DB. The **Generating data** screen shows the progress. The header shows the interface and the schema, for example *CRM_DB / main*.
+In this step, the [Dataplease AI Agent](../dataplease_assistant/01_dataplease_assistant_overview.md) generates the data and saves it in the staging DB. The **Generating data** screen shows the progress. The header shows the interface and the schema, for example *CRM_DB / main*.\
 
 <img src="../images/dataplease_generation_progress.jpg" style="zoom:75%;" />
 

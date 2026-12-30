@@ -68,3 +68,5 @@ Type the request in the **Type a request** box and press **Enter**. The Dataplea
 ### Editing the Selection
 
 To change the selection or the properties after the lock, click **Edit selection** below the **Type a request** box. Dataplease unlocks the dataset selection and the properties. Update the selection or the properties, then click **Continue** (or **Save & Continue**) again. Dataplease locks the selection again and restarts the session with the Dataplease AI Agent. The new session uses the updated selection.
+
+<img src="../images/dataplease_dataset_edit_selection.jpg" style="zoom:100%;" />
