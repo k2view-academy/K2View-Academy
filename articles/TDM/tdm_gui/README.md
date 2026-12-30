@@ -1,4 +1,4 @@
-<strong>TDM Portal<strong>
+<strong>TDM App<strong>
 
 <ul>
 <li><a href="01_tdm_gui_overview.md">TDM Self-Service Application Overview</a></li>
