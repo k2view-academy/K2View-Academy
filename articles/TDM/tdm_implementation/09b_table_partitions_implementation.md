@@ -33,7 +33,7 @@ When configuring or running a table-level task, specify the number of table part
 
 The available number of partitions is retrieved from `TableLevelDefinitions.partition_count_source`. If a Broadway flow is used to calculate the number of partitions for a table, you must enable the flow to display the partition count in the task.
 
-To enable the flow, set the `ENABLE_TABLE_LEVEL_PARTITION_FLOW` parameter in the `TDM_GENERAL_PARAMETERS` TDM DB table to **true**.
+To enable the flow, set the `ENABLE_TABLE_LEVEL_PARTITION_FLOW` parameter in the `TDM_GENERAL_PARAMETERS` TDM DB table to **true**. From TDM 10.2 onwards, this parameter can be edited in the [General Parameters window](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#additional-task-parameters) of the TDM App.
 
 If this parameter is not enabled, the partition count will not be displayed in the task, and the task creator/runner will not be able to see the maximum number of partitions available for selection during random sampling.
 
@@ -50,4 +50,14 @@ For more details about record sampling in table-level tasks, see [Record Samplin
   - Oracle
 
 - Copy the relevant record from this MTable into the **TableLevelDefinitions MTable** to use the default partitioning flows for these databases.
+
+## Partitioning PostgreSQL Tables by Row Location
+
+The default partitioning flow for PostgreSQL tables, **PGGetDataByRowId**, splits a table into partitions. In TDM 10.2, when the task has no filter on the table, the flow splits the table by the physical location of its rows (**ctid** block ranges). This makes the extraction of large PostgreSQL tables faster.
+
+The flow falls back to a hash split of the table in the following cases:
+
+- The task has a filter on the table.
+- The PostgreSQL version is earlier than 14.
+- The table is a partitioned parent table.
 

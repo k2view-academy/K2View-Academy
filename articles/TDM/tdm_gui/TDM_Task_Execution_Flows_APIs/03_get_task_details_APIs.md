@@ -346,6 +346,8 @@ TDM_Tasks
 
 Gets the task's Post Execution Processes. 
 
+The output includes the **fail_task_on_error** attribute of each process, which holds the process's [On error](/articles/TDM/tdm_gui/21_task_pre_and_post_execution_processes.md#on-error-setting) setting: **false** for Continue (default) and **true** for Stop & fail.
+
 ### API Input
 
 - taskId
@@ -365,13 +367,15 @@ http://localhost:3213/api/task/54/postexecutionprocess
       "process_id": 6,
       "process_name": "ShareLogFlow",
       "task_id": 54,
-      "execution_order": 1
+      "execution_order": 1,
+      "fail_task_on_error": false
     },
     {
       "process_id": 7,
       "process_name": "PLUFlow",
       "task_id": 54,
-      "execution_order": 2
+      "execution_order": 2,
+      "fail_task_on_error": true
     }
   ],
   "errorCode": "SUCCESS",

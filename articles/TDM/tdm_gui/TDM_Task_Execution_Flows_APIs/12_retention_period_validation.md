@@ -54,14 +54,14 @@ Get the task's environment id from the [tasks](03_get_task_details_APIs.md) API 
 
 ### Validate the Retention Period on Extract Data Versioning Task
 
-Get the maximum number of days from the [retentionperiodinfo](10_retention_period_options.md) API and compare it with the task's retention period:
+Get the maximum number of days from the [retentionPeriodOptions](10_retention_period_options.md) API and compare it with the task's retention period:
 
-- **maxRetentionPeriodForExtract** attribute returns the maximum number of days to be set in the retention period for **extract tasks**. 
+- **maxRetentionPeriod** attribute returns the maximum number of days to be set in the retention period for **extract tasks**. 
 
   Example: 
 
   ```json
-    "maxRetentionPeriodForExtract": {
+    "maxRetentionPeriod": {
         "units": "Days",
         "value": 90
       }
@@ -75,16 +75,16 @@ Note that if the task's retention period is set with a different unit (that is, 
 
 ### Option I
 
-Get the maximum number of days from the [retentionperiodinfo](10_retention_period_options.md) API and compare it with the task's retention period:
+Get the maximum number of days from the [retentionPeriodOptions](10_retention_period_options.md) API and compare it with the task's retention period:
 
-- **maxRetentionPeriodForReserve** attribute returns the maximum number of days to be set in the retention period for **Entity Reservation**. 
+- **maxReservationPeriod** attribute returns the maximum number of days to be set in the reservation period for **Entity Reservation**. 
 
   Example: 
 
   ```json
-  "maxRetentionPeriodForReserve": {
+  "maxReservationPeriod": {
         "units": "Days",
-        "value": "10"
+        "value": 10
       }
   ```
 

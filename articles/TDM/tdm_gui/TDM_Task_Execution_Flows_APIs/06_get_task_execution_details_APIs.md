@@ -575,9 +575,15 @@ The information can be retrieved on the following levels based on the input BODY
 - The **type** is an optional attribute to filter the returned data when the **luName** attribute is populated, but the **targetId**, **parentTargetId**, and **entityId** attributes are not populated. The **type** can be populated by the following values:
 
   - Copied entities per execution
+  - Completed with errors entities per execution
   - Failed entities per execution
   - Copied Reference per execution
+  - Completed with errors Reference per execution
   - Failed Reference per execution 
+
+- The **targetId** is the target ID of an entity of the selected LU. When it is populated, the API returns the information of this entity.
+
+- The **entityId** is a search value. For entity-based tasks, populate it with the full source ID or the full target ID of the entity. For table-level tasks, populate it with the full table name; the search of a table name is not case-sensitive.
   
   
 
@@ -620,11 +626,11 @@ The information can be retrieved on the following levels based on the input BODY
 }
 ```
 
-#### Get the List of Children Entities Related to a Given Root Entity ID
+#### Search for an Entity by its Entity ID
 
 ```json
 {
-  "entityID": "36",
+  "entityId": "36",
   "taskExecutionId": "490",
   "lu_name": "Billing"
 }
@@ -641,6 +647,20 @@ The information can be retrieved on the following levels based on the input BODY
 ```
 
 
+
+### API Output
+
+The **result** of the API output has the following attributes:
+
+- **data** — the lists of entities and tables of the selected LU, by type: *Copied entities per execution*, *Completed with errors entities per execution*, *Failed entities per execution*, *Copied Reference per execution*, *Completed with errors Reference per execution* and *Failed Reference per execution*. Each list has the number of its items (**NoOfEntities**) and the items (**entitiesList**). A *completed with errors* entity is an entity whose own processing completed, but some of the entities in its hierarchy failed. A *completed with errors* table is a table that was processed, but some of its records failed.
+  - Each failed entity has an **errorMsg** attribute with the full error and an **errorMsgDisplay** attribute with a short, readable error message.
+  - Each table has the following attributes: **RefTableStatus** (completed, completed with errors or failed), **BatchId**, **errorMsg** and **errorMsgDisplay**. A failed table also has **errorCount** (the total number of errors of the table), and **errorMsgList** and **errorMsgListDisplay** (up to 5 error messages, the most frequent first).
+  - The number of returned items in each list is limited by the **MAX_NUMBER_OF_ENTITIES_IN_LIST** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals).
+- **luTree** — the LU hierarchy of the task execution. Each LU has a **worstStatus** attribute: the worst status of the LU across its entities and tables (failed, completed with errors or completed).
+- **executionSummary** — indicates whether the execution has entities (**entitiesInd**), tables (**tablesInd**) and completed with errors items (**completedWithErrorsInd**), and the worst status of each LU (**luWorstStatus**). It is not returned when the **type** is populated.
+- **tableLevelInd** — true for a table-level task execution.
+
+If the task execution has not been synchronized into the TDM LU yet, the API returns the **SYNC_IN_PROGRESS** errorCode with an explanatory message, and the result is null. Call the API again later.
 
 ### API Output Example
 
@@ -1335,7 +1355,7 @@ The information can be retrieved on the following levels based on the input BODY
 
 
 
-#### Get the List of Children Entities Related to a Given Root Entity ID
+#### Search for an Entity by its Entity ID
 
 ```json
 {
@@ -1859,6 +1879,8 @@ The type is the run mode of the API and can have the following values:
   ```
 
 - The **type** can be populated either with 'D' for detailed information or 'S' for summary information.
+
+<!-- TODO: In the TDM 10.2 code, this API takes only the taskExecutionId (the type is ignored) and returns a batches > interfaces > schemas > tables hierarchy with counters per schema, including number_of_completed_with_errors_tables. The input, the type description and the examples need to be updated based on a real TDM 10.2 response. -->
 
   
 

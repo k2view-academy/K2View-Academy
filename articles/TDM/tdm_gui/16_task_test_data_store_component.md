@@ -30,17 +30,18 @@ The **Retention Period** field includes a lock icon. By default, the field is lo
 
   Notes:
   - The time measuring unit and value can be set only if the Fabric storage supports TTL (Time to Live). Otherwise, the task window must be [configured](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#update-the-tdm_general_parameters-to-support-fabric-storage-without-a-ttl) to display only the **Do not delete** and **Do not retain** options.
-  - The **retention period** can be set in **minutes**, **hours**, **days**, **weeks** or **years**, depending on the maximum retention period that is set in the TDM DB. Both parameters - default retention period and maximum retention period - are set in the [TDM DB](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md).
+  - The **retention period** can be set in the units set in the **RETENTION_PERIOD_TYPES** general parameter: **minutes**, **hours**, **days**, **weeks** or **years**.
+  - The retention period of a tester cannot exceed the **MAX_RETENTION_DAYS_FOR_TESTER** general parameter. Units that are longer than this maximum are not displayed to testers.
+  - The **Do not delete** option for data versioning is available according to the **VERSIONING_ALLOW_DO_NOT_DELETE** general parameter (admin and owner users) and the **VERSIONING_ALLOW_DO_NOT_DELETE_FOR_TESTERS** general parameter (testers).
+  - The default retention period, the units and the maximum retention period are set in the [retention and reservation general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#retention-and-reservation-parameters). These parameters replace the tdm_gui_params parameter of earlier TDM versions.
 
 #### Default Retention Period
 
-- Data versioning checkbox is clear - Do not delete.
+- Data versioning checkbox is clear - the period set in the **RETENTION_DEFAULT_PERIOD_UNIT** and **RETENTION_DEFAULT_PERIOD_VALUE** general parameters (default: Do not delete).
 - Data versioning checkbox is checked -
-  - Fabric storage supports TTL:   
-    - Entities: 5 days. 
-    - Tables: Do not delete.
+  - Entities: the period set in the **VERSIONING_RETENTION_PERIOD_UNIT** and **VERSIONING_RETENTION_PERIOD_VALUE** general parameters for admin and owner users, or in the **VERSIONING_RETENTION_PERIOD_UNIT_FOR_TESTERS** and **VERSIONING_RETENTION_PERIOD_VALUE_FOR_TESTERS** general parameters for testers (default: 5 days).
+  - Tables: Do not delete, if Do not delete is allowed for the user.
 
-  - Fabric storage does not support TTL:
-    - Do not delete   
+- If the Fabric storage does not support TTL, set the default retention periods to Do not delete. See [Support Fabric Storage without a TTL](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#update-the-tdm_general_parameters-to-support-fabric-storage-without-a-ttl).   
 
  [![Previous](/articles/images/Previous.png)](15_task_subset_component.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](17_task_target_component.md)

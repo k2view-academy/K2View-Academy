@@ -53,14 +53,23 @@ The following actions are available on each card:
 - **Edit** (pencil icon) / **View** (eye icon) — opens the task for editing or view. The edit icon is displayed if the user has permission to edit the task (the task creator or an admin user). Users without edit permission can open the task for view by clicking the eye icon.
 - **Favorite** (star icon) — marks the task as a favorite. Favorited tasks are pinned to the top of their group.
 - **⋯ menu** — opens additional options:
+  - **Open task** — opens the task.
   - **Save as** — creates a copy of the task as a new task. Available to every user who has permission to create a task.
   - **Move to group** — moves the task to a different group or adds it to an additional group. Available to the task creator or an admin user.
   - **Delete from group** — removes the task from the current group without deleting it. Available to the task creator or an admin user.
-  - **Delete task** — permanently deletes the task. Available to the task creator or an admin user.
+  - **Delete task** — deletes the task. The task is not removed from the TDM DB: its status is set to **Inactive**, and it is displayed as an [inactive task](#inactive-tasks). Available to the task creator or an admin user.
 
 A task card can also be dragged from one group to another directly in the left panel, as an alternative to using the **Move to group** option.
 
 ![Task card actions menu](images/task_card_actions.png)
+
+## Inactive Tasks
+
+From TDM 10.2 onwards, the Task Management window also displays inactive tasks, after the active tasks. A task is inactive when it has been deleted, or when it is an old version of a task. Old versions are created when the [CREATE_NEW_TASK_VERSION_ON_UPDATE](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#additional-task-parameters) general parameter is set to true, and the task is updated.
+
+- Inactive tasks are read-only and cannot be executed.
+- **Save as** is still available, so an inactive task can be copied to a new task.
+- In the table view, the inactive tasks are displayed as dimmed rows, and the **Status** column shows their status. The **Open task execution** and **Delete task** actions are not available for inactive tasks.
 
 ## Search and Filtering
 
@@ -87,7 +96,7 @@ The advanced filter panel provides the following filter fields:
     </tr>
     <tr>
       <td><strong>Task type</strong></td>
-      <td>Filter by task action type, such as Extract &amp; Load or Load</td>
+      <td>Filter by task action type, such as Extract &amp; load, Load or Clone entities</td>
     </tr>
     <tr>
       <td><strong>Processed data</strong></td>
@@ -103,11 +112,11 @@ The advanced filter panel provides the following filter fields:
     </tr>
     <tr>
       <td><strong>Source environment</strong></td>
-      <td>Filter by the task's source environment</td>
+      <td>Filter by the task's source environment. The Synthetic and AI environments are not listed.</td>
     </tr>
     <tr>
       <td><strong>Target environment</strong></td>
-      <td>Filter by the task's target environment</td>
+      <td>Filter by the task's target environment. The Synthetic and AI environments are not listed.</td>
     </tr>
     <tr>
       <td><strong>Creator</strong></td>

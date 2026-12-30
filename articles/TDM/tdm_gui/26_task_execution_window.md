@@ -34,6 +34,8 @@ The **refresh icon** in the top-right corner of the prompt box resets all editab
 
 Clicking an unlocked attribute opens a small editing popup. 
 
+Note that when the entity selection method is unlocked in a clone task, the **Predefined entity list** method is not offered, since a clone task cannot run on a predefined entity list. The start task API also rejects this selection method for clone tasks.
+
 ### Business Parameters
 
 For tasks that filter entities using business parameters, the task execution window includes the business parameters list. The task runner can change the values of individual conditions the creator has unlocked — for example, changing a STATE value — but cannot modify the overall filter structure.
@@ -105,13 +107,13 @@ The **Execution notes** field is a free-text area where the task runner can reco
 The **Advanced** button opens additional execution options across four tabs:
 
 - **System settings** — displayed for entity-based tasks. It displays the LU-level affinity and worker settings and enables the task runner to edit [unlocked attributes](14b_task_source_component_entities.md#advanced-be---systems--logical-units-tab).
-- **Pre execution process** — lists pre-execution processes. If the creator has unlocked input parameters, the task runner can expand each process and provide values before running.
+- **Pre execution process** — lists pre-execution processes. If the creator has unlocked input parameters, the task runner can expand each process and provide values before running. The [On error](21_task_pre_and_post_execution_processes.md#on-error-setting) setting of each process is displayed for view only.
 - **Post execution process** — same as above for post-execution processes.
 - **Task variables** — variables defined in the task. Unlocked variables can be set or overridden for the current execution.
 
 ## Previous Executions
 
-Clicking **Previous Executions** opens the [execution dashboard](28_task_execution_dashboard.md) for this task. Task runners can review past runs and select any previous execution to reopen the task execution window pre-populated with the parameter values used in that run. This makes it easy to repeat or adjust a previous execution without starting from scratch.
+Clicking **Previous Executions** opens the [execution dashboard](28_task_execution_dashboard.md) for this task. Task runners can review past runs and select any previous execution to reopen the task execution window pre-populated with the parameter values used in that run. This makes it easy to repeat or adjust a previous execution without starting from scratch. You can also [rerun a previous execution](28_task_execution_dashboard.md#rerun-an-execution) as is, with the same parameter values.
 
 ## Executing the Task
 

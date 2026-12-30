@@ -20,7 +20,7 @@ The TDM execution process sets the active environment as follows:
 
  To save a separate Logical Unit Instance (LUI) for each source environment, the TDM concatenates the source environment to each LUI.
 
-Note that **you must not include an underscore ('_') in the environment name when running the TDM using the default LUI separator** as the default LUI separator is an underscore. This way, the TDM execution process would not properly parse the LUI.
+Note that **the environment name must not include the [LUI separator](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#lui-separator-parameters)**, which is set in the IID_SEPARATOR general parameter. For example, you must not include an underscore ('_') in the environment name when running the TDM using the default LUI separator, an underscore. Otherwise, the TDM execution process would not properly parse the LUI.
 
  [Click here](01_tdm_set_instance_per_env_and_version.md) for more information about the TDM LUI format. 
 
@@ -33,10 +33,10 @@ TDM supports 2 data generation methods:
 - **Rule-based** data generation (added in TDM 8.0).
 - **AI-based** data generation (added in TDM 9.0).
 
-Both methods use dummy source environments. Each method has its own dummy environment. The following Globals define the dummy environment names:
+Both methods use dummy source environments. Each method has its own dummy environment. The following [general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#data-generation-parameters) define the dummy environment names:
 
-- **SYNTHETIC** - defines the rule-based environment name. Default value is **Synthetic**.
-- **AI** - defines the AI-based environment name. Default value is **AI**. 
+- **SYNTHETIC_ENVIRONMENT** - defines the rule-based environment name. Default value is **Synthetic**.
+- **AI_ENVIRONMENT** - defines the AI-based environment name. Default value is **AI**. 
 
 Both dummy environments must be created and deployed in Fabric with the TDM interfaces. Additionally, the AI-based environment must be deployed with the following interfaces:
 

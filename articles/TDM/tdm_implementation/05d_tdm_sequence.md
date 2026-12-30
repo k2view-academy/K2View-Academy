@@ -91,7 +91,7 @@ Both sequence handling methods require execution of the [TDMLuInitBasedOnFabric 
 
 ## Setting the Sequence Report Global
 
-A new Global — **TDM_SEQ_REPORT** — has been added to the Shared Globals in TDM V8.1. When set to **true** (the default value), the task execution populates the **TDM_SEQ_MAPPING** table and adds the **Replace Sequence Summary Report** to the [task execution report](/articles/TDM/tdm_gui/27_task_execution_history.md#generating-a-task-execution-summary-report).
+A new Global — **TDM_SEQ_REPORT** — has been added to the Shared Globals in TDM V8.1. When set to **true** (the default value), the task execution populates the **TDM_SEQ_MAPPING** table and adds the **Replace Sequence Summary Report** to the [task execution report](/articles/TDM/tdm_gui/28_task_execution_dashboard.md).
 
 For better performance, set the **TDM_SEQ_REPORT** Global to **false** to prevent populating the TDM_SEQ_MAPPING table and generating the **Replace Sequence Summary Report**. Note that the Replace Sequence Summary Report would not be available for tasks that are executed with the TDM_SEQ_REPORT Global set to **false**.
 

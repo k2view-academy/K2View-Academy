@@ -186,7 +186,7 @@ TDM enables customization of the default task execution logic for a specific **i
 
 ### Use Scope for Table Search
 
-TABLES_USE_SPLIT_API configuration parameter is defined in the TDM_GENERAL_PARAMETER TDM DB table.
+The TABLES_USE_SPLIT_API configuration parameter is defined in the TDM_GENERAL_PARAMETERS TDM DB table. It can be edited in the [General Parameters window](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#additional-task-parameters) of the TDM App, where it is displayed as **Use Scope for table search**.
 
 This parameter controls the scope of tables returned when creating table-level tasks:
 

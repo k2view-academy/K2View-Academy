@@ -31,13 +31,13 @@ In a TDM project, each LU is structured as follows:
 
 - Run the **TDMLUInitBasedOnFabric** flow in order to add the TDM setup to the LU. This flow performs the following actions:
 
-  - It adds the TDM tables to the LU schema.
+  - It adds the TDM tables to the LU schema. From TDM 10.2 onwards, the TDM tables are taken from the [TDM tables templates](04_fabric_tdm_library.md#tdm-tables-templates).
 
   - It sets the FABRIC_TDM_ROOT LU table to be the root LU table and links it to the main source LU table.
 
   - It sets the ROOT_TABLE_NAME and ROOT_COLUMN_NAME Globals on the LU. 
 
-  - It recreates the LU population of the main source LU table.
+  - It recreates the LU population of the main source LU table, unless the **KEEP_MAIN_POPULATION** input parameter is set to true. A population with a non-default name is also supported.
 
     Click [here](05a_main_source_lu_table_population_logic.md) for more information about the population logic of the main source LU table.
 
@@ -51,6 +51,11 @@ In a TDM project, each LU is structured as follows:
     - Creating the [data generation flows](16_tdm_data_generation_implementation.md) to support [rule-based generation tasks](/articles/TDM/tdm_gui/14d_task_source_rule_based_generation.md).  
 
 - Note that starting with TDM 9.5.0, the **TDMLUInitBasedOnFabric** flow supports LUs with **multiple interfaces and/or schemas**, as the interface and schema for each LU table are derived from the LU table definitions.
+
+- Starting with TDM 10.2, the **TDMLUInitBasedOnFabric** flow also supports the following:
+  - LU tables with **multiple population flows**. Populations that share the same links also share one TAR (target) population.
+  - **Inactive populations**. The TAR population is disabled when all its source populations are disabled.
+  - A main source LU table whose population has a **non-default population name**.
 
 <web>
 
@@ -79,6 +84,10 @@ In a TDM project, each LU is structured as follows:
    - Set the **CREATE_DELETE_TABLES** input parameter to **true** in order to create and add the target tables to the LU.
 
    - Set the **CREATE_GENERATE_FLOWS** input parameter to **true** in order to create rule-based data generation flows for the LU.
+
+   - Set the **CREATE_DELETE_TABLES_FOR_INDEPENDENT_TABLES** input parameter to **true** in order to also create the target tables for LU tables that are not linked to the root table. This parameter has been added in TDM 10.2, and its default value is **false**.
+
+   - Set the **KEEP_MAIN_POPULATION** input parameter to **true** in order to keep the existing population of the main source LU table. By default, the flow recreates this population.
 
    Below is an example of the TDMLUInitBasedOnFabric flow input parameters:
 

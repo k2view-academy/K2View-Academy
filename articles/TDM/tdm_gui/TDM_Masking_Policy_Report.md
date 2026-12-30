@@ -140,7 +140,7 @@ Below you can find the detailed description of each report.
 
 **Masking Classifications List**
 
-Table showing the following columns:
+Table showing the following columns, sorted alphabetically by the classification name:
 
 - **Classification Name**: The masking classification, for example, ACCOUNT_NUMBER, EMAIL, FIRST_NAME.
 - **Data Generator**: The data generator attached to the classification. Empty if no data generator is configured.
@@ -266,7 +266,7 @@ When filtered by a schema or a dataset, the section title displays the active fi
 
 **Masking Classifications List**
 
-- The full list of the masking classifications, with the same columns as in the *Masking Classifications - Policy Details* report.
+- The full list of the masking classifications, sorted alphabetically by the classification name, with the same columns as in the *Masking Classifications - Policy Details* report.
 
 **Classifications without Generators — Summary** and **Dataset Fields Assigned to Classifications without Generators**
 

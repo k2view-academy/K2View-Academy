@@ -8,7 +8,7 @@ While the [Masking Policy Report](TDM_Masking_Policy_Report.md) shows how the ma
 
 The Masking Execution Report can be opened either from the **TDM** application or from the **Reports** application.
 
-**Prerequisite**: The report availability depends on the TDM configuration. The **MASKING_REPORT_FLAG** must be set to **true** in order to report the masking activities of the task executions. Executions that run when this flag is set to false do not report their masking activities and are therefore displayed as *Not Masked/Not Reported* in the report.
+**Prerequisite**: The report availability depends on the TDM configuration. The **MASKING_REPORT_FLAG** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) must be set to **true** in order to report the masking activities of the task executions. From TDM 10.2 onwards, this parameter is set in the Data Generation & Masking tab of the General Parameters window (default: false); before TDM 10.2, it was a Fabric Global. Executions that run when this flag is set to false do not report their masking activities and are therefore displayed as *Not Masked/Not Reported* in the report.
 
 **Data sources**: The report is based on the masking activities reported by the task executions and stored in the **TDM DB**, such as the masked interfaces, datasets and fields, and the masking classifications and data generators applied to each field.
 
@@ -67,7 +67,7 @@ The three pie charts narrow down the executions step by step: from all execution
 
 **Masked Executions by Status** (Pie Chart):
 
-- Shows the proportion (in %) of the masked executions by their execution status: **Completed** vs. **Not Completed** (for example, Stopped or Failed executions).
+- Shows the proportion (in %) of the masked executions by their execution status: **Completed** vs. **Not Completed** (for example, Completed with errors, Stopped or Failed executions).
 
 ### Top 10 Used Masking Classifications
 
@@ -149,7 +149,7 @@ Table showing the following columns:
 - **Task Type**: The task type, for example, Extract, Load, Load & Reserve, or In-place masking.
 - **Processed Data**: Whether the execution processed Entities or Tables.
 - **Source Environment**: The source environment of the execution.
-- **Status**: The execution status, for example, Completed or Stopped.
+- **Status**: The execution status, for example, Completed, Completed with errors or Stopped.
 - **Date**: The execution date.
 - **Number of Sensitive Interfaces**, **Number of Sensitive Datasets**: The number of interfaces and datasets with sensitive fields that were processed by the execution.
 - **Number of Classifications**: The number of masking classifications applied by the execution.

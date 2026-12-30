@@ -53,12 +53,21 @@ The following tabs are displayed at the top of the TDM App:
   - **Task Management** – displays the **Manage Your Tasks** home page for creating and managing tasks.
   - **Execution Dashboard** – displays the execution status of TDM tasks.
 - **Reserved Entities** – displays the list of entities currently reserved in TDM environments.
-- **Settings** – contains TDM administrative settings. Available to Admin and Owner users.
+- **Settings** – contains TDM administrative settings. All users can see the Settings tab and view its windows. Updates are allowed according to the user's [permissions](02_tdm_gui_user_types.md). The General Parameters, Export and Import windows are available to Admin users only.
 - **Reports** – displays the TDM reports. Available to Admin and Environment Owner users.
+- **Tutorials** – displays TDM tutorial videos.
 
 The Settings tab contains the following sub-tabs:
 
 ![tdm navigation](images/tdm_gui_settings_tab.png)
+
+- **Environments** – the [TDM environments](07_tdm_gui_environment_overview.md).
+- **Business Entities** – the [Business Entities](04_tdm_gui_business_entity_window.md).
+- **Systems** – the [systems](05_tdm_gui_product_window.md).
+- **Permission Groups** – the [mapping of Fabric roles to TDM permission groups](02a_permission_group_mapping_window.md).
+- **Data Centers** – the [data centers](03_tdm_gui_data_centers_window.md).
+- **General Parameters** – the [General Parameters window](13b_general_parameters_window.md), which displays and edits the TDM general parameters. Available to Admin users only.
+- **Export** and **Import** – [export and import the TDM setup](13a_tdm_setup_export_import.md). Available to Admin users only.
 
 ### Masking-Only Mode
 

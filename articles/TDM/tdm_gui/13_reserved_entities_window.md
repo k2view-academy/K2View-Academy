@@ -16,7 +16,7 @@ The Reserved Entities window enables the user to view, update, or release the se
 
 ## Limit the Number of the Reserved Entities in the Window
 
-By default, the TDM Portal displays all the reserved entities on the user's environments. It is possible to limit the number of the entities in the window by populating a number in the  **GET_RESERVED_ENTITIES_LIMIT** shared Global imported from the TDM Library (by default, it is populated with zero). 
+By default, the TDM Portal displays all the reserved entities on the user's environments. It is possible to limit the number of the entities in the window by populating a number in the **GET_RESERVED_ENTITIES_LIMIT** [TDM general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#retention-and-reservation-parameters) (by default, it is populated with zero, which displays all the reserved entities). Before TDM 10.2, this parameter was a shared Global. 
 
 ## Selecting Entities for Update or Release
 
@@ -54,5 +54,5 @@ The user can add a note (free text) to the selected entities.
 
 
 
- [![Previous](/articles/images/Previous.png)](12_environment_globals_tab.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](14_task_overview.md)
+ [![Previous](/articles/images/Previous.png)](12_environment_globals_tab.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](13a_tdm_setup_export_import.md)
 

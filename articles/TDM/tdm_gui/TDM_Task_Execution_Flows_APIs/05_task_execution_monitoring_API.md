@@ -16,6 +16,8 @@ TDM_Tasks
 
 Returns the details of the input task execution ID, if populated. When the task execution ID is not populated, the API returns the details of the current or last execution of the given task ID. If the task execution is pending, the API returns only its status. Else, it returns the statistics of the entities handled by the task execution.
 
+The **Task Status** attribute in the output can be one of the following: pending, running, completed, completed with errors, failed or stopped. The **completed with errors** status is returned only when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to true (default).
+
 ### API Input
 
 <table width="900pxl">
@@ -452,6 +454,86 @@ http://localhost:3213/api/wsTaskMonitor/3?executionID=7
         "numOfProcessingRefTables": 0,
         "numberOfNotStartedRefTables": 0
       }
+    }
+  },
+  "errorCode": "SUCCESS",
+  "message": null
+}
+```
+
+## Get the Execution Monitor Details of a Task Execution
+
+### API URL
+
+/executionMonitorDetails
+
+### HTTP Method
+
+POST
+
+### API Category
+
+TDM_ExecutionMonitor
+
+### API Description
+
+Returns the details that are displayed in the [Execution Summary & Monitor](/articles/TDM/tdm_gui/26b_task_execution_monitor.md) window for a given task execution, in a single call. All the sections of the output describe the same snapshot of the execution.
+
+The output has the following sections. Each section has its own **errorCode** and **message**, and its **result** is null if the section failed:
+
+- **history** — the summary of the task execution and a record for each LU, table-level process, and pre or post execution process of the execution, with its status and statistics.
+- **migrateStatus** — the Fabric batch status (mode S) of the batch processes of the execution that have not ended yet. The result is null when all the batch processes have ended.
+- **referenceStats** — the statistics of the tables processed by the execution, by batch, interface, schema and table.
+
+The top-level errorCode is FAILED if any section failed.
+
+### API Input
+
+<table width="900pxl">
+<tbody>
+<tr>
+<td width="200pxl"><strong>Param Name</strong></td>
+<td width="200pxl"><strong>Mandatory</strong></td>
+<td width="500pxl"><strong>Description</strong></td>
+</tr>
+<tr>
+<td valign="top"><strong>taskExecutionId</strong></td>
+<td valign="top">Yes</td>
+<td valign="top">The task execution ID.</td>
+</tr>
+</tbody>
+</table>
+
+### API Input Example
+
+```json
+{
+  "taskExecutionId": 4
+}
+```
+
+### API Output Example
+
+The following example shows the structure of the output:
+
+```json
+{
+  "result": {
+    "history": {
+      "summary": { },
+      "result": [ ],
+      "errorCode": "SUCCESS",
+      "message": null
+    },
+    "migrateStatus": {
+      "result": null,
+      "errorCode": "SUCCESS",
+      "message": null
+    },
+    "referenceStats": {
+      "result": { "batches": [ ] },
+      "errorCode": "SUCCESS",
+      "message": null
     }
   },
   "errorCode": "SUCCESS",

@@ -5,8 +5,9 @@ The TDM Library includes all the utilities required to implement a TDM project a
 - [Shared Objects](#tdm-library---shared-objects)
 - [TDM MTables](#tdm-library---MTables)
 - [TDM LU](#tdm-lu)
-- [TDM_LIBRARY LU](#tdm_library-lu)
+- [TDM Tables Templates](#tdm-tables-templates)
 - [TDM_Table level LU](09_tdm_reference_implementation.md) 
+- [TDM_SetupExport LU](#tdm_setupexport-lu)
 
 The TDM Library must be imported into the Fabric project created for TDM. 
 
@@ -33,6 +34,8 @@ Import and deploy the following [interfaces](/articles/05_DB_interfaces/01_inter
 
     
 
+- **TDM_SETUP_EXPORT_FILES** — added in TDM 10.2. The interface of the temporary folder of the [TDM setup export and import](/articles/TDM/tdm_gui/13a_tdm_setup_export_import.md) files. By default, the folder is ${FABRIC_HOME}/storage/TDM_EXPORT.
+
 - [AI interfaces](17_tdm_ai_generation_implementation.md) — AI DB and Kubernetes interfaces. Starting from TDM V9.0, an integrated AI solution is available for generating synthetic data. The AI-related interfaces must be disabled in case the AI machine is not installed and the AI-based data generation process is not in use.
 
 ### Shared Globals
@@ -42,21 +45,23 @@ From TDM V9.4 onwards, the TDM shared Globals are split into two files:
 - **Core Globals** (Implementation/SharedObjects/Java/src/com/k2view/cdbms/usercode/common/TDM/CoreGlobals/SharedGlobals.java) — this file contains internal TDM Globals that should **not** be overridden by the implementation; the file is overridden by the TDM upgrade.
 - **Shared Globals** (Implementation/SharedObjects/Java/src/com/k2view/cdbms/usercode/common/TDM/SharedGlobals.java) — this file contains TDM Globals that can be edited by implementation (e.g., TDMDB_SCHEMA Global). The TDM upgrade merges any new Globals (if present) into this file but does not override the existing values.
 
+From TDM 10.2 onwards, the following Globals have moved to the [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) and are set in **Settings** > **General Parameters** in the TDM App: MAX_NUMBER_OF_ENTITIES_IN_LIST, TDM_SUMMARY_REPORT_LIMIT, TDM_BATCH_LIMIT, TDM_REF_UPD_SIZE, TDM_POPULATE_JMX_STATS, POP_FULL_LU_HIERARCHY_IN_TDM_LU, SUPPRESS_TABLE_LEVEL_SUPPRESS_FILE_SYSTEMS, COMBO_MAX_COUNT, TDM_DELETE_TABLES_PREFIX, TDM_PARAMETERS_SEPARATOR, MASKING_REPORT_FLAG, GET_RESERVED_ENTITIES_LIMIT, SYNTHETIC_ENVIRONMENT, AI_ENVIRONMENT, AI_DB_INTERFACE, CREATE_AI_K2SYSTEM_DB, TDM_LU_RETENTION_PERIOD_TYPE and TDM_LU_RETENTION_PERIOD_VALUE. Note that Global values that were overridden in the project are **not** migrated by the upgrade. Review these parameters after the upgrade and set them again in the General Parameters window, if needed.
+
 
 
 #### SEQ_CACHE_INTERFACE Global
-A new Global, SEQ_CACHE_INTERFACE, was introduced in TDM V8.1. This Global is populated with the DB interface of the k2masking DB (PostgreSQL or Cassandra) and must be aligned with the Fabric System DB. From TDM V9.0 onwards, TDM sets the POSTGRESQL_ADMIN as a default value for this Global:
+A new Global, SEQ_CACHE_INTERFACE, was introduced in TDM V8.1. This Global is populated with the DB interface of the k2masking DB (PostgreSQL or Cassandra) and must be aligned with the Fabric System DB. From TDM V9.0 onwards, TDM sets the **TDM** interface as a default value for this Global:
 - If you use Cassandra as the Fabric System DB, you must edit the SEQ_CACHE_INTERFACE Global and update its value to DB_CASSANDRA.
 - If you wish to use the PostgreSQL DB as Fabric's system DB, do the following:
-    - Open Fabric’s config.ini file and edit the [system_db] section’s attributes, including the SYSTEM_DB_DATABASE attribute to be aligned with the POSTGRESQL_ADMIN DB interface. 
+    - Open Fabric’s config.ini file and edit the [system_db] section’s attributes, including the SYSTEM_DB_DATABASE attribute to be aligned with the DB interface set in this Global. 
 
 #### TDMB_SCHEMA Global
 
 - This Global holds the TDM DB schema name. By default, it is populated with **public**. Edit it if you wish to create a schema other than 'public' for the TDM DB. 
 - Always restart Fabric after updating this Global.
 
-#### POP_FULL_LU_HIERARCHY_IN_TDM_LU Global
-By default, this Global is set to **true**. Set it to **false** to exclude the entity hierarchy when synchronizing task executions to the TDM LU. Excluding the hierarchy prevents duplicate records when child entities participate in multiple parent-child relationships.
+#### POP_FULL_LU_HIERARCHY_IN_TDM_LU Parameter
+From TDM 10.2 onwards, this setting is a [TDM general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) and is no longer a Global. By default, this parameter is set to **true**. Set it to **false** to exclude the entity hierarchy when synchronizing task executions to the TDM LU. Excluding the hierarchy prevents duplicate records when child entities participate in multiple parent-child relationships.
 
 ### Shared Functions
 
@@ -90,7 +95,7 @@ The following MTables have been added to the **References** by the TDM Library. 
 <p>Defines the interface name and the SQL query, or alternatively the Broadway flow, to generate the entity list when running a task with a Predefined entity list selection method for the entity's subset; one record per LU and environment name. The environment can be empty.</p>
 </td>
 <td valign="top" width="400pxl">
-<p>Populate this table for each Logical Unit. A separate record must be created for each Logical Unit in the Fabric project, apart from TDM, TDM_LIBRARY, and the dummy LU of the post-execution processes. &nbsp;</p>
+<p>Populate this table for each Logical Unit. A separate record must be created for each Logical Unit in the Fabric project, apart from the TDM product LUs (TDM, TDM_TableLevel and TDM_SetupExport) and the dummy LU of the post-execution processes. &nbsp;</p>
 <p>If there is a need to define a query per source environment, populate the source environment name and create a separate record for each Logical Unit and source_env_name combination. Otherwise, leave the source environment empty.</p>
 
    <p><strong>Example 1:</strong></p>
@@ -125,6 +130,7 @@ The following MTables have been added to the **References** by the TDM Library. 
 <li>version_ind = false </li>
 <li>query_format = CONCAT(&lt;source_env_name&gt;,'_',&lt;entity_id&gt;)</li>
   </ul>
+<p>Note that the examples use the default LUI separator, '_'. If the <a href="/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#lui-separator-parameters">IID_SEPARATOR</a> general parameter is set to a different value, use this value in the query_format.</p>
 </td>
 </tr>
 <tr>
@@ -215,10 +221,20 @@ The following MTables have been added to the **References** by the TDM Library. 
     <td>Defines the list of the TDM DB tables to be cleaned up by the TDM cleaning-up process. This table defines the Delete statement on each table and a cleanup indicator indicates whether the table should be cleaned up by the TDM cleaning-up process.</td> 
      <td>
          <p>Set the cleanup_ind field to FALSE to exclude a table from the cleanup process.</p>
-        <p>Edit the OVERRIDE_CLEANUP_RETENTION_PERIOD parameter for the relevant TDM tables to override the default cleanup retention period.</p>
+        <p>Edit the OVERRIDE_CLEANUP_RETENTION_PERIOD field for the relevant TDM tables to override the default cleanup retention period. From TDM 10.2 onwards, the value of this field is in days.</p>
         <p>Additional TDM tables can be added to the cleanup configuration, and the corresponding DELETE statements can be customized as needed.</p>
      </td> 
     </tr>    
+<tr>
+    <td valign="top" width="200pxl"><p><h5>TDMErrorFriendlyMessages</p></td>
+    <td>Added in TDM 10.2. Defines the user-friendly messages that the TDM App displays for common execution errors.</td>
+    <td>Add records to define messages for the project's errors. Click for more information about <a href="12_tdm_error_handling_and_statistics.md#user-friendly-error-messages">user-friendly error messages</a>.</td>
+</tr>
+<tr>
+    <td valign="top" width="200pxl"><p><h5>TDMSetupExportValidations</p></td>
+    <td>Added in TDM 10.2. Defines the validations of the <a href="/articles/TDM/tdm_gui/13a_tdm_setup_export_import.md">TDM setup import</a>.</td>
+    <td>A product MTable. No changes are needed.</td>
+</tr>
 </tbody>
 </table>
 
@@ -243,10 +259,12 @@ The TDM Logical Unit must be deployed to the Fabric project. It has the followin
 
 ### Set TTL (Time To Live) on the TDM LUIs
 
-TDM enables setting TTL (Time To Live) on the TDM LUIs. The default TTL period is 10 days. The TDM LUI's TTL depends on the following **shared Globals** (imported from the TDM Library):
+TDM enables setting TTL (Time To Live) on the TDM LUIs. The default TTL period is 10 days. The TDM LUI's TTL depends on the following [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#retention-and-reservation-parameters). From TDM 10.2 onwards, they are displayed as **Execution details retention period** in the Retention & Reservation tab of the General Parameters window. Before TDM 10.2, they were shared Globals.
 
-- **TDM_LU_RETENTION_PERIOD_TYPE** — by default, it is populated by 'Days'. This Global can have one of the following values: Minutes, Hours, Days, Weeks or Years.
-- **TDM_LU_RETENTION_PERIOD_VALUE** — by default, it is populated with the value 10. **Populate this Global with either zero or an empty value to avoid setting a TTL on the TDM LUIs**.
+- **TDM_LU_RETENTION_PERIOD_TYPE** — by default, it is populated by 'Days'. This parameter can have one of the following values: Minutes, Hours, Days, Weeks or Years.
+- **TDM_LU_RETENTION_PERIOD_VALUE** — by default, it is populated with the value 10. The task execution does not set a TTL on the TDM LUIs when this value is zero or empty.
+
+<!-- TODO: The General Parameters window validates TDM_LU_RETENTION_PERIOD_VALUE as a number greater than 0 and rejects an empty value, so the TTL can no longer be disabled from the window, although the backend still skips the TTL when the value is 0 or empty. Product decision needed. -->
 ​    
 
 ### TDM Deploy Flow
@@ -257,7 +275,7 @@ The **deploy.flow** process runs the following activities upon the TDM LU deploy
 - Creating the k2masking keyspace in Cassandra, if it does not already exist.
 - TDM V7.6 has added creation of the TDM PostgreSQL DB: The TDM deploy flow creates the TDM DB tables, sequences, views and functions.
 - Note:
-    - TDM V8.0 has added the environment's deployment if the **TDM_DEPLOY_ENVIRONMENTS** Global is set to **true**. This Global is set to **false**, by **default**. The environment's file is taken from the project directory. If you wish to deploy the environments to Fabric, set the TDM_DEPLOY_ENVIRONMENTS to true. 
+    - TDM V8.0 has added the environment's deployment if the **TDM_DEPLOY_ENVIRONMENTS** Global is set to **true**. This Global is set to **true**, by **default**. The environment's file is taken from the project directory. If you do not wish to deploy the environments to Fabric, set the TDM_DEPLOY_ENVIRONMENTS to false. 
 
 
 ### TDM LU Deployment
@@ -270,11 +288,13 @@ Notes:
 - The apps.json file in the TDM LU overrides the list of web applications in Fabric. Open the file and edit it before the TDM LU deployment, if needed.
 
 
-## TDM_LIBRARY LU
+## TDM Tables Templates
 
-The TDM_LIBRARY LU holds utilities that must be copied to the project's LUs. These utilities are described below.
+Before TDM 10.2, the TDM_LIBRARY LU held the TDM tables that had to be copied to the project's LUs. **TDM 10.2 has removed the TDM_LIBRARY LU**. Its tables (FABRIC_TDM_ROOT, LU_PARAMS and TDM_BE_IIDS) and their populations are now provided as templates under **SharedObjects/Templates/TDM/TDMTables/**. The template files have the **.temp** suffix.
 
-It is recommended to duplicate the TDM_Library LU and use it as a template when creating a new LU in a TDM project.
+The [TDMLUInitBasedOnFabric flow](05_tdm_lu_implementation_general.md#ii-adding-the-tdm-setup-to-the-lu) copies these tables to the LU (copyTDMTables.flow) and adds the ROOT_TABLE_NAME and ROOT_COLUMN_NAME Globals to the LU (copyGlobalsTDM.flow).
+
+The upgrade to TDM 10.2 removes the TDM_LIBRARY LU from the project (RemoveTDMLibraryLU and DropTDMLibraryLU).
 
 ### Globals
 
@@ -386,6 +406,10 @@ It is recommended to duplicate the TDM_Library LU and use it as a template when 
 ## TDM_TableLevel LU
 
 Starting from TDM V9.0, extracted tables are stores in a new LU — TDM_TableLevel. Each table is stored as a separate LUI. For more information, read [Tables Implementation](09_tdm_reference_implementation.md).
+
+## TDM_SetupExport LU
+
+Added in TDM 10.2. This LU stores the [TDM setup exports and imports](/articles/TDM/tdm_gui/13a_tdm_setup_export_import.md). Each export, and each uploaded import file, is stored as a separate LUI, together with its metadata. Deploy this LU to Fabric to enable the TDM setup export and import.
 
 
 [![Previous](/articles/images/Previous.png)](03_tdm_fabric_implementation_flow.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](05_tdm_lu_implementation_general.md)

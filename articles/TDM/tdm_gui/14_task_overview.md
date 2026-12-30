@@ -169,6 +169,8 @@ During task creation, the creator can restrict execution to:
 - Specific named users or Fabric roles
 - All users who are assigned to TDM environments with permission sets that allow task execution.
 
+Note that when the **ALLOW_TESTER_ASSIGN_TASK_TO_OTHERS** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#assigning-tasks-to-other-users-by-testers) is set to false, a tester who creates a task can restrict its execution only to themselves or to their own Fabric roles. Click for more information about [Testers](02_tdm_gui_user_types.md#tester).
+
 
 This permission model integrates directly with Fabric roles, so access follows the same identity framework used across the K2View platform.
 
@@ -238,4 +240,4 @@ The classic TDM workflow is still there for those who want it. Simplified execut
 
 
 
- [![Previous](/articles/images/Previous.png)](13_reserved_entities_window.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](14_task_management_window.md)
+ [![Previous](/articles/images/Previous.png)](13b_general_parameters_window.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](14_task_management_window.md)

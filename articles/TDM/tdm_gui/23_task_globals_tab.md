@@ -19,6 +19,8 @@ Click **Add variable** to set a variable value on the task. The following pop-up
 - **Logical unit** (required) — select either a specific LU name or 'ALL' to impact all the task's LUs.
 - **Variable value** — the default value is displayed. You can set a different value on the variable.
 
+**Note:** From TDM 10.2 onwards, several former Fabric Globals, for example, MASKING_REPORT_FLAG and TDM_BATCH_LIMIT, are [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals). They cannot be set as task variables, and a task that adds them is not saved.
+
 ## Add Parameters at Execution
 
 The task creator can check the **Add parameters at execution** checkbox to allow the task runner to add new variable overrides at execution time, in addition to any variables already defined in the task. If this checkbox is unchecked, the task runner cannot add new variables at execution.

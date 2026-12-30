@@ -53,7 +53,7 @@ Task execution IDs 11 and 15 extract and create a data snapshot of Customer 1 fr
 
 #### Rule-based Generation
 
-The LUI format of each generated entity is identical to the default format. The concatenated source environment is the dummy environment named Synthetic (the name is set in the SYNTHETIC_ENVIRONMENT Global), which is used for identifying rule-based generated entities. 
+The LUI format of each generated entity is identical to the default format. The concatenated source environment is the dummy environment named Synthetic (the name is set in the SYNTHETIC_ENVIRONMENT [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#data-generation-parameters)), which is used for identifying rule-based generated entities. 
 
 **Example:**
 
@@ -73,14 +73,14 @@ The AI process generates entities with numeric IDs. The TDM process, which impor
 
 Notes:
 
-- The dummy AI environment name is set in the AI_ENVIRONMENT Global.
+- The dummy AI environment name is set in the AI_ENVIRONMENT [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#data-generation-parameters).
 - The mapping between the generated entity ID and the Fabric LUI is saved in the **tdm_ai_gen_iid_mapping** TDM DB table.
 
 ### TDM Separator
 
-By default, **an underscore** is used as the separator between the Source Environment and the Entity ID (IID). A different separator can be configured in the [TDM_GENERAL_PARAMETERS TDM DB](/articles/TDM/tdm_architecture/02_tdm_database.md#tdm_general_parameters) table. Populate the **param_name** using the **iid_separator** and the **param_value** with the separator's value.   
+The separator between the parts of the LUI, such as the Source Environment and the Entity ID (IID), is set in the **IID_SEPARATOR** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#lui-separator-parameters), displayed as **Entity ID (LUI) separator**. By default, it is set to **an underscore** ('_'). To set a different separator, edit the parameter in **Settings** > **General Parameters** in the TDM App. The separator must be a single character and cannot be a single quote.
 
-Note that you must restart Fabric after adding the IID separator to the TDM_GENERAL_PARAMETERS table in order for the new separators to be stored in cache.
+A Fabric restart is not needed after the separator is changed. TDM caches the value for up to 60 seconds, so the new separator is applied within 60 seconds.
 
 
 

@@ -21,6 +21,8 @@ The Environment Variable window in the Environment window holds the following se
 - **Logical Unit**, can be populated with 'ALL'. 
 - **Variable Value**,  a Global variable can have a different value in each environment. 
 
+**Note:** From TDM 10.2 onwards, several TDM Globals have moved to the [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals), for example, MAX_NUMBER_OF_ENTITIES_IN_LIST and TDM_BATCH_LIMIT. These TDM system parameters cannot be set as environment variables. An attempt to set one of them is rejected with the error "&lt;name&gt; is a TDM system parameter; set it in General Parameters". The upgrade to TDM 10.2 deletes the existing environment variables that override these parameters.
+
 
 
  [![Previous](/articles/images/Previous.png)](11_environment_products_tab.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](13_reserved_entities_window.md)

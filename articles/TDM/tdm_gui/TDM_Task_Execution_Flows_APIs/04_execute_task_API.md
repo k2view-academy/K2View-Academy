@@ -113,7 +113,7 @@ The following override parameters can be set in the **overrideParameters** objec
 </tr>
 <tr>
 <td valign="top"><strong>TASK_GLOBALS</strong></td>
-<td valign="top">A map of Global variable (task variable) names and their override values. If a Global's value is a JSON, add a backslash to the values (see Example 1).</td>
+<td valign="top">A map of Global variable (task variable) names and their override values. If a Global's value is a JSON, add a backslash to the values (see Example 1). Note that the <a href="/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals">TDM general parameters</a> that replaced Fabric Globals in TDM 10.2 are not overridden, even if they are sent in this map.</td>
 <td valign="top">All tasks</td>
 </tr>
 <tr>
@@ -153,7 +153,7 @@ The following override parameters can be set in the **overrideParameters** objec
 </tr>
 <tr>
 <td valign="top"><strong>SELECTION_METHOD</strong></td>
-<td valign="top"><i>New in TDM 10.1.</i> Overrides the task's selection method. Only the following values are supported:<ul><li>'L' - Entity list. Requires ENTITY_LIST.</li><li>'ALL' - Predefined entity list.</li><li>'R' - Random selection. Requires NO_OF_ENTITIES.</li><li>'C' - Custom logic. Requires NO_OF_ENTITIES. CUSTOM_LOGIC_FLOW and CUSTOM_LOGIC_LU_NAME must be set either in the override parameters or in the task definition.</li></ul></td>
+<td valign="top"><i>New in TDM 10.1.</i> Overrides the task's selection method. Only the following values are supported:<ul><li>'L' - Entity list. Requires ENTITY_LIST.</li><li>'ALL' - Predefined entity list. Not supported for clone tasks: the API rejects this value when the task generates clones of an entity.</li><li>'R' - Random selection. Requires NO_OF_ENTITIES.</li><li>'C' - Custom logic. Requires NO_OF_ENTITIES. CUSTOM_LOGIC_FLOW and CUSTOM_LOGIC_LU_NAME must be set either in the override parameters or in the task definition.</li></ul></td>
 <td valign="top">Entity-based tasks</td>
 </tr>
 <tr>

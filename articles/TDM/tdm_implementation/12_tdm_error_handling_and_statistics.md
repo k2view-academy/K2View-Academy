@@ -29,11 +29,35 @@ If a record needs to be rejected - instead of failing an entire entity - replace
 
 [Click to learn how to use the ErrorHandling Actor](/articles/19_Broadway/actors/06_error_handling_actors.md#how-do-i-use-the-errorhandler-actor).
 
+### Table-Level Errors
+
+From TDM 10.2 onwards, the errors of table-level executions are written to the **task_exe_error_detailed** table in a compact form:
+
+- One record is created for each distinct error per partition and table.
+- The **error_count** column holds the number of occurrences of the error.
+- The **sample_keys** column holds sample keys of the failed records. The number of sample keys is set in the **TDM_TABLE_LEVEL_MAX_ERROR_SAMPLES** Global of the TDM_TableLevel LU (default: 5).
+- At most 50 distinct errors are recorded for each partition. The remaining errors are aggregated.
+
+### Execution Status
+
+From TDM 10.2 onwards, a task execution that ends with failed entities, tables or processes gets the **Completed with errors** status. This status is set when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to **true** (default). Click for more information about the [task execution status](/articles/TDM/tdm_gui/26_task_execution.md#task-execution-status).
+
+### User-Friendly Error Messages
+
+From TDM 10.2 onwards, the TDM App displays common errors as user-friendly messages. The messages are defined in the **TDMErrorFriendlyMessages** MTable. Each record defines a message and the errors it matches:
+
+- An error matches a record by its **error_code**, by its **match_pattern** (a regular expression that is matched to the error text, not case-sensitive), or by both.
+- If an error matches several records, the record with the lowest **priority** value is used.
+- The message can include **$1** to **$9**, which are replaced by the groups captured by the match_pattern, and **{original}**, which is replaced by the original error.
+- The **interface_type** field is not used for matching.
+
+Add records to this MTable to define messages for the project's errors, and deploy the References to Fabric.
+
 ### How Do I Gather Statistics in TDM?
 
 #### TDM Task Execution Report
 
-The [task execution report](/articles/TDM/tdm_gui/27_task_execution_history.md#generating-a-task-execution-summary-report) includes the Statistics Report tab that compares the number of records in each table in the source and target environments.  
+The [task execution report](/articles/TDM/tdm_gui/28_task_execution_dashboard.md) includes the Statistics Report tab that compares the number of records in each table in the source and target environments.  
 
 The TDM library includes the **StatsLoader** Broadway Actor that populates the statistics data into **task_exe_stats_detailed** TDM DB table. The generated load flows include the following 2 Broadway Actors:
 
@@ -80,11 +104,11 @@ TDM 7.6 adds the following customized JMX metrics in order to have a better moni
 
 **Implementation Guidelines** 
 
-Set the **POPULATE_JMX_STATS** shared Global to **true** to enable the execution of **populationJMX** population flow on TASK_EXECUTION TDM LU table.
+Set the **TDM_POPULATE_JMX_STATS** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) to **true** to enable the execution of **populationJMX** population flow on TASK_EXECUTION TDM LU table. Before TDM 10.2, this setting was a shared Global.
 
 Notes:
 
 - Each task execution is accumulated as one execution even if the task contains multiple LUs.
-- TDM 8.0 required adding the fnTDMJMXStats enrichment function to the TDM LU (TASK_EXECUTION LU table) to enable the TDM customized JMX metrics. TDM 8.1 does not require this manual edit of the TDM LU schema. Instead, you need to set the **POPULATE_JMX_STATS** Global to **true**. 
+- TDM 8.0 required adding the fnTDMJMXStats enrichment function to the TDM LU (TASK_EXECUTION LU table) to enable the TDM customized JMX metrics. TDM 8.1 does not require this manual edit of the TDM LU schema. Instead, you need to set the **TDM_POPULATE_JMX_STATS** parameter to **true**. 
 
 [![Previous](/articles/images/Previous.png)](10_tdm_generic_broadway_flows.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](11c_predefined_entity_list.md)

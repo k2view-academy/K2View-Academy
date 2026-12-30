@@ -188,11 +188,13 @@ GET
 
 ### API Category
 
-TDM_Tasks
+TDM_TasksManagment
 
 ### API Description
 
-Returns the list of available tasks for a user within a specified task group, based on the user's permission group (admin, owner, or tester) and their TDM environment permissions. Results include task metadata such as the display type, editable status, and whether the task is marked as a favourite.
+Returns the list of available tasks for a user within a specified task group, based on the user's permission group (admin, owner, or tester) and their TDM environment permissions. Results include task metadata such as the display type, editable status, task status, and whether the task is marked as a favourite.
+
+By default, only active tasks are returned. Use the **mode** parameter to also return inactive tasks: deleted tasks and old task versions. Inactive tasks are read-only: they are returned with **hold_task**=true and **can_edit_task**=false, after the active tasks.
 
 ### API Input
 
@@ -210,6 +212,12 @@ Returns the list of available tasks for a user within a specified task group, ba
 <td>Number (query parameter)</td>
 <td>The unique identifier of the task group.</td>
 </tr>
+<tr>
+<td><strong>mode</strong></td>
+<td>No</td>
+<td>String (query parameter)</td>
+<td>The status of the returned tasks: <strong>Active</strong> (default), <strong>Inactive</strong> or <strong>Both</strong>.</td>
+</tr>
 </tbody>
 </table>
 
@@ -226,7 +234,19 @@ Returns the list of available tasks for a user within a specified task group, ba
       "can_edit_task": true,
       "can_create_task": true,
       "hold_task": false,
-      "favorite": false
+      "favorite": false,
+      "task_status": "Active"
+    },
+    {
+      "task_id": 12,
+      "task_title": "Extract customers",
+      "display_task_type": "Extract",
+      "task_last_updated_date": "2026-05-03 11:42:10.215",
+      "can_edit_task": false,
+      "can_create_task": true,
+      "hold_task": true,
+      "favorite": false,
+      "task_status": "Inactive"
     }
   ],
   "errorCode": "SUCCESS"
@@ -269,7 +289,7 @@ The request body is a JSON object with the following optional filtering paramete
 <tr>
 <td><strong>text</strong></td>
 <td>Free text string</td>
-<td>Free-text search. Matches against task title, task description, task group name, and task group description (case-insensitive).</td>
+<td>Free-text search. Matches against task title, task description, task group name, and task group description (case-insensitive). A numeric search text also matches the task IDs that start with it.</td>
 </tr>
 <tr>
 <td><strong>taskTypes</strong></td>
@@ -291,9 +311,15 @@ The request body is a JSON object with the following optional filtering paramete
 <li>AI_BASED_GENERATE_AND_LOAD</li>
 <li>LOAD_RULE_BASED_GENERATED_ENTITIES</li>
 <li>LOAD_AI_BASED_GENERATED_ENTITIES</li>
+<li>CLONE_ENTITIES</li>
 </ul>
 </td>
 <td>Filter by task type. Multiple values are treated as a logical OR (any match is included).</td>
+</tr>
+<tr>
+<td><strong>taskIds</strong></td>
+<td>Array of numbers</td>
+<td>Filter by task ID. Multiple values are treated as a logical OR.</td>
 </tr>
 <tr>
 <td><strong>sourceEnvironmentIds</strong></td>
@@ -394,7 +420,8 @@ Results are grouped by task group name:
         "can_edit_task": true,
         "can_create_task": true,
         "hold_task": false,
-        "favorite": false
+        "favorite": false,
+        "task_status": "Active"
       }
     ],
     "Product predefined tasks": [
@@ -406,7 +433,8 @@ Results are grouped by task group name:
         "can_edit_task": true,
         "can_create_task": true,
         "hold_task": false,
-        "favorite": false
+        "favorite": false,
+        "task_status": "Active"
       }
     ]
   },

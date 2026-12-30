@@ -23,6 +23,8 @@ Admins usually also define the [TDM implementation in Fabric](/articles/TDM/tdm_
 - Attach [environment owners](08_environment_window_general_information.md#environment-owners) to each environment.
 - Define [permission sets](10_environment_roles_tab.md) in each environment and define permissions per permission set.
 - View and download the [TDM reports](TDM_Dashboard_User_Guide.md).
+- Edit the [TDM general parameters](/articles/TDM/tdm_gui/13b_general_parameters_window.md) in the General Parameters window.
+- [Export and import the TDM setup](13a_tdm_setup_export_import.md). These activities are available to Admin users only.
 
 ## Owner 
 
@@ -48,6 +50,8 @@ TDM 10 supports two types of Testers, based on the **Allow Task Creation** setti
 
 - **Testers with Allow Task Creation enabled** – Experienced testers who can create, edit, and execute TDM tasks based on their TDM environment's permission set. They can also designate task executions to other users.
 - **Testers with Allow Task Creation disabled** – Testers who can only execute pre-created tasks that have been designated to them. They can edit some execution parameters when running a task, but cannot create or delete tasks.
+
+The **ALLOW_TESTER_ASSIGN_TASK_TO_OTHERS** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#assigning-tasks-to-other-users-by-testers) (default: true) indicates whether testers can assign their tasks to other users. When it is set to false, a tester can assign a task only to **Me** and to the tester's own Fabric roles: the **All users** option and the custom user ID are disabled, the list of roles includes only the tester's roles, and the task save API rejects other assignments. This parameter does not apply to Admin and Owner users.
 
 ## Permission Groups Mapping
 

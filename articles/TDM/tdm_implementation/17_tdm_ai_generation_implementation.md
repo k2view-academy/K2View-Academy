@@ -29,12 +29,12 @@ The following diagram describes the execution of the AI training task:
 
 ## Implementation Steps
 
-### AI Globals
+### AI Parameters
 
-The following shared Globals have been added to the AI-based data generation:
+The following [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#data-generation-parameters) are used by the AI-based data generation. From TDM 10.2 onwards, they are set in the Data Generation & Masking tab of the General Parameters window in the TDM App. Before TDM 10.2, they were shared Globals.
 
 - **AI_DB_INTERFACE** — the name of the AI DB interface. The default value is **AI_DB**. 
-- **CREATE_AI_K2SYSTEM_DB** — this global indicates whether the TDM deploy flow should create the AI K2system tables if they do not already exist. The default value is **false**. Set this Global to **true** to implement AI-based data generation.
+- **CREATE_AI_K2SYSTEM_DB** — this parameter indicates whether the TDM deploy flow should create the AI K2system tables if they do not already exist. The default value is **false**. Set this parameter to **true** to implement AI-based data generation.
 - **AI_ENVIRONMENT** — this is the name of the AI dummy environment. The default value is **AI**. 
 
 ###  AI Interfaces
@@ -103,7 +103,7 @@ Edit the required parameters in this table.
 ### K2system Tables 
 
 - Creation of the K2system tables:
-     - This shall be done by the TDM deploy flow if the CREATE_AI_K2SYSTEM_DB global is set to true.
+     - This shall be done by the TDM deploy flow if the CREATE_AI_K2SYSTEM_DB general parameter is set to true.
      - The **TDM AI task** and **AI job** populate the following created tables:
        
        - Task_executions: This table stores all task executions for all task types.

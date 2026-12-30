@@ -17,13 +17,24 @@ The pre and post execution processes that are available for tasks, are defined i
 
 ## How to Add a Pre/Post Execution Process?
 
-Click the **Add Process** button in the Pre execution process or Post execution process tab. A pop-up window opens with a searchable list of available processes. Check the processes you want to add and click **+ Add**:
+Click the **Add Process** button in the Pre execution process or Post execution process tab. A pop-up window opens with a searchable list of available processes. Check the processes you want to add and click **+ Add**. Then set the [On error](#on-error-setting) setting of each added process:
 
 ![add pre exe process](images/task_add_pre_exe_process.png)
 
-The selected processes are displayed in a table with their execution order as set in the task's BE. The execution order is displayed for view only:
+The selected processes are displayed in a table with their execution order as set in the task's BE and their **On error** setting. The execution order is displayed for view only:
 
 ![pre exe processes 2](images/task_pre_exe_processes.png)
+
+If a process has mandatory input parameters, populate them. A task whose pre or post execution process has an empty mandatory input parameter cannot be saved. This validation is done both in the task window and by the task APIs.
+
+## On Error Setting
+
+From TDM 10.2 onwards, each pre and post execution process of a task has an **On error** setting, which defines how the task execution handles a failure of the process:
+
+- **Continue** (default) — the task execution continues after the process fails.
+- **Stop & fail** — the task execution stops when the process fails, and its status is set to **Failed**. The LUs, tables and processes that have not started yet are set to failed.
+
+The setting is saved in the **fail_task_on_error** column of the [TASKS_EXE_PROCESS](25_task_tdmdb_tables.md) TDM DB table. In the [task execution window](26_task_execution_window.md), the On error setting is displayed for view only.
 
 ## Lock Icons
 

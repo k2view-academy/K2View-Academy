@@ -15,6 +15,8 @@
 <li><a href="11_environment_products_tab.md">Environment Systems Tab</a></li>   
 <li><a href="12_environment_globals_tab.md">Environment Variables Tab</a></li>  
 <li><a href="13_reserved_entities_window.md">Reserved Entities Window</a></li>  
+<li><a href="13b_general_parameters_window.md">General Parameters Window</a></li>
+<li><a href="13a_tdm_setup_export_import.md">TDM Setup Export and Import</a></li>
 <li><a href="14_task_overview.md">TDM Task Overview</a></li>
 <li><a href="14_task_management_window.md">Task Management Window</a></li>
 <li><a href="/articles/TDM/tdm_agent/README.md">TDM Agent - AI Helper</a></li>    
@@ -28,7 +30,7 @@
 <li><a href="20_task_provision_tables.md">How to Provision Tables from a Source Environment</a></li>     
 <li><a href="26_task_execution_window.md">Task Execution Window</a></li>    
 <li><a href="26_task_execution.md">Task Execution Process</a></li> 
-<li><a href="27_task_execution.md">Task Execution History Monitor</a></li>
+<li><a href="26b_task_execution_monitor.md">Task Execution Monitor</a></li>
 <li><a href = "28_task_execution_dashboard.md">Execution Dashboard Window</a></li>    
 <li><a href="25_task_tdmdb_tables.md">Task - TDM DB Tables</a></li> 
 <li><a href="TDM_Task_Execution_Flows_APIs/README.md">TDM - Task Execution Using APIs</a></li>    

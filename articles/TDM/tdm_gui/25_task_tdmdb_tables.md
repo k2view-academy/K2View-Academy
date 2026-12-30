@@ -33,7 +33,7 @@ This table holds all [TDM tasks](14_task_overview.md) defined in  the TDM Portal
 
   ### Task Status
 
-  - **task_status**: each task is created in **Active** task_status. Deleted tasks have an **Inactive** task_status and are not physically deleted from this table.
+  - **task_status**: each task is created in **Active** task_status. Deleted tasks have an **Inactive** task_status and are not physically deleted from this table. When the [CREATE_NEW_TASK_VERSION_ON_UPDATE](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#additional-task-parameters) general parameter is set to true, updating a task creates a new task version, and the previous version gets the **Inactive** task_status. Inactive tasks are read-only in the TDM App and in the task APIs, and their executions are displayed in the [Execution Dashboard](28_task_execution_dashboard.md).
   - **task_execution_status**: 
     - **Active** - the task can be executed.
     - **onHold** - [pause the task](/articles/TDM/tdm_gui/26_task_execution.md#holding-task-execution) and set it to On Hold.
@@ -44,7 +44,7 @@ This table holds all [TDM tasks](14_task_overview.md) defined in  the TDM Portal
 These columns are used by the TDM task execution process for [creating the entities list of the root LUs](/articles/TDM/tdm_architecture/03a_task_execution_building_entity_list_on_tasks_LUs.md#root-lus) for each task: 
 
   - **selection method**: populated based on the task's data type (entities or tables) and the subset selection method. 
-  - **clone_ind**: this field is set to **true** if the task needs to [clone an entity](17a_task_target_component_entities.md#generate-clones-for-an-entity).
+  - **clone_ind**: this field is set to **true** if the task needs to [clone an entity](17a_task_target_component_entities.md#generate-clones-of-an-entity).
   - **num_of_entities**: number of provisioned entities.
   - **selection_param_value**: populated when the task selection method is either Entity List, Business Parameters, or Custom Logic selection methods:
 
@@ -174,6 +174,8 @@ This table holds the LUs list of each task. A separate record is created for eac
 -------------------------
 
 This table holds a task's [pre and post execution processes](21_task_pre_and_post_execution_processes.md). A new record is created for each pre or post execution process.
+
+From TDM 10.2 onwards, the **fail_task_on_error** column holds the [On error](21_task_pre_and_post_execution_processes.md#on-error-setting) setting of the process: **false** for Continue (default) and **true** for Stop & fail.
 
 ## TASK_GLOBALS
 

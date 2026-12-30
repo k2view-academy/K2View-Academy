@@ -30,7 +30,9 @@ The target table contains the list of target IDs required for both deleting the 
 
 ### Generating Target Tables
 
-Generating target LU tables and delete flows is done automatically by the [**TDMLuInitBasedOnFabric flow**](05_tdm_lu_implementation_general.md#ii-adding-the-tdm-setup-to-the-lu) when its **CREATE_DELETE_TABLES** input parameter is set to **true**. The names of these LU tables are controlled by the **TDM_DELETE_TABLES_PREFIX** shared Global, which uses **TAR_** prefix by default. To change the prefix, update this shared Global and redeploy the LU **before** running the flow.
+Generating target LU tables and delete flows is done automatically by the [**TDMLuInitBasedOnFabric flow**](05_tdm_lu_implementation_general.md#ii-adding-the-tdm-setup-to-the-lu) when its **CREATE_DELETE_TABLES** input parameter is set to **true**. The names of these LU tables are controlled by the **TDM_DELETE_TABLES_PREFIX** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals), which uses **TAR_** prefix by default. To change the prefix, update this parameter in the General Parameters window of the TDM App **before** running the flow. Before TDM 10.2, this prefix was set in a shared Global.
+
+Note that by default, the flow does not create target tables for LU tables that are not linked to the root table. To create target tables for these tables, set the **CREATE_DELETE_TABLES_FOR_INDEPENDENT_TABLES** input parameter of the flow to **true**.
 
 
 ### Adding a Decision Function to Target LU Tables

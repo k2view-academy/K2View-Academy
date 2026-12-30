@@ -118,9 +118,9 @@ The task replaces the sequences (IDs) of each replica in order to avoid duplicat
 
 You can check the Reserve action only or check it with the Load action to reserve the loaded entities. Note that if only the **Reserve** action checkbox is checked, then the **Source component is disabled** since the task reserves the entities only for the target environment.
 
-The **reservation period** needs to be set for the reserved entities. The maximum number of days of a reservation period is set in the **tdm_general_parameters** TDB DB table in the **MAX_RESERVATION_DAYS_FOR_TESTER** parameter.
+The **reservation period** needs to be set for the reserved entities. The maximum number of days of a tester's reservation period is set in the **MAX_RESERVATION_DAYS_FOR_TESTER** general parameter.
 
-The start date of the reservation period is the task's execution time. The **reservation period** can be set in **minutes**, **hours**, **days** or **weeks**.
+The start date of the reservation period is the task's execution time. The **reservation period** can be set in the units set in the **RESERVATION_PERIOD_TYPES** general parameter, from **minutes** to **years**. For testers, the reservation period is capped by the maximum reservation days. The default reservation period is set in the **RESERVATION_DEFAULT_PERIOD_UNIT** and **RESERVATION_DEFAULT_PERIOD_VALUE** general parameters (default: 5 days). Click for more information about the [retention and reservation parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#retention-and-reservation-parameters).
 
 The **Reservation period** field has a lock icon. The task creator can lock or unlock this field to control whether the task runner can change the reservation period at execution time.
 

@@ -19,7 +19,7 @@ The execution of the related task's components runs in the following order:
 2. LUs - the execution order depends on the task's execution mode:
 
    - Horizontal execution - execution of the task LU by LU from parent to child, where all entities are processed in one LU before moving on to the next system in the hierarchy. 
-   - Vertical execution - execution of the entire LU hierarchy for each root entity before moving on to the next root entity. Note that this mode is not available for a task that generates [entity clones](17a_task_target_component_entities.md#generate-clones-for-an-entity) and for synthetic entities generation.
+   - Vertical execution - execution of the entire LU hierarchy for each root entity before moving on to the next root entity. Note that this mode is not available for a task that generates [entity clones](17a_task_target_component_entities.md#generate-clones-of-an-entity) and for synthetic entities generation.
 
    Click for more information about the [execution order of hierarchical LUs](/articles/TDM/tdm_overview/03_business_entity_overview.md#task-execution-of-hierarchical-business-entities).
 
@@ -27,7 +27,7 @@ The execution of the related task's components runs in the following order:
 
 ### Table-based Task
 
-e execution of the related task's components runs in the following order:
+The execution of the related task's components runs in the following order:
 
 1. [Pre-execution processes](21_task_pre_and_post_execution_processes.md), if they are added to the task. The pre-execution processes are executed according to their execution order as defined in the TDM implementation. 
 
@@ -35,8 +35,23 @@ e execution of the related task's components runs in the following order:
 
 3. [Post-execution processes](21_task_pre_and_post_execution_processes.md), if they are added to the task. The post-execution processes run after the execution of the tables ends. The post-execution processes are executed according to their execution order as defined in the TDM implementation. 
 
+### Failure of a Pre or Post Execution Process
 
+The handling of a failed pre or post execution process depends on the process's [On error](21_task_pre_and_post_execution_processes.md#on-error-setting) setting in the task:
 
+- **Continue** (default) — the task execution continues.
+- **Stop & fail** — the task execution stops and its status is set to **Failed**. The LUs, tables and processes that have not started yet are set to failed.
+
+## Task Execution Status
+
+When a task execution ends, it gets one of the following statuses:
+
+- **Completed** — the execution ended without errors.
+- **Completed with errors** — the execution ended, but some of its entities, tables or processes failed. This status is set only when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to true (default).
+- **Failed** — the execution failed, for example, when a pre or post execution process with the **Stop & fail** setting failed.
+- **Stopped** — the execution was stopped by the user.
+
+Click for more information about [how the execution status is set](/articles/TDM/tdm_architecture/03_task_execution_processes.md#setting-the-execution-status).
 
 ## Monitoring Task Execution
 

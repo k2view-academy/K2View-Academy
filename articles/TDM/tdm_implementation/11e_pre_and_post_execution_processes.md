@@ -35,6 +35,17 @@ See an example below:
 - TDM self-service application setup — add the pre- and post-execution processes to the relevant Business Entities.
 - Click [here](/articles/TDM/tdm_gui/04_tdm_gui_business_entity_window.md#pre-and-post-execution-processes-tabs) for instructions.
 
+Note that a task cannot be saved while a mandatory input parameter of its pre or post execution process is empty.
+
+## Handling a Failure of the Process
+
+From TDM 10.2 onwards, the task creator sets the **On error** setting of each pre and post execution process in the task:
+
+- **Continue** (default) — the task execution continues if the process fails.
+- **Stop & fail** — the task execution stops if the process fails, and the execution status is set to failed.
+
+The setting is saved in the **fail_task_on_error** column of the **tasks_exe_process** TDM DB table. Click for more information about the [On error setting](/articles/TDM/tdm_gui/21_task_pre_and_post_execution_processes.md#on-error-setting).
+
 ###  
 
 [![Previous](/articles/images/Previous.png)](07_tdm_implementation_parameters_handling.md)[<img align="right" width="60" height="54" src="/articles/images/Next.png">](09_tdm_reference_implementation.md)

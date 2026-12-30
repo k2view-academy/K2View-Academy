@@ -13,7 +13,7 @@ Each environment must be defined in the following TDM components:
   - [Environment Variables](12_environment_globals_tab.md) - override Fabric Globals' values in a TDM environment.
 
 The TDM environments created in the TDM portal are saved in the TDM DB. 
-Note that the Synthetic environment is automatically created in the TDM DB by the create/upgrade TDM DB scripts.  
+Note that the Synthetic environment is automatically created in the TDM DB by the create/upgrade TDM DB scripts. The names of the Synthetic and AI environments are set in the **SYNTHETIC_ENVIRONMENT** and **AI_ENVIRONMENT** [general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#data-generation-parameters). These built-in environments are not included in a [TDM setup export](13a_tdm_setup_export_import.md).  
 
 Click to read more about [TDM environment setup in Fabric](/articles/TDM/tdm_implementation/tdm_fabric_implementation_environments_setup.md).
 
@@ -23,7 +23,7 @@ Click to read more about [TDM environment setup in Fabric](/articles/TDM/tdm_imp
 
 The **Environments** window displays a list of all environments defined in the TDM. Only **Admin users** can create, add or remove environment owners or delete an environment. Environment owners can edit their environment. Other users can open environments for viewing purposes only.
 
--   To create a new environment, click **New Environment**.
+-   To create a new environment, click **New Environment**, populate the environment's general information and click **Create**. The new environment stays open so you can continue to configure it.
 -   To open a selected environment, click the environment's **Name**.
 -   To delete an environment, click<img src="images/delete_icon.png" alt="delete" style="zoom:80%;" />in the Environment window.
 

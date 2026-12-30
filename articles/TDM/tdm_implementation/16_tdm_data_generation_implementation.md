@@ -282,6 +282,8 @@ The following flows are created for each LU table:
 
   Click [here](15_tdm_integrating_the_tdm_portal_with_broadway_editors.md) for more information about integrating the TDM portal with the Broadway editors, as well as implementation guides for MTable and Distribution parameters.
 
+- From TDM 10.2 onwards, the external parameters of the data generation flows are returned to the TDM App by a cached web service (**wsGetGeneratorsParams**, called by the **getDMPopParams** API). The parameters are cached per LU version and are refreshed when the LU is redeployed.
+
 ##### Handling Loops Over the Number of Records
 
 There are several optional modes for executing the data generation inner flow:
@@ -298,7 +300,9 @@ Click [here](/articles/19_Broadway/actors/07a_data_generators_actors.md#rowsgene
 
 
 ## Adding a Synthetic Environment
-The rule-based data generation task runs in a dummy synthetic environment. This synthetic environment must be added to both Fabric and the TDM self-service application, and its name is defined by the *SYNTHETIC_ENVIRONMENT* Global. By default, this Global is set to **Synthetic**, but it can be modified to use a different name.
+The rule-based data generation task runs in a dummy synthetic environment. This synthetic environment must be added to both Fabric and the TDM self-service application, and its name is defined by the **SYNTHETIC_ENVIRONMENT** [general parameter](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#data-generation-parameters). By default, this parameter is set to **Synthetic**. Before TDM 10.2, the name was set in a Fabric Global.
+
+<!-- TODO: SYNTHETIC_ENVIRONMENT (and AI_ENVIRONMENT) are seeded with param_editable=false, so they are read-only in the General Parameters window. Confirm whether changing the environment name is still supported. -->
 
 Notes:
 

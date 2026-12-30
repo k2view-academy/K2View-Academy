@@ -8,7 +8,7 @@ The Environment Summary section on the right side of the Environment window disp
   - The total number of processed entities on ENV1 = 120.
 - Tasks, the number of active tasks on the environment per task execution status which can be either **Active** or **On hold**. 
 - Users, the number of users (IDs in the figure) and user groups that are [attached to a role](10_environment_roles_tab.md#testers) in the environment.
-- Execution Status, the number of tasks executed on an environment over last month per execution status. 
+- Execution Status, the number of tasks executed on an environment over last month per execution status, for example, completed, failed or stopped. The **Completed with errors** status is displayed when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to true, or when executions with this status exist. 
 
 See the example below: 
 

@@ -37,11 +37,15 @@ When grouping is active, the button label shows the active grouping fields (e.g.
 
 The available grouping fields are: Task Name, Exec. Status, Task Type, Business Entity, Source Env, Target Env, and Executed By.
 
+The **Exec. Status** values are: pending, running, completed, completed with errors, failed and stopped. Click for more information about the [task execution status](26_task_execution.md#task-execution-status).
+
 Use the **Search** field to perform a free-text search across executions.
 
 ## Columns
 
-The table includes a set of default columns. Click **Show/Hide** to add optional columns to the view. The available optional columns include: Task ID, Selection Method, Processed Entities, Completed Entities, Failed Entities, Processed Tables, Completed Tables, and Failed Tables.
+The table includes a set of default columns. Click **Show/Hide** to add optional columns to the view. The available optional columns include: Task ID, Task Status, Selection Method, Processed Entities, Completed Entities, Failed Entities, Processed Tables, Completed Tables, and Failed Tables.
+
+The **Task Status** column shows whether the executed task version is active or inactive. The dashboard also displays the executions of [inactive tasks](14_task_management_window.md#inactive-tasks): deleted tasks and old task versions. These executions cannot be rerun, and their task execution window cannot be opened.
 
 ## Export
 
@@ -54,16 +58,22 @@ Click **Export** to export the current table view to a CSV file.
 
 ## Execution Record Actions
 
-Click the icon on the left of any execution row to open a side panel with details and actions for that execution. The panel displays:
+### Rerun an Execution
+
+Click the rerun (▶) icon of an execution row to rerun the execution as is, with the same execution parameters. The rerun is not available for executions of inactive tasks.
+
+### Execution Details Panel
+
+Click the **View details** icon on the left of any execution row to open a side panel with details and actions for that execution. The panel displays:
 
 - **Task name and Exec ID** as the panel title.
-- **Selection method** — the entity selection method used for this execution.
+- **Selection method** — the entity selection method used for this execution. For the Custom logic method, the **Flow name** is also displayed.
 - **Notes** — the execution note entered at execution time, if populated.
 
-The panel provides the following action links:
+The panel provides the following actions:
 
 - **Download report** — downloads the execution report.
 - **Execution monitor** — opens the [Execution Summary & Monitor](26b_task_execution_monitor.md) for the execution.
-- **Open task execution** — opens the task execution window to view execution details or rerun the execution.
+- **Open task execution** — opens the task execution window, pre-populated with the parameters of this execution, to view the execution details or to rerun the execution with changes. This action is not available for executions of inactive tasks.
 
 [![Previous](/articles/images/Previous.png)](26_task_execution.md)
