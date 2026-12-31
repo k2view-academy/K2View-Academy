@@ -36,7 +36,7 @@ Import and deploy the following [interfaces](/articles/05_DB_interfaces/01_inter
 
 - **TDM_SETUP_EXPORT_FILES** — added in TDM 10.2. The interface of the temporary folder of the [TDM setup export and import](/articles/TDM/tdm_gui/13a_tdm_setup_export_import.md) files. By default, the folder is ${FABRIC_HOME}/storage/TDM_EXPORT.
 
-- [AI interfaces](17_tdm_ai_generation_implementation.md) — AI DB and Kubernetes interfaces. Starting from TDM V9.0, an integrated AI solution is available for generating synthetic data. The AI-related interfaces must be disabled in case the AI machine is not installed and the AI-based data generation process is not in use.
+- [AI interfaces](17_tdm_ai_generation_implementation.md) — AI DB and Kubernetes interfaces. Starting from TDM V9.0, an integrated AI solution is available for generating synthetic data. The AI-related interfaces must be disabled if the AI machine is not installed and the AI-based data generation process is not in use.
 
 ### Shared Globals
 
@@ -45,9 +45,27 @@ From TDM V9.4 onwards, the TDM shared Globals are split into two files:
 - **Core Globals** (Implementation/SharedObjects/Java/src/com/k2view/cdbms/usercode/common/TDM/CoreGlobals/SharedGlobals.java) — this file contains internal TDM Globals that should **not** be overridden by the implementation; the file is overridden by the TDM upgrade.
 - **Shared Globals** (Implementation/SharedObjects/Java/src/com/k2view/cdbms/usercode/common/TDM/SharedGlobals.java) — this file contains TDM Globals that can be edited by implementation (e.g., TDMDB_SCHEMA Global). The TDM upgrade merges any new Globals (if present) into this file but does not override the existing values.
 
-From TDM 10.2 onwards, the following Globals have moved to the [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) and are set in **Settings** > **General Parameters** in the TDM App: MAX_NUMBER_OF_ENTITIES_IN_LIST, TDM_SUMMARY_REPORT_LIMIT, TDM_BATCH_LIMIT, TDM_REF_UPD_SIZE, TDM_POPULATE_JMX_STATS, POP_FULL_LU_HIERARCHY_IN_TDM_LU, SUPPRESS_TABLE_LEVEL_SUPPRESS_FILE_SYSTEMS, COMBO_MAX_COUNT, TDM_DELETE_TABLES_PREFIX, TDM_PARAMETERS_SEPARATOR, MASKING_REPORT_FLAG, GET_RESERVED_ENTITIES_LIMIT, SYNTHETIC_ENVIRONMENT, AI_ENVIRONMENT, AI_DB_INTERFACE, CREATE_AI_K2SYSTEM_DB, TDM_LU_RETENTION_PERIOD_TYPE and TDM_LU_RETENTION_PERIOD_VALUE. Note that Global values that were overridden in the project are **not** migrated by the upgrade. Review these parameters after the upgrade and set them again in the General Parameters window, if needed.
+From TDM 10.2 onwards, the following Globals have moved to the [TDM general parameters](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#parameters-that-replaced-fabric-globals) and are set in **Settings** > **General Parameters** window in the TDM App: 
+- MAX_NUMBER_OF_ENTITIES_IN_LIST
+- TDM_SUMMARY_REPORT_LIMIT
+- TDM_BATCH_LIMIT
+- TDM_REF_UPD_SIZE
+- TDM_POPULATE_JMX_STATS
+- POP_FULL_LU_HIERARCHY_IN_TDM_LU
+- SUPPRESS_TABLE_LEVEL_SUPPRESS_FILE_SYSTEMS
+- COMBO_MAX_COUNT
+- TDM_DELETE_TABLES_PREFIX
+- TDM_PARAMETERS_SEPARATOR
+- MASKING_REPORT_FLAG
+- GET_RESERVED_ENTITIES_LIMIT
+- SYNTHETIC_ENVIRONMENT
+- AI_ENVIRONMENT
+- AI_DB_INTERFACE
+- CREATE_AI_K2SYSTEM_DB
+- TDM_LU_RETENTION_PERIOD_TYPE
+- TDM_LU_RETENTION_PERIOD_VALUE.
 
-
+  Note that Global values that were overridden in the project are **not** migrated by the upgrade. Review these parameters after the upgrade and set them again in the General Parameters window, if needed.
 
 #### SEQ_CACHE_INTERFACE Global
 A new Global, SEQ_CACHE_INTERFACE, was introduced in TDM V8.1. This Global is populated with the DB interface of the k2masking DB (PostgreSQL or Cassandra) and must be aligned with the Fabric System DB. From TDM V9.0 onwards, TDM sets the **TDM** interface as a default value for this Global:
