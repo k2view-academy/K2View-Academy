@@ -56,7 +56,7 @@ Click **Export** to export the current table view to a CSV file.
 - **Refresh** — manually refreshes the dashboard.
 - **Auto Refresh** — when checked, the dashboard refreshes automatically, keeping live execution status up to date.
 
-## Execution Record Actions
+## Execution Record Actions 
 
 ### Rerun an Execution
 
@@ -72,7 +72,7 @@ Click the **View details** icon on the left of any execution row to open a side 
 
 The panel provides the following actions:
 
-- **Download report** — downloads the execution report.
+- **Download report** — downloads the execution report. 
 - **Execution monitor** — opens the [Execution Summary & Monitor](26b_task_execution_monitor.md) for the execution.
 - **Open task execution** — opens the task execution window, pre-populated with the parameters of this execution, to view the execution details or to rerun the execution with changes. This action is not available for executions of inactive tasks.
 
