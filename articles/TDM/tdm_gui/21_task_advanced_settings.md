@@ -4,11 +4,11 @@ The **Advanced settings** section is accessible from the task window via the **A
 
 ### Pre Execution Process
 
-Defines flows to run at the beginning of the task's execution, before any LU is processed. The **On error** setting of each flow defines whether the task execution continues or stops and fails when the flow fails. See [Pre and Post Execution Processes](21_task_pre_and_post_execution_processes.md).
+Defines flows to run at the beginning of the task's execution, before any LU is processed. The **On error** setting of each flow defines whether the task execution continues or stops and fails when the flow fails. By default, a failed pre-execution process stops the task execution. See [Pre and Post Execution Processes](21_task_pre_and_post_execution_processes.md).
 
 ### Post Execution Process
 
-Defines flows to run at the end of the task's execution, after all LUs have been processed. The **On error** setting of each flow defines whether the task execution continues or stops and fails when the flow fails. See [Pre and Post Execution Processes](21_task_pre_and_post_execution_processes.md).
+Defines flows to run at the end of the task's execution, after all LUs have been processed. The **On error** setting of each flow defines whether the task execution continues or stops and fails when the flow fails. By default, a failed post-execution process does not stop the execution of the remaining post-execution processes. See [Pre and Post Execution Processes](21_task_pre_and_post_execution_processes.md).
 
 ### Task Variables
 
