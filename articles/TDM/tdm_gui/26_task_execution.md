@@ -37,19 +37,20 @@ The execution of the related task's components runs in the following order:
 
 ### Failure of a Pre or Post Execution Process
 
-The handling of a failed pre or post execution process depends on the process's [On error](21_task_pre_and_post_execution_processes.md#on-error-setting) setting in the task:
+The handling of a failed pre or post execution process depends on the process's [On error](21_task_pre_and_post_execution_processes.md#on-error-setting) setting in the task. 
+By default, a failed pre-execution process stops task execution, while a failed post-execution process does not stop the remaining post-execution processes. Users can configure the failure behavior for each process: (Trello #11)
+- Pre-execution processes: Choose whether the task execution should continue or stop if the process fails.
+- Post-execution processes: Choose whether to continue executing the remaining post-execution processes or stop if a process fails.
 
-- **Continue** (default) — the task execution continues.
-- **Stop & fail** — the task execution stops and its status is set to **Failed**. The LUs, tables and processes that have not started yet are set to failed.
 
 ## Task Execution Status
 
 When a task execution ends, it gets one of the following statuses:
 
 - **Completed** — the execution ended without errors.
-- **Completed with errors** — the execution ended, but some of its entities, tables or processes failed. This status is set only when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to true (default).
-- **Failed** — the execution failed, for example, when a pre or post execution process with the **Stop & fail** setting failed.
-- **Stopped** — the execution was stopped by the user.
+- **Completed with errors** — the execution ended, but some of its entities, tables, or processes failed. This status is set only when the [USE_COMPLETED_WITH_ERRORS_STATUS](/articles/TDM/tdm_configuration/02_tdmdb_general_parameters.md#completed-with-errors-status) general parameter is set to true (default).
+- **Failed** — the execution failed, for example, when a pre- or post execution process with the **Stop & fail** setting failed.
+- **Stopped** — the user stopped the execution.
 
 Click for more information about [how the execution status is set](/articles/TDM/tdm_architecture/03_task_execution_processes.md#setting-the-execution-status).
 
