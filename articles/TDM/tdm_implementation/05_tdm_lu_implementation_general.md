@@ -89,9 +89,6 @@ In a TDM project, each LU is structured as follows:
 
    - Set the **KEEP_MAIN_POPULATION** input parameter to **true** in order to keep the existing population of the main source LU table. By default, the flow recreates this population.
 
-   Below is an example of the TDMLUInitBasedOnFabric flow input parameters:
-
-  ![TDMLUInitBasedOnFabric](images/TDMLUInit_input_parameters.png)
 
 5. Run the flow in Fabric Studio.
 
