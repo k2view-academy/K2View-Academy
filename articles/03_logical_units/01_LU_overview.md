@@ -27,7 +27,7 @@ A Logical Unit is thus the template used to create actual data stores.
 ### Logical Unit Instance (LUI)
 When a Logical Unit is executed or deployed, it creates one or more LU Instances (LUIs) — these are the physical representations of the Data Product for specific entity entries (e.g., each customer record).
 
-- If your Customer LU is applied to 35 million customers, the system generates 35M LUIs—one isolated micro-database (e.g., SQLite/Cassandra/S3) per customer.
+- If your Customer LU is applied to 35 million customers, the system generates 35M LUIs—one isolated micro-database (e.g., stored in SQLite/Cassandra/blob storage such as AWS S3) per customer.
 - Each LUI holds that entity’s integrated data, kept in sync and governed individually.
 
 ### How They're Connected
@@ -54,14 +54,14 @@ These definitions are comprised of 3 main types of objects:
 
 In addition to these main objects, others are part of the logical unit and are used to define its life cycle. They can be found in the Project Tree, under each logical unit:
 
-- Java - [Globals](typora://app/articles/08_globals/01_globals_overview.md) and [Functions](typora://app/articles/07_table_population/08_project_functions.md)
-- [Broadway](typora://app/articles/19_Broadway/01_broadway_overview.md)
+- Java - [Globals](/articles/08_globals/01_globals_overview.md) and [Functions](/articles/07_table_population/08_project_functions.md)
+- [Broadway](/articles/19_Broadway/01_broadway_overview.md)
 - Instance Groups
 - Resources - files that can be saved as part of a project
 - IIDFinder 
 <studio>    
 
-- [Translations](typora://app/articles/09_translations/01_translations_overview_and_use_cases.md)
+- [Translations](/articles/09_translations/01_translations_overview_and_use_cases.md)
 - Parsers
 - Jobs
 
